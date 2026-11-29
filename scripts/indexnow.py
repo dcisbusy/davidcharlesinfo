@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 SITE_HOST = "davidcharles.info"
-SKIP = ("pagefind/", "substackpostsexport", "assets/", "cards/", "work-with-me/")
+SKIP = ("pagefind/", "substackpostsexport", "assets/", "cards/")
 
 
 def main(old, new):

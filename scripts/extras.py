@@ -1517,22 +1517,6 @@ lines aren't editable here: ask Claude for those.</p>
                                              "/edit/", body, noindex=True))
 
 
-def build_work_with_me():
-    """/work-with-me/ from data/work-with-me.html. Hidden (noindex, unlinked) while its first comment says DRAFT."""
-    src = read("data/work-with-me.html")
-    if not src:
-        return
-    draft = bool(re.match(r"\s*<!--[^>]*\bDRAFT\b", src))
-    body = re.sub(r"<!--(?!content:).*?-->\s*", "", src, flags=re.S).strip()
-    if "<!--content:start-->" in body:      # the editor can change it in place
-        body = f'<div data-edit-file="data/work-with-me.html">{body}</div>'
-    write_if_changed("work-with-me/index.html", page(
-        "Work with me | David Charles",
-        "Nature connection, wilderness therapy, talks, writing, editing and comedy writing with David Charles.",
-        "/work-with-me/", body, noindex=draft))
-    return draft
-
-
 def build_timeline(stories, series_list):
     """/twenty-years/ (with the numbers from build_numbers): twenty years, a year at a time. Milestones from data/timeline.json, plus series,
     yearly story counts and a few photographs chosen from each year's stories."""
@@ -1910,7 +1894,6 @@ def build_pages(ctx, entries):
     build_books(ctx["series"])
     build_picker(stories, entries)
     build_timeline(stories, ctx["series"])
-    build_work_with_me()
     forest = build_meet_the_forest()
     build_editor_setup()
     build_evidence()

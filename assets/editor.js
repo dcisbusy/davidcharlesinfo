@@ -3,7 +3,7 @@
    Only loads for someone who has set up a GitHub token at /edit/ (site.js checks for it).
    It edits the words on a page where they are kept:
    - a post or page: the part of its file between <!--content:start--> and <!--content:end-->
-   - a block with data-edit-file: the same markers, in the file it names (the homepage intro, Work with me)
+   - a block with data-edit-file: the same markers, in the file it names (the homepage intro, Meet The Forest)
    - text with data-edit-json + data-edit-key: one line in a data file (book and series descriptions,
      Start here notes, timeline milestones, short page intros in data/page-text.json)
    Saving commits each changed file to the main branch; the "Build site" workflow then republishes the

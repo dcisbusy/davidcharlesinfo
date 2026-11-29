@@ -222,7 +222,8 @@ def page(title, description, path, body, current=None, image=None, kind="website
 
 
 # Old pages folded into newer ones: the old address forwards to the new place
-MOVED = {"/shop/": "/books/#other-books", "/timeline/": "/twenty-years/", "/numbers/": "/twenty-years/#numbers"}
+MOVED = {"/work-with-me/": SUBSTACK, "/writing-services/": SUBSTACK,   # Nov 2026: contact is through Substack
+         "/shop/": "/books/#other-books", "/timeline/": "/twenty-years/", "/numbers/": "/twenty-years/#numbers"}
 
 
 def redirect_page(to):
@@ -813,8 +814,6 @@ def build_extras(posts, pages, cats, years):
              + __import__("glob").glob("rides/*/index.html")) if "noindex" not in (read(f) or "noindex")]
     if os.path.exists("meet-the-forest/index.html"):
         urls.append(("/meet-the-forest/", ""))
-    if "noindex" not in (read("work-with-me/index.html") or "noindex"):
-        urls.append(("/work-with-me/", ""))
     urls += [(p["url"], p["date"]) for p in posts] + [(p["url"], "") for p in pages]
     urls += [(u, "") for u in cats] + [(f"/{y}/", "") for y in years]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
