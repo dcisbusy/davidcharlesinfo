@@ -136,6 +136,8 @@ PERSON = {"@type": "Person", "name": "David Charles", "url": SITE + "/",
 
 def page(title, description, path, body, current=None, image=None, kind="website", noindex=False,
          published=None, schema=None):
+    if current is None and path:          # a page under a menu item (e.g. /books/ and each book) lights it up
+        current = next((u for u, _ in NAV if path.startswith(u)), None)
     nav = "".join(
         f'<a href="{u}"{" aria-current=" + chr(34) + "page" + chr(34) if u == current else ""}>{esc(t)}</a>'
         for u, t in NAV)
