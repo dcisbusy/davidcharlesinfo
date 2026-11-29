@@ -521,6 +521,40 @@ def set_slugs(entries):
             SLUGS.setdefault(c["url"].rstrip("/").rsplit("/", 1)[-1], c["url"])
     for d in sorted(__import__("glob").glob("tag/*/index.html")):
         SLUGS.setdefault(d.split("/")[1], "/" + os.path.dirname(d) + "/")
+    add_old_aliases()
+
+
+# Old addresses whose post was renamed, set by hand: {old slug: new address}
+OLD_ADDRESSES = {"victor-frankl": "/series/viktor-frankl-book-cult/",       # "catch up on the past days"
+                 "categories-the-motherlode": "/blog-archive/"}
+
+
+def add_old_aliases():
+    """Old newsletter links whose post was renamed since (e.g. 'victor' became 'viktor', a typo fixed): match each
+    one still missing to the closest slug with the same numbers in it, so the 404 page and old_links() can forward it."""
+    import difflib
+    for k, v in OLD_ADDRESSES.items():
+        SLUGS[k] = v
+    folders = sorted(__import__("glob").glob("substackpostsexport*/"))
+    if not folders:
+        return
+    missing = set()
+    for f in __import__("glob").glob(folders[-1] + "*.html"):
+        for m in re.findall(r'href="https?://(?:www\.)?davidcharles\.info(/[^"#?]*)', read(f) or ""):
+            slug = m.rstrip("/").rsplit("/", 1)[-1].lower()
+            if slug and slug not in SLUGS and not os.path.splitext(slug)[1] and not os.path.exists(m.strip("/") + "/index.html"):
+                missing.add(slug)
+    keys = list(SLUGS)
+    for slug in sorted(missing):
+        want = slug.replace("victor", "viktor")
+        if want in SLUGS:
+            SLUGS[slug] = SLUGS[want]
+            continue
+        digits = re.findall(r"\d+", slug)
+        for k in difflib.get_close_matches(want, keys, n=3, cutoff=0.85):
+            if re.findall(r"\d+", k) == digits:
+                SLUGS[slug] = SLUGS[k]
+                break
 
 
 def old_links(content):
@@ -630,6 +664,13 @@ def wrap_entry(e, older, newer, extra=None):
                                 published=(e.get("date") or "")[:10] or None))
 
 
+try:      # categories that are also a series (data/series.json): {category address: series slug}
+    SERIES_FOR_CATEGORY = {x["category"]: x["slug"] for x in json.load(open("data/series.json", encoding="utf-8"))["series"]
+                           if x.get("category")}
+except (OSError, ValueError, TypeError, KeyError):
+    SERIES_FOR_CATEGORY = {}
+
+
 def build_blog(entries, ctx=None):
     per_post = (ctx or {}).get("per_post", {})
     posts = sorted([e for e in entries if e["type"] == "post"], key=lambda p: (p["date"], p["title"]))
@@ -665,11 +706,14 @@ def build_blog(entries, ctx=None):
         crumbs = (f'<p class="meta crumbs"><a href="/blog-archive/">Blog archive</a>'
                   + (f' &rsaquo; <a href="{esc(parent)}">{esc(cats[parent]["name"])}</a>' if parent in cats else "")
                   + "</p>")
+        series = SERIES_FOR_CATEGORY.get(u)          # a category that is also a series points readers to it
         body = (f'{crumbs}<h1>{esc(c["name"])}</h1>\n'
                 f'<p class="intro muted">{len(c["posts"])} posts, newest first.</p>\n'
+                + (f'<p class="series-pointer"><a class="button primary" href="/series/{esc(series)}/">Read it as a series, '
+                   'in order &rarr;</a></p>\n' if series else "")
                 + (chips([(s, cats[s]["name"], len(cats[s]["posts"])) for s in subs]) if subs else "")
                 + "<h2>All posts</h2>\n" + post_rows(c["posts"]))
-        write_if_changed(file_for(u), page(f'{c["name"]} | David Charles',
+        write_if_changed(file_for(u), page(f'{c["name"]}{": every post" if series else ""} | David Charles',
                                            f'{len(c["posts"])} posts from David Charles\'s blog about {c["name"]}.',
                                            u, body))
 
