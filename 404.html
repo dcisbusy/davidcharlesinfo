@@ -6,7 +6,7 @@
 <title>Page not found | David Charles</title>
 <meta name="description" content="Page not found.">
 <link rel="canonical" href="https://davidcharles.info/404.html">
-<link rel="stylesheet" href="/assets/site.css?v=39">
+<link rel="stylesheet" href="/assets/site.css?v=40">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="David Charles" href="https://davidcharles.info/feed.xml">
 <meta property="og:type" content="website">
@@ -18,12 +18,15 @@
 <script>try{if(!localStorage.getItem('dc-edit-token')){var g=document.createElement('script');g.async=true;g.src='//gc.zgo.at/count.js';g.dataset.goatcounter='https://davidcharles.goatcounter.com/count';document.head.appendChild(g);}}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <main>
 <nav class="top"><a class="name" href="/">David Charles</a><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a><a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/subscribers/">Subscribers</a><a href="/search/">Search</a><button class="theme-toggle" type="button">Dark</button></nav>
+<span id="content" tabindex="-1"></span>
 <h1>Page not found</h1>
 <p class="intro">Sorry, there's nothing at this address. It may have moved when this site stopped using WordPress.</p>
-<div class="buttons"><a class="button primary" href="/blog-archive/">Browse the blog archive</a><a class="button secondary" href="/">Go to the homepage</a></div><script>window.goatcounter={path:function(){return "/404"+location.pathname+location.search;},title:"404: Not found"};</script>
+<div class="buttons"><a class="button primary" href="/blog-archive/">Browse the blog archive</a><a class="button secondary" href="/">Go to the homepage</a></div><script>window.goatcounter={no_onload:true};(function(){function miss(){var n=0,t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);window.goatcounter.count({path:"/404"+location.pathname+location.search,title:"404: Not found"});}else if(++n>50)clearInterval(t);},200);}var parts=location.pathname.replace(/\/+$/,"").split("/"),slug=decodeURIComponent(parts[parts.length-1]||"").toLowerCase();if(!slug){miss();return;}fetch("/assets/slugs.json").then(function(r){return r.json();}).then(function(m){var to=m[slug];if(to&&to!==location.pathname){location.replace(to+location.hash);}else miss();}).catch(miss);})();</script>
 </main>
-<script src="/assets/site.js?v=39" defer></script>
+<footer class="site-foot"><p data-edit-json="data/page-text.json" data-edit-key="[&quot;footer-contact&quot;]" data-edit-rich>To get in touch, message me through <a href="https://davidcharles.substack.com">my newsletter on Substack</a>.</p><p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a><a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a><a href="https://davidcharles.substack.com/subscribe?utm_source=davidcharles.info&amp;utm_medium=website&amp;utm_campaign=footer">Subscribe</a><a href="/feed.xml">RSS feed</a></p><p class="muted">&copy; David Charles</p></footer>
+<script src="/assets/site.js?v=40" defer></script>
 </body>
 </html>

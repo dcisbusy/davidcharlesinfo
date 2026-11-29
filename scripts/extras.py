@@ -20,7 +20,7 @@ import sys
 from urllib.parse import quote
 
 import build  # noqa: E402
-from build import (GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, TIP_LINE, chips, esc, file_for, nice, page, read, write_if_changed)
+from build import (sub_url, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, TIP_LINE, chips, esc, file_for, nice, page, read, write_if_changed)
 
 STOP = set("""
 a about above after again against all am an and any are aren't as at be because been before being below between both
@@ -285,7 +285,7 @@ def build_map(stories):
 <link rel="stylesheet" href="/assets/leaflet/MarkerCluster.Default.css">
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/leaflet/leaflet.markercluster.js"></script>
-<script src="/assets/lock.js?v=7"></script>
+<script src="/assets/lock.js?v=8"></script>
 <script>
 DCLock.gate(document.getElementById('map-gate'), function(){{
   DCLock.open('/map/map-data.locked').then(function(buf){{
@@ -883,7 +883,7 @@ def book_button(series_slug):
 # ---------------------------------------------------------------- rides map
 def build_rides():
     """/rides/: long rides drawn on a map from data/rides/*.json (night stops in order, ferry legs dashed).
-    Hidden (noindex, unlinked) until David has checked the first ride."""
+    Published 29 Nov 2026 (subscribers only: the data is locked)."""
     import glob
     rides = []
     for f in sorted(glob.glob("data/rides/*.json")):
@@ -956,7 +956,7 @@ def build_rides():
 <div id="ride-list"></div>
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <script src="/assets/leaflet/leaflet.js"></script>
-<script src="/assets/lock.js?v=7"></script>
+<script src="/assets/lock.js?v=8"></script>
 <script>
 DCLock.gate(document.getElementById('ride-gate'), function(){{
   DCLock.open('/rides/{esc(r["slug"])}/ride-data.locked').then(function(buf){{
@@ -1022,7 +1022,7 @@ document.querySelectorAll('.ride').forEach(function(sec){{
 </script>"""
         write_if_changed(f"rides/{slug}/index.html", page(f'{r["title"]} | David Charles',
                                                           f'{r["title"]}: the ride on a map, day by day.',
-                                                          f"/rides/{slug}/", body, noindex=True))
+                                                          f"/rides/{slug}/", body))
         cards.append(f'<li><a href="/rides/{esc(slug)}/"><strong>{esc(r["title"])}</strong>'
                      f'<span class="m">{r["summary"]}</span></a></li>')
     if os.path.exists("rides/rides-data.locked"):   # the old all-rides-on-one-map data
@@ -1032,7 +1032,7 @@ document.querySelectorAll('.ride').forEach(function(sec){{
 <ul class="ride-index">{"".join(cards)}</ul>"""
     write_if_changed("rides/index.html", page("Rides | David Charles",
                                               "Long bike rides by David Charles, drawn on a map.",
-                                              "/rides/", body, noindex=True))
+                                              "/rides/", body))
 
 # ---------------------------------------------------------------- the site editor's hooks
 def editable(file, keys):
@@ -1098,8 +1098,8 @@ def build_books(series_list):
                 + (f'<a href="/series/{esc(b["series"])}/">Read it here as a series</a>.' if sr else "")
                 + '</p></div></div>'
                 f'<aside class="newsletter-box"><h2>Liked it?</h2><p{st_attrs}>{st_text}</p><p><a class="button primary" '
-                'href="https://davidcharles.substack.com/subscribe">Subscribe free</a></p>' + TIP_LINE + '</aside>'
-                '<script src="/assets/lock.js?v=7" defer></script>')
+                'href="' + sub_url("ebook-page") + '">Subscribe free</a></p>' + TIP_LINE + '</aside>'
+                '<script src="/assets/lock.js?v=8" defer></script>')
         book_schema = {"@context": "https://schema.org", "@type": "Book", "name": b["title"],
                        "alternativeHeadline": b["subtitle"], "description": b["description"],
                        "author": PERSON, "url": f"{SITE}/{d}/", "image": f"{SITE}/{d}/cover.jpg",
@@ -1138,7 +1138,7 @@ def build_books(series_list):
     write_if_changed("books/index.html", page("Books | David Charles",
                                               "Free ebooks by David Charles, made from his travel stories, "
                                               "plus his paperbacks and pay-what-you-like ebooks.",
-                                              "/books/", body + '<script src="/assets/lock.js?v=7" defer></script>'))
+                                              "/books/", body + '<script src="/assets/lock.js?v=8" defer></script>'))
     build_subscribers(books, load_paid_books())
 
 
@@ -1199,8 +1199,8 @@ def build_paid_books(st_text, st_attrs):
                 f'Kindle, send it to your Kindle with Amazon’s Send to Kindle.'
                 + (f' <a href="{esc(b["about"])}">More about the book</a>.' if b.get("about") else "") + '</p></div></div>'
                 f'<aside class="newsletter-box"><h2>Liked it?</h2><p{st_attrs}>{st_text}</p><p><a class="button primary" '
-                'href="https://davidcharles.substack.com/subscribe">Subscribe</a></p>' + TIP_LINE + '</aside>'
-                '<script src="/assets/lock.js?v=7" defer></script>')
+                'href="' + sub_url("paid-ebook-page") + '">Subscribe</a></p>' + TIP_LINE + '</aside>'
+                '<script src="/assets/lock.js?v=8" defer></script>')
         write_if_changed(f"{d}/index.html", page(f'{b["title"]}: ebook for paid subscribers | David Charles', b["description"],
                                                  f"/{d}/", body, image=f"/{d}/cover.jpg"))
         cards.append(f'<li><a href="/{d}/"><img src="/{d}/cover-small.jpg" alt="" width="300" height="449" loading="lazy">'
@@ -1292,14 +1292,14 @@ def build_subscribers(books, paid_books=()):
         f'<li><a href="{u}"><img src="{img}" alt="" loading="lazy" decoding="async"><span class="label">{esc(n)}'
         f'<small>{esc(line)}</small></span></a></li>'
         for u, n, img, line in SUB_MAPS if u != "/rides/" or os.path.exists("rides/index.html"))
-    sub_url = "https://davidcharles.substack.com/subscribe?utm_source=davidcharles.info&amp;utm_medium=subscribers"
+    sub_url_ = sub_url("subscribers-page")
     body = f"""<header class="sh-hero sub-hero"><img src="{SUB_HERO}" alt="" fetchpriority="high"><div>
 <h1>For subscribers</h1><p{attrs}>{intro}</p></div></header>
 <ul class="sub-facts">{facts_html}</ul>
 <div class="sub-cards when-locked">
 <div id="sub-gate" class="lock-gate" data-no-join data-title="Already a subscriber?"></div>
 <aside class="sub-join"><h2>Not a subscriber yet?</h2><p{j_attrs}>{j_text}</p>
-<p><a class="button primary" href="{sub_url}">Subscribe free</a> <a class="button secondary" href="/newsletter-archive/">Read past issues</a></p></aside>
+<p><a class="button primary" href="{sub_url_}">Subscribe free</a> <a class="button secondary" href="/newsletter-archive/">Read past issues</a></p></aside>
 </div>
 <div class="sub-done when-unlocked"><p><strong>Unlocked on this device.</strong> Thanks for subscribing. Everything below is yours to open.
 <a href="#" id="sub-forget">Lock it again</a></p>
@@ -1312,7 +1312,7 @@ def build_subscribers(books, paid_books=()):
 <ul class="sub-shelf">{paid_items}</ul>
 """ if paid_items else "") + f"""<h2 class="section">Maps</h2>
 <ul class="sh-doors sub-maps">{maps}</ul>
-<script src="/assets/lock.js?v=7"></script>
+<script src="/assets/lock.js?v=8"></script>
 <script>
 (function(){{
   var q = new URLSearchParams(location.search), next = q.get('next') || '';
@@ -1641,7 +1641,7 @@ in the wild. Every study rated, with how to use it and the catch.</p></div></hea
 <a class="ev-edit" id="ev-edit" href="/evidence/edit/" hidden>Edit</a></div>
 <div id="ev-body"></div>
 </div>
-<script src="/assets/lock.js?v=7"></script>
+<script src="/assets/lock.js?v=8"></script>
 <script>
 (function(){
   var gate = document.getElementById('ev-gate');
@@ -1738,7 +1738,7 @@ def build_evidence_edit():
 <li>A source cited some other way (a report, a project) needs a link added by hand in <code>scripts/make_evidence.py</code> (<code>PHRASE_LINKS</code>), or just write the link in: <code>[Leeds research](https://&hellip;)</code>.</li>
 </ul></details>
 </div>
-<script src="/assets/lock.js?v=7"></script>
+<script src="/assets/lock.js?v=8"></script>
 <script src="/assets/evidence-edit.js?v=1"></script>"""
     write_if_changed("evidence/edit/index.html", page("Edit the evidence library | David Charles",
                                                       "Editor for the Nature Evidence Library.", "/evidence/edit/",
@@ -1825,7 +1825,7 @@ def build_start_here(stories, entries, series_list):
             '<a href="/map/">map</a>, <a href="/search/">search</a> for anything, or let me pick a '
             '<a href="/random-story/">random story</a>.</p>\n'
             f'<ul class="sh-explore">{tiles}</ul>\n'
-            f'<div class="buttons"><a class="button primary" href="{SUBSTACK}/subscribe">Subscribe on Substack</a></div>')
+            f'<div class="buttons"><a class="button primary" href="{sub_url("start-here")}">Subscribe on Substack</a></div>')
     write_if_changed("start-here/index.html", page("Start here | David Charles",
                                                    "The best places to begin reading David Charles.", "/start-here/",
                                                    body, "/start-here/"))

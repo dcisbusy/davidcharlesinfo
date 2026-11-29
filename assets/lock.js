@@ -103,7 +103,7 @@
     tier = tier || el.getAttribute("data-tier") || "free";
     savedKey(tier).then(function (key) {
       if (key) { onOpen(); return; }
-      var sub = el.getAttribute("data-subscribe") || "https://davidcharles.substack.com/subscribe";
+      var sub = el.getAttribute("data-subscribe") || "https://davidcharles.substack.com/subscribe?utm_source=davidcharles.info&utm_medium=website&utm_campaign=lock-card";
       var paid = tier === "paid";
       el.innerHTML =
         '<form class="lock-form"><p class="lock-title">' + (el.getAttribute("data-title") || (paid ? "For paid subscribers" : "For newsletter subscribers")) + '</p>' +

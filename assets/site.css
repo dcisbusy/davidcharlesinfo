@@ -762,3 +762,17 @@ img.forest-photo { width: 100%; max-height: 380px; object-fit: cover; border-rad
   .home-forest > div { padding: 18px; }
   .home-forest h2 { font-size: 1.7em; }
 }
+
+/* Skip link and footer (Nov 2026) */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 8px 14px; border-radius: 6px;
+             background: var(--accent); color: #fff; font: 600 15px/1.2 var(--ui); text-decoration: none; }
+.skip-link:focus { top: 12px; }
+#content:focus { outline: none; }
+footer.site-foot { max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 0 20px 40px;
+                   font: 15px/1.5 var(--ui); color: var(--muted); }
+footer.site-foot::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: 22px; }
+footer.site-foot p { margin: 0 0 10px; }
+footer.site-foot .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+footer.site-foot a { color: var(--muted); }
+footer.site-foot a:hover { color: var(--accent); }
+main { padding-bottom: 40px; }

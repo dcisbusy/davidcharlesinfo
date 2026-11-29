@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "39"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "40"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -208,10 +208,17 @@ def page(title, description, path, body, current=None, image=None, kind="website
         head.append("<script>try{if(!localStorage.getItem('dc-edit-token')){var g=document.createElement('script');"
                     f"g.async=true;g.src='//gc.zgo.at/count.js';g.dataset.goatcounter='https://{GOATCOUNTER}.goatcounter.com/count';"
                     "document.head.appendChild(g);}}catch(e){}</script>")
-    return ("\n".join(head) + "\n</head>\n<body>\n<main>\n"
+    contact, contact_attrs = page_text(
+        "footer-contact", f'To get in touch, message me through <a href="{SUBSTACK}">my newsletter on Substack</a>.')
+    footer = (f'<footer class="site-foot"><p{contact_attrs}>{contact}</p>'
+              '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
+              '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
+              f'<a href="{sub_url("footer")}">Subscribe</a><a href="/feed.xml">RSS feed</a></p>'
+              '<p class="muted">&copy; David Charles</p></footer>\n')
+    return ("\n".join(head) + "\n</head>\n<body>\n<a class=\"skip-link\" href=\"#content\">Skip to content</a>\n<main>\n"
             f'<nav class="top"><a class="name" href="/">David Charles</a>{nav}'
-            '<button class="theme-toggle" type="button">Dark</button></nav>\n'
-            f"{body}\n</main>\n<script src=\"/assets/site.js?v={CSS_VERSION}\" defer></script>\n</body>\n</html>\n")
+            '<button class="theme-toggle" type="button">Dark</button></nav>\n<span id="content" tabindex="-1"></span>\n'
+            f"{body}\n</main>\n{footer}<script src=\"/assets/site.js?v={CSS_VERSION}\" defer></script>\n</body>\n</html>\n")
 
 
 # Old pages folded into newer ones: the old address forwards to the new place
@@ -225,7 +232,13 @@ def redirect_page(to):
             f'<body><p><a href="{esc(to)}">This page has moved here.</a></p></body></html>\n')
 
 
-SUBSCRIBE = f'<a class="button primary" href="{SUBSTACK}/subscribe">Subscribe on Substack</a>'
+def sub_url(campaign):
+    """The Substack sign-up address, tagged so Substack's stats show which button on the site brought someone."""
+    return f"{SUBSTACK}/subscribe?utm_source=davidcharles.info&amp;utm_medium=website&amp;utm_campaign={campaign}"
+
+
+SUBSCRIBE = f'<a class="button primary" href="{sub_url("home-top")}">Subscribe on Substack</a>'
+SUBSCRIBE_ARCHIVE = f'<a class="button primary" href="{sub_url("archive-top")}">Subscribe on Substack</a>'
 # The sign-up box at the end of posts. "Subscribe free" opens Substack's own sign-up form in place (site.js);
 # nothing loads from Substack until someone taps it. The latest issue is filled in from /assets/latest.json.
 class _Inline(__import__("html.parser").parser.HTMLParser):
@@ -288,8 +301,7 @@ SUBSCRIBE_BOX = (
     f'<aside class="newsletter-box subscribe-box"><h2{_SHA}>{_SH}</h2>'
     f'<p{_STA}>{_ST}</p>'
     '<p class="latest" hidden>Latest issue: <a href="/newsletter-archive/"></a></p>'
-    f'<div class="buttons"><a class="button primary subscribe-open" href="{SUBSTACK}/subscribe?utm_source='
-    'davidcharles.info&amp;utm_medium=archive&amp;utm_campaign=post-end">Subscribe free</a>'
+    f'<div class="buttons"><a class="button primary subscribe-open" href="{sub_url("post-end")}">Subscribe free</a>'
     '<a class="button secondary" href="/newsletter-archive/">Read past issues</a></div>'
     '<div class="subscribe-embed"></div>'
     f'<p class="books-plug"><a href="/books/"><span{_BPA}>{_BP}</span> &rarr;</a></p>'
@@ -492,6 +504,39 @@ def add_alt_text(content):
     return re.sub(r"<img\b[^>]*>", fix, content)
 
 
+# Old WordPress addresses (e.g. /2017/09/wim-hof/) by the post's last address part: {slug: new address}.
+# Filled in by set_slugs() before the posts are built; also written to /assets/slugs.json for the 404 page.
+SLUGS = {}
+
+
+def set_slugs(entries):
+    for e in sorted(entries, key=lambda e: e["type"] != "post"):       # posts win over pages
+        slug = e["url"].rstrip("/").rsplit("/", 1)[-1]
+        if slug:
+            SLUGS.setdefault(slug, e["url"])
+    # then categories (old addresses like /category/stoicism/ moved under their parent) and tags
+    for e in entries:
+        for c in e.get("cats", []):
+            SLUGS.setdefault(c["url"].rstrip("/").rsplit("/", 1)[-1], c["url"])
+    for d in sorted(__import__("glob").glob("tag/*/index.html")):
+        SLUGS.setdefault(d.split("/")[1], "/" + os.path.dirname(d) + "/")
+
+
+def old_links(content):
+    """Point links to old addresses on this site that no longer exist (mostly the old /year/month/slug/ ones)
+    at the post with the same slug."""
+    def fix(m):
+        url, frag = m.group(2), m.group(3) or ""
+        path = re.sub(r"^https?://(?:www\.)?davidcharles\.info", "", url) or "/"
+        if not path.startswith("/") or os.path.splitext(path.rstrip("/"))[1]:
+            return m.group(0)
+        if os.path.exists(path.strip("/") + "/index.html") or path == "/":
+            return m.group(0)
+        new = SLUGS.get(path.rstrip("/").rsplit("/", 1)[-1])
+        return f'{m.group(1)}"{new}{frag}"' if new else m.group(0)
+    return re.sub(r'(href=)"((?:https?://(?:www\.)?davidcharles\.info)?/[^"#?]*)(#[^"]*)?"', fix, content)
+
+
 def archive_links(content):
     """Point dead links at their Wayback Machine copy: images use the raw-image form (im_), embedded
     players the frame form (if_), ordinary links the normal page. Safe to run again on its own output."""
@@ -532,7 +577,7 @@ def wrap_entry(e, older, newer, extra=None):
         return
     # Substack retired its old image address (cdn.substack.com); the same images live at substackcdn.com
     content = m.group(1).replace("https://cdn.substack.com/image/", "https://substackcdn.com/image/")
-    content = add_alt_text(archive_links(content))
+    content = add_alt_text(archive_links(old_links(content)))
     c = COMMENTS_RE.search(s)
     comments = c.group(1) if c else ""
 
@@ -700,7 +745,7 @@ def build_home(issues, posts, extra="", minutes=None):
     rest = intro.replace(h1.group(0), "", 1).strip() if h1 else intro
     hero = (f'<header class="sh-hero home-hero"><img src="{HOME_HERO}" alt="" fetchpriority="high">'
             f'<div><h1>{h1.group(1) if h1 else "David Charles"}</h1>'
-            f'<div class="buttons">{SUBSCRIBE}<a class="button ghost" href="/subscribers/">Free ebooks</a></div></div></header>')
+            f'<div class="buttons">{SUBSCRIBE}<a class="button ghost" href="/books/">Free ebooks</a></div></div></header>')
     latest = ""
     if issues:
         p = issues[0]
@@ -722,13 +767,14 @@ def build_home(issues, posts, extra="", minutes=None):
             + (extra or {}).get("otd", "") + '<div id="newsletter"></div>\n' + issue_list(issues[:HOME_ISSUES], minutes)
             + (f'<p class="more-issues"><a class="button secondary" href="/newsletter-archive/">Every issue ({len(issues)}) &rarr;</a></p>\n'
                if len(issues) > HOME_ISSUES else "")
-            + SUBSCRIBE_BOX + '<script src="/assets/lock.js?v=7" defer></script>')
+            + SUBSCRIBE_BOX.replace("utm_campaign=post-end", "utm_campaign=home-end")
+            + '<script src="/assets/lock.js?v=8" defer></script>')
     write_if_changed("index.html", page(
         "David Charles", "Writer and outdoor instructor. Read every issue of my newsletter, and the archive of my blog.",
         "/", body, "/"))
     body = (archive_tabs("/newsletter-archive/") + "<h1>Newsletter archive</h1>\n"
             '<p class="intro muted">Every issue of my newsletter, newest first. Click any issue to read it on '
-            f'Substack.</p>\n<div class="buttons">{SUBSCRIBE}<a class="button secondary" href="/subscribers/">For subscribers</a></div>\n'
+            f'Substack.</p>\n<div class="buttons">{SUBSCRIBE_ARCHIVE}<a class="button secondary" href="/subscribers/">For subscribers</a></div>\n'
             + QUICK_PICK + issue_list(issues, minutes))
     write_if_changed("newsletter-archive/index.html", page(
         "Newsletter archive | David Charles",
@@ -743,8 +789,17 @@ def build_extras(posts, pages, cats, years):
             '<a class="button secondary" href="/">Go to the homepage</a></div>'
             # GoatCounter counts the page's canonical address, so every missing page showed up as /404.html.
             # Count the address people actually asked for instead, e.g. "/404/old-post/" (title "404: Not found").
-            '<script>window.goatcounter={path:function(){return "/404"+location.pathname+location.search;},'
-            'title:"404: Not found"};</script>')
+            # An old address (often /year/month/slug/ from the WordPress days, still linked from old newsletters)
+            # forwards to the post with the same slug, from /assets/slugs.json; only a real miss is counted.
+            '<script>window.goatcounter={no_onload:true};(function(){'
+            'function miss(){var n=0,t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);'
+            'window.goatcounter.count({path:"/404"+location.pathname+location.search,title:"404: Not found"});}'
+            'else if(++n>50)clearInterval(t);},200);}'
+            'var parts=location.pathname.replace(/\\/+$/,"").split("/"),slug=decodeURIComponent(parts[parts.length-1]||"").toLowerCase();'
+            'if(!slug){miss();return;}'
+            'fetch("/assets/slugs.json").then(function(r){return r.json();}).then(function(m){var to=m[slug];'
+            'if(to&&to!==location.pathname){location.replace(to+location.hash);}else miss();}).catch(miss);})();</script>')
+    write_if_changed("assets/slugs.json", json.dumps({k.lower(): v for k, v in SLUGS.items()}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
     write_if_changed("404.html", page("Page not found | David Charles", "Page not found.", "/404.html", body,
                                       noindex=True))
     urls = [("/", ""), ("/start-here/", ""), ("/newsletter-archive/", ""), ("/blog-archive/", ""), ("/series/", ""),
@@ -754,6 +809,8 @@ def build_extras(posts, pages, cats, years):
                                      for f in __import__("glob").glob("series/*/index.html")
                                      + [f for f in __import__("glob").glob("books/*/index.html")
                                         if 'name="robots" content="noindex' not in (read(f) or "")])]
+    urls += [("/" + os.path.dirname(f).replace(os.sep, "/") + "/", "") for f in sorted(__import__("glob").glob("rides/index.html")
+             + __import__("glob").glob("rides/*/index.html")) if "noindex" not in (read(f) or "noindex")]
     if os.path.exists("meet-the-forest/index.html"):
         urls.append(("/meet-the-forest/", ""))
     if "noindex" not in (read("work-with-me/index.html") or "noindex"):
@@ -787,6 +844,7 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import extras
     ctx = extras.prepare(issues, entries)
+    set_slugs(entries)
     posts, pages, cats, years = build_blog(entries, ctx)
     home_extra = extras.build_pages(ctx, entries)
     build_home(issues, posts, home_extra, ctx["minutes"])
