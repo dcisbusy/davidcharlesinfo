@@ -1973,7 +1973,7 @@ def build_meet_the_forest():
         f"{title} | David Charles",
         "Free guided walks by day and by night with David Charles in Crystal Palace Park, London.",
         "/meet-the-forest/", top + f'<div class="forest-page" data-edit-file="{FOREST}">{body}</div>',
-        image=photo or None))
+        "/meet-the-forest/", image=photo or None))
     now = datetime.datetime.now()
     walks = [{"t": w.strftime("%Y-%m-%dT%H:%M"), "x": x} for w, x in forest_walks(src) if w >= now - datetime.timedelta(hours=1)]
     tag, tag_attrs = page_text("forest-card", "With over 3,500 trees, Crystal Palace Park is more than a park — it’s a forest.", rich=False)

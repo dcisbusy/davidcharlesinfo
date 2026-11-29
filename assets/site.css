@@ -26,7 +26,7 @@ img, video, iframe, embed, object { max-width: 100%; }
 img { height: auto; }
 
 /* ---------- Top menu ---------- */
-nav.top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding-bottom: 12px;
+nav.top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding-bottom: 12px;
           border-bottom: 1px solid var(--line); font: 15px/1.4 var(--ui); }
 nav.top .name { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; font-size: 17px; }
 nav.top a { color: var(--muted); text-decoration: none; }

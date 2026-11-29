@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "37"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "38"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -116,7 +116,7 @@ def slugify(s):
 # ---------------------------------------------------------------- page template
 
 NAV = [("/start-here/", "Start here"), ("/newsletter-archive/", "Archive"), ("/series/", "Series"),
-       ("/books/", "Books"), ("/subscribers/", "Subscribers"), ("/photos/", "Photos"), ("/search/", "Search")]
+       ("/books/", "Books"), ("/meet-the-forest/", "Walks"), ("/subscribers/", "Subscribers"), ("/photos/", "Photos"), ("/search/", "Search")]
 # Pages that light up a menu item other than their own: both archives sit under "Archive"
 NAV_SAME = {"/blog-archive/": "/newsletter-archive/"}
 
