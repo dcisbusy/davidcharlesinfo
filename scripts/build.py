@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "36"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "37"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -715,7 +715,7 @@ def build_home(issues, posts, extra="", minutes=None):
         + f'<span class="label">{esc(t)}</span></a></li>' for u, t, img in HOME_DOORS if os.path.exists(img.lstrip("/")))
     body = (hero + "\n" + latest + "\n"
             f'<div class="intro home-intro" data-edit-file="{INTRO}">\n{rest}\n</div>\n'
-            + (extra or {}).get("books", "") +
+            + (extra or {}).get("forest", "") + (extra or {}).get("books", "") +
             f'<ul class="sh-doors home-doors">{doors}</ul>\n'
             '<aside class="continue-home" hidden><h2 class="section">Carry on reading</h2><ul></ul></aside>\n'
             + (extra or {}).get("otd", "") + '<div id="newsletter"></div>\n' + issue_list(issues[:HOME_ISSUES], minutes)
@@ -753,6 +753,8 @@ def build_extras(posts, pages, cats, years):
                                      for f in __import__("glob").glob("series/*/index.html")
                                      + [f for f in __import__("glob").glob("books/*/index.html")
                                         if 'name="robots" content="noindex' not in (read(f) or "")])]
+    if os.path.exists("meet-the-forest/index.html"):
+        urls.append(("/meet-the-forest/", ""))
     if "noindex" not in (read("work-with-me/index.html") or "noindex"):
         urls.append(("/work-with-me/", ""))
     urls += [(p["url"], p["date"]) for p in posts] + [(p["url"], "") for p in pages]

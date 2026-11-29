@@ -1911,6 +1911,7 @@ def build_pages(ctx, entries):
     build_picker(stories, entries)
     build_timeline(stories, ctx["series"])
     build_work_with_me()
+    forest = build_meet_the_forest()
     build_editor_setup()
     build_evidence()
     build_evidence_edit()
@@ -1918,7 +1919,79 @@ def build_pages(ctx, entries):
     search_records(stories, entries)
     print(f"Map: {sum(1 for s in stories if s.get('place'))} stories placed; photo wall: {n} photos; "
           f"{len(ctx['series'])} series")
-    return {"otd": otd, "books": home_books()}
+    return {"otd": otd, "books": home_books(), "forest": forest}
+
+
+
+# ---------------------------------------------------------------- Meet The Forest: in-person walks
+FOREST = "data/meet-the-forest.html"
+WALK_DATE = re.compile(
+    r"^\s*(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(" + "|".join(m[:3] for m in MONTHS)
+    + r")[a-z]*\.?(?:,?\s+(\d{4}))?(?:,?\s+(?:at\s+)?(\d{1,2})(?:[:.](\d\d))?\s*(am|pm))?", re.I)
+
+
+def forest_walks(src, today=None):
+    """Every list line in the Meet The Forest file that starts with a date, as (when, plain text), oldest first.
+    Without a year, the next such date is assumed (a date up to 60 days ago counts as this year's)."""
+    today = today or datetime.date.today()
+    out = []
+    for li in re.findall(r"<li\b[^>]*>(.*?)</li>", src, re.S):
+        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", li))).strip()
+        m = WALK_DATE.match(text)
+        if not m:
+            continue
+        day, month = int(m.group(1)), [x[:3].lower() for x in MONTHS].index(m.group(2).lower()) + 1
+        try:
+            if m.group(3):
+                d = datetime.date(int(m.group(3)), month, day)
+            else:
+                d = datetime.date(today.year, month, day)
+                if d < today - datetime.timedelta(days=60):
+                    d = datetime.date(today.year + 1, month, day)
+        except ValueError:
+            continue
+        hour, minute = (int(m.group(4)) % 12 + (12 if m.group(6).lower() == "pm" else 0), int(m.group(5) or 0)) \
+            if m.group(4) else (23, 59)          # no time: it counts as upcoming until the end of that day
+        out.append((datetime.datetime(d.year, d.month, d.day, hour, minute), text))
+    return sorted(out)
+
+
+def build_meet_the_forest():
+    """/meet-the-forest/ from data/meet-the-forest.html (editable in place), and the homepage card, whose
+    'next walk' line is the earliest dated line that hasn't happened yet (picked again in the reader's browser,
+    so it stays right between builds)."""
+    src = read(FOREST)
+    if not src:
+        return ""
+    photo = re.search(r"^\s*photo:\s*(\S+)", src, re.M)
+    photo = photo.group(1) if photo else ""
+    body = re.sub(r"<!--(?!content:).*?-->\s*", "", src, flags=re.S).strip()
+    h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
+    title = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else "Meet The Forest"
+    top = f'<img class="forest-photo" src="{esc(photo)}" alt="" fetchpriority="high">' if photo else ""
+    write_if_changed("meet-the-forest/index.html", page(
+        f"{title} | David Charles",
+        "Free guided walks by day and by night with David Charles in Crystal Palace Park, London.",
+        "/meet-the-forest/", top + f'<div class="forest-page" data-edit-file="{FOREST}">{body}</div>',
+        image=photo or None))
+    now = datetime.datetime.now()
+    walks = [{"t": w.strftime("%Y-%m-%dT%H:%M"), "x": x} for w, x in forest_walks(src) if w >= now - datetime.timedelta(hours=1)]
+    tag, tag_attrs = page_text("forest-card", "With over 3,500 trees, Crystal Palace Park is more than a park — it’s a forest.", rich=False)
+    none, none_attrs = page_text("forest-none", "No walks open for booking right now.", rich=False)
+    nxt = (f'<span class="forest-next-label">Next walk:</span> {esc(walks[0]["x"])}' if walks
+           else f'<span{none_attrs}>{none}</span>')
+    pic = f'<img src="{esc(photo)}" alt="" loading="lazy" decoding="async">' if photo else ""
+    return (f'<a class="home-forest" href="/meet-the-forest/">{pic}<div>'
+            f'<span class="kicker">Walks in person</span><h2>{esc(title)}</h2><p{tag_attrs}>{tag}</p>'
+            f'<p class="forest-next" data-walks="{esc(json.dumps(walks, ensure_ascii=False))}" data-none="{esc(none)}">{nxt}</p>'
+            '<span class="button primary">Dates and details &rarr;</span></div></a>\n'
+            # pick the next walk again in the browser, in case a walk has passed since the site was last built
+            '<script>(function(){var p=document.querySelector(".forest-next");if(!p)return;'
+            'var w=JSON.parse(p.getAttribute("data-walks")||"[]"),n=Date.now()-36e5;'
+            'w=w.filter(function(x){return new Date(x.t).getTime()>=n;});'
+            'if(!w.length){if(p.querySelector(".forest-next-label"))p.textContent=p.getAttribute("data-none");return;}'
+            'var s=document.createElement("span");s.className="forest-next-label";s.textContent="Next walk:";'
+            'p.textContent="";p.appendChild(s);p.appendChild(document.createTextNode(" "+w[0].x));})();</script>\n')
 
 
 def home_books():
