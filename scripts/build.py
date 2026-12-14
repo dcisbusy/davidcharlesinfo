@@ -223,6 +223,8 @@ def page(title, description, path, body, current=None, image=None, kind="website
 
 # Old pages folded into newer ones: the old address forwards to the new place
 MOVED = {"/work-with-me/": SUBSTACK, "/writing-services/": SUBSTACK,   # Nov 2026: contact is through Substack
+         "/contact-david/": SUBSTACK,                                           # old contact page (Dec 2026)
+         "/comedy-courses/": "/category/creative-writing/foiled-comedy-writing/",   # old Chalk + Charms course page
          "/shop/": "/books/#other-books", "/timeline/": "/twenty-years/", "/numbers/": "/twenty-years/#numbers"}
 
 
