@@ -176,3 +176,17 @@
     goatcounter.count({ path: "out-" + shop, title: (a.textContent || "").trim().slice(0, 60) + " · " + location.pathname, event: true });
   }, true);
 })();
+
+// Keyboard shortcut for search (Dec 2026): press / or Ctrl+K (⌘K on a Mac) anywhere on the site.
+// On the search page it jumps to the search box; elsewhere it opens the search page.
+// Ignored while typing in a box or editing a page.
+document.addEventListener("keydown", function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+  var slash = e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
+  var k = (e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+  if (!slash && !k) return;
+  e.preventDefault();
+  var box = document.querySelector("#search input");
+  if (box) { box.focus(); box.select(); } else { location.href = "/search/"; }
+});

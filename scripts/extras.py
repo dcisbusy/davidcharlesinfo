@@ -1838,7 +1838,7 @@ def search_records(stories, entries):
             '<script src="/pagefind/pagefind-ui.js"></script>\n'
             '<script>window.addEventListener("DOMContentLoaded",function(){var ui=new PagefindUI({element:"#search",'
             'showSubResults:false,showImages:false,translations:{placeholder:"Search 20 years of '
-            'writing"}});var q=new URLSearchParams(location.search).get("q");if(q){ui.triggerSearch(q);}});</script>')
+            'writing"}});var q=new URLSearchParams(location.search).get("q");if(q){ui.triggerSearch(q);}var n=0,t=setInterval(function(){var i=document.querySelector("#search input");if(i){clearInterval(t);i.focus();}else if(++n>40)clearInterval(t);},50);});</script>')
     write_if_changed("search/index.html", page("Search | David Charles", "Search David Charles's writing.", "/search/",
                                                body, "/search/"))
 
