@@ -776,3 +776,20 @@ footer.site-foot .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 footer.site-foot a { color: var(--muted); }
 footer.site-foot a:hover { color: var(--accent); }
 main { padding-bottom: 40px; }
+
+/* "Share this with someone" panel (Dec 2026) */
+.share-panel { margin: 36px 0 8px; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 12px; }
+.share-panel h2 { margin: 0 0 14px; padding: 0; border: 0; font: 400 1.5em/1.25 var(--serif); text-transform: none;
+                  letter-spacing: 0; color: var(--ink); }
+.share-places { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.share-place { font: 600 15px/1 var(--ui); min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+               color: var(--accent); background: var(--bg); border: 1.5px solid var(--accent); }
+.share-place[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.share-label { display: block; font: 600 14px/1.3 var(--ui); color: var(--muted); margin-bottom: 6px; }
+.share-text { width: 100%; box-sizing: border-box; font: 17px/1.55 var(--serif); color: var(--ink); background: var(--bg);
+              padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.share-text:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.share-note { margin: 6px 0 14px; font: 14px/1.4 var(--ui); color: var(--muted); }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-buttons .button { cursor: pointer; }
+.share-buttons button.button.secondary { font: 600 15px/1 var(--ui); }

@@ -190,3 +190,45 @@ document.addEventListener("keydown", function (e) {
   var box = document.querySelector("#search input");
   if (box) { box.focus(); box.select(); } else { location.href = "/search/"; }
 });
+
+// "Share this with someone" panel (Dec 2026): pick a place, edit the message, then send it with a link to this page.
+(function () {
+  var panel = document.querySelector(".share-panel");
+  if (!panel) return;
+  var box = panel.querySelector(".share-text"), current = "";
+  var chips = panel.querySelectorAll(".share-place");
+  if (chips.length) current = chips[0].textContent;
+  var canon = document.querySelector('link[rel="canonical"]');
+  var url = (canon ? canon.href : location.origin + location.pathname) + "?ref=share";
+  var title = (document.querySelector("h1") || {}).textContent || document.title;
+  function text() { return box.value.trim(); }
+  function refresh() {
+    panel.querySelector(".share-wa").href = "https://wa.me/?text=" + encodeURIComponent(text() + " " + url);
+    panel.querySelector(".share-mail").href = "mailto:?subject=" + encodeURIComponent(title.trim()) +
+      "&body=" + encodeURIComponent(text() + "\n\n" + url);
+  }
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener("click", function () {
+      var place = c.textContent;
+      if (current && box.value.indexOf(current) >= 0) box.value = box.value.replace(current, place);
+      current = place;
+      Array.prototype.forEach.call(chips, function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      refresh();
+    });
+  });
+  box.addEventListener("input", refresh);
+  refresh();
+  var send = panel.querySelector(".share-native");
+  if (navigator.share) {
+    send.hidden = false;
+    send.addEventListener("click", function () {
+      navigator.share({ title: title.trim(), text: text(), url: url }).catch(function () {});
+    });
+  }
+  var copy = panel.querySelector(".share-copy");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text() + " " + url).then(done, function () {});
+    else { box.value = text() + " " + url; box.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+  });
+})();

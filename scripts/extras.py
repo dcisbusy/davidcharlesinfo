@@ -20,7 +20,7 @@ import sys
 from urllib.parse import quote
 
 import build  # noqa: E402
-from build import (sub_url, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, TIP_LINE, chips, esc, file_for, nice, page, read, write_if_changed)
+from build import (sub_url, share_panel, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, TIP_LINE, chips, esc, file_for, nice, page, read, write_if_changed)
 
 STOP = set("""
 a about above after again against all am an and any are aren't as at be because been before being below between both
@@ -1438,7 +1438,7 @@ def build_series_pages(series_list):
                 f'{years}, in order.</p>\n<div class="buttons"><a class="button primary" href="{esc(first["url"])}">'
                 f'Start at part 1</a>{book_button(sr["slug"])}</div>\n'
                 f'<p class="continue" data-series="{esc(sr["slug"])}" hidden></p>\n<ol class="series-cards">{rows}</ol>'
-                + series_book_card(sr["slug"]))
+                + series_book_card(sr["slug"]) + share_panel())
         write_if_changed(f'series/{sr["slug"]}/index.html', page(f'{sr["name"]} | David Charles', sr["description"],
                                                                  f'/series/{sr["slug"]}/', body,
                                                                  image=cover["photo"] if cover else None))
@@ -1955,7 +1955,7 @@ def build_meet_the_forest():
     write_if_changed("meet-the-forest/index.html", page(
         f"{title} | David Charles",
         "Free guided walks by day and by night with David Charles in Crystal Palace Park, London.",
-        "/meet-the-forest/", top + f'<div class="forest-page" data-edit-file="{FOREST}">{body}</div>',
+        "/meet-the-forest/", top + f'<div class="forest-page" data-edit-file="{FOREST}">{body}</div>' + share_panel(),
         "/meet-the-forest/", image=photo or None))
     now = datetime.datetime.now()
     walks = [{"t": w.strftime("%Y-%m-%dT%H:%M"), "x": x} for w, x in forest_walks(src) if w >= now - datetime.timedelta(hours=1)]

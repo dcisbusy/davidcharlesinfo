@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "41"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "42"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -300,6 +300,33 @@ TIP_LINE = (f'<p class="tip"><span{_TTA}>{_TT}</span> <a class="tip-link" href="
             f'data-goatcounter-click="tip-paypal"><span{_TBA}>{_TB}</span> &rarr;</a></p>')
 _BP, _BPA = page_text("books-plug", "Or take a story with you: free ebooks and paperbacks.", rich=False)
 _SP, _SPA = page_text("subscribers-plug", "Already a subscriber? Unlock the ebooks and maps.", rich=False)
+def share_panel():
+    """'Share this with someone' (Dec 2026): a ready-made message the reader edits, a choice of where to meet that
+    fills it in, then Send (the phone's own share menu), WhatsApp, Email or Copy, with a link to this page.
+    Words in data/page-text.json: share-heading (editable on the page), share-message ({place} marks where the
+    place goes) and share-places (separated by |). assets/site.js does the rest; each send counts in GoatCounter."""
+    heading, attrs = page_text("share-heading", "Share this with someone", rich=False)
+    msg = html.unescape(page_text("share-message", "Hey – reading this made me think of you. "
+                                                   "Fancy catching up {place}?", rich=False)[0])
+    places = [p.strip() for p in html.unescape(page_text(
+        "share-places", "in the park|in the woods|on the beach", rich=False)[0]).split("|") if p.strip()]
+    first = places[0] if places else ""
+    chips = "".join(f'<button type="button" class="share-place" aria-pressed="{"true" if i == 0 else "false"}">'
+                    f'{html.escape(p)}</button>' for i, p in enumerate(places))
+    return (f'<section class="share-panel" data-share-places="{html.escape(json.dumps(places))}">'
+            f'<h2{attrs}>{heading}</h2>'
+            + (f'<div class="share-places" role="group" aria-label="Where?">{chips}</div>' if "{place}" in msg and places else "")
+            + '<label class="share-label" for="share-text">Your message (edit it before you send)</label>'
+            f'<textarea id="share-text" class="share-text" rows="3">{html.escape(msg.replace("{place}", first))}</textarea>'
+            '<p class="share-note">A link to this page goes with it.</p>'
+            '<div class="share-buttons">'
+            '<button type="button" class="button primary share-native" data-goatcounter-click="share-send" hidden>Send&hellip;</button>'
+            '<a class="button secondary share-wa" href="https://wa.me/" target="_blank" rel="noopener" data-goatcounter-click="share-whatsapp">WhatsApp</a>'
+            '<a class="button secondary share-mail" href="mailto:" data-goatcounter-click="share-email">Email</a>'
+            '<button type="button" class="button secondary share-copy" data-goatcounter-click="share-copy">Copy</button>'
+            '</div></section>')
+
+
 SUBSCRIBE_BOX = (
     f'<aside class="newsletter-box subscribe-box"><h2{_SHA}>{_SH}</h2>'
     f'<p{_STA}>{_ST}</p>'
@@ -635,6 +662,8 @@ def wrap_entry(e, older, newer, extra=None):
     body.append(f'<div class="entry-content">\n<!--content:start-->{content}<!--content:end-->\n</div>')
     if extra.get("series"):
         body.append(extra["series"])
+    if e["type"] == "post":
+        body.append(share_panel())
     if e["type"] == "post" or words > 300:
         body.append(SUBSCRIBE_BOX)
     if e["type"] == "post":
