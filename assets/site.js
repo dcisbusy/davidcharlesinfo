@@ -222,7 +222,9 @@ document.addEventListener("keydown", function (e) {
   if (navigator.share) {
     send.hidden = false;
     send.addEventListener("click", function () {
-      navigator.share({ title: title.trim(), text: text(), url: url }).catch(function () {});
+      // Message and link go together as the text: many apps (WhatsApp and others on Android, Windows) keep only
+      // the link and drop the text when a separate url is given.
+      navigator.share({ title: title.trim(), text: text() + " " + url }).catch(function () {});
     });
   }
   var copy = panel.querySelector(".share-copy");
