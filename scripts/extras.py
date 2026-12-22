@@ -1895,6 +1895,7 @@ def build_pages(ctx, entries):
     build_picker(stories, entries)
     build_timeline(stories, ctx["series"])
     forest = build_meet_the_forest()
+    build_tree_deck()
     build_editor_setup()
     build_evidence()
     build_evidence_edit()
@@ -1904,6 +1905,65 @@ def build_pages(ctx, entries):
           f"{len(ctx['series'])} series")
     return {"otd": otd, "books": home_books(), "forest": forest}
 
+
+# ---------------------------------------------------------------- Tree feelings deck: prototype
+DECK = "data/tree-deck.json"
+
+
+def build_tree_deck():
+    """/tree-deck/: a prototype of the tree feelings deck, kept out of search and the menu while it's drafted.
+    The cards come from data/tree-deck.json (made from the working spreadsheet); the drawing is done by
+    tree-deck/deck.js and tree-deck/deck.css."""
+    data = read(DECK)
+    if not data:
+        return
+    title, title_attrs = build.page_text("deck-title", "Tree feelings deck", rich=False)
+    intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
+    js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
+    chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
+    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=4">
+<div class="deck-page">
+<h1{title_attrs}>{title}</h1>
+<p class="deck-intro"{intro_attrs}>{intro}</p>
+<div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
+<button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
+<button type="button" role="tab" id="tab-draw" aria-controls="panel-draw" aria-selected="false" tabindex="-1">Draw a card</button>
+<button type="button" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="false" tabindex="-1">All 52</button>
+</div>
+<section class="deck-panel" id="panel-feel" role="tabpanel" aria-labelledby="tab-feel">
+<h2><label for="deck-range">Out of 10, how are you feeling?</label></h2>
+<div class="deck-score"><input type="range" id="deck-range" min="2" max="10" step="1" value="6"><output id="deck-out" for="deck-range">6</output></div>
+<div class="deck-scale" aria-hidden="true"><span>2 · low</span><span>10 · high</span></div>
+<div class="deck-row" style="margin-top:14px">
+<button type="button" class="deck-chip" data-mode="mixed" aria-pressed="false">Mixed feelings</button>
+<button type="button" class="deck-chip" data-mode="court" aria-pressed="false">Hard to name</button>
+</div>
+<p class="deck-count" id="deck-feel-count" aria-live="polite"></p>
+<div class="deck-grid" id="deck-feel-grid"></div>
+</section>
+<section class="deck-panel" id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
+<div class="deck-draw">
+<div class="deck-row"><button type="button" class="deck-btn primary" id="deck-draw-btn">Draw a card</button>
+<label><input type="checkbox" id="deck-only-season"> Only <span id="deck-season-name">this season</span></label></div>
+<p class="deck-count" id="deck-draw-live" aria-live="polite"></p>
+<div id="deck-draw-out"></div>
+</div>
+</section>
+<section class="deck-panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+<div class="deck-row">{chip("All", True)}{chip("Spring")}{chip("Summer")}{chip("Autumn")}{chip("Winter")}
+<input type="search" class="deck-search" id="deck-q" placeholder="Search feelings or trees" aria-label="Search feelings or trees"></div>
+<p class="deck-count" id="deck-all-count" aria-live="polite"></p>
+<div class="deck-grid" id="deck-all-grid"></div>
+</section>
+<p class="deck-note">Prototype. Pictures: Jacob George Strutt, <i>Sylva Britannica</i> (1826) and Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885), public domain via the Biodiversity Heritage Library. Tree counts: GLA London Public Realm Trees (OGL v3).</p>
+</div>
+<dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><button type="button" class="deck-btn deck-close">Close</button><div class="deck-detail"></div></dialog>
+<script type="application/json" id="deck-data">{js}</script>
+<script src="/tree-deck/deck.js?v=1" defer></script>
+"""
+    write_if_changed("tree-deck/index.html", page(
+        f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
+        "/tree-deck/", body, noindex=True))
 
 
 # ---------------------------------------------------------------- Meet The Forest: in-person walks
