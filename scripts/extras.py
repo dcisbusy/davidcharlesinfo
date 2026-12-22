@@ -1971,11 +1971,24 @@ def build_tree_deck():
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/tree-deck/deck.js?v=6" defer></script>
+<script src="/tree-deck/deck.js?v=7" defer></script>
 """
     write_if_changed("tree-deck/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
         "/tree-deck/", body, noindex=True))
+    # One small page per card, so a shared link previews that card (WhatsApp and the like read these
+    # tags but don't run scripts). The page sends people straight on to the card in the deck.
+    deck_name = html.unescape(title)
+    for c in json.loads(data)["cards"]:
+        slug = c["slug"]
+        img = f"/cards/tree-deck--{slug}.jpg"
+        body = (f'<p><a href="/tree-deck/#{slug}"><img src="{img}" alt="{esc(c["emotion"])}: {esc(c["short"])}" '
+                f'width="1200" height="630" style="width:100%;height:auto;border-radius:12px"></a></p>'
+                f'<p><a href="/tree-deck/#{slug}">Open {esc(c["emotion"])} in the deck</a></p>'
+                f'<script>location.replace("/tree-deck/#{slug}");</script>')
+        write_if_changed(f"tree-deck/{slug}/index.html", page(
+            f"{c['emotion']} · {c['tree']} | {deck_name}", f"{c['short']} {c['sentence']}",
+            f"/tree-deck/{slug}/", body, noindex=True))
 
 
 # ---------------------------------------------------------------- Meet The Forest: in-person walks

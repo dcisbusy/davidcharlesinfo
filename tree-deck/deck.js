@@ -114,7 +114,7 @@
     if (history.replaceState) history.replaceState(null, "", "#" + c.slug);
   }
   // 1. a link for every card, and a way to send it
-  function link(c) { return location.origin + location.pathname + "#" + c.slug; }
+  function link(c) { return location.origin + "/tree-deck/" + c.slug + "/"; } // that page has the preview picture
   function share(c, btn) {
     var url = link(c), title = c.emotion + " · " + c.tree;
     if (navigator.share) { navigator.share({ title: title, text: c.emotion + ": " + c.short, url: url }).catch(function () {}); return; }

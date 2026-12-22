@@ -677,7 +677,7 @@
    "count": 1,
    "status": "Native",
    "sentence": "Juniper needles are sharp enough to draw blood.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; berries ripen blue-black in autumn",
    "pics": {
     "top": {
      "src": "t-juniperus-top.jpg",
@@ -695,9 +695,8 @@
    "family": "edge",
    "slug": "anger",
    "months": [
-    6,
-    7,
-    8
+    9,
+    10
    ],
    "near": [
     "frustration",
@@ -1707,7 +1706,7 @@
    "count": 8,
    "status": "Native",
    "sentence": "Alder holds next spring's catkins beside last year's cones.",
-   "moment": "Catkins form autumn, open Feb",
+   "moment": "Catkins form in autumn and hang all winter, opening February",
    "pics": {
     "top": {
      "src": "t-alnus-top.jpg",
@@ -1725,9 +1724,11 @@
    "family": "bright",
    "slug": "anticipation",
    "months": [
-    2,
     10,
-    11
+    11,
+    12,
+    1,
+    2
    ],
    "near": [
     "hope",
@@ -1750,7 +1751,7 @@
    "count": 1,
    "status": "Introduced late 1500s; now invasive",
    "sentence": "Almost nothing grows in the shade of cherry laurel.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; white flower spikes April–May",
    "pics": {
     "top": {
      "src": "n-laurel-top.jpg",
@@ -1768,9 +1769,8 @@
    "family": "low",
    "slug": "despair",
    "months": [
-    12,
-    1,
-    2
+    4,
+    5
    ],
    "near": [
     "sadness",
@@ -1793,7 +1793,7 @@
    "count": 1,
    "status": "Long-established introduction",
    "sentence": "There is only one white poplar in the park.",
-   "moment": "Bare white bark in winter",
+   "moment": "White bark stands out when bare, December–February",
    "pics": {
     "top": {
      "src": "n-wpoplar-top.jpg",
@@ -1837,7 +1837,7 @@
    "count": 17,
    "status": "Native or ancient introduction – debated",
    "sentence": "Old crack-willows split and drop limbs without warning.",
-   "moment": "Winter storms",
+   "moment": "Catkins March–April; branches crack off in winter storms",
    "pics": {
     "top": {
      "src": "n-crack-top.jpg",
@@ -1856,9 +1856,8 @@
    "family": "edge",
    "slug": "dread",
    "months": [
-    12,
-    1,
-    2
+    3,
+    4
    ],
    "near": [
     "anxiety",
@@ -1881,7 +1880,7 @@
    "count": 4,
    "status": "Long grown in Britain; date uncertain",
    "sentence": "Poets and scholars were crowned with bay leaves.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; small yellow flowers March–April",
    "pics": {
     "top": {
      "src": "t-laurus-top.jpg",
@@ -1899,9 +1898,8 @@
    "family": "calm",
    "slug": "pensiveness",
    "months": [
-    12,
-    1,
-    2
+    3,
+    4
    ],
    "near": [
     "serenity",
@@ -1924,7 +1922,7 @@
    "count": 4,
    "status": "Native (wild only in Scotland now)",
    "sentence": "Wind sighs through the needles of the Scots pine.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; new shoots (candles) May",
    "pics": {
     "top": {
      "src": "s-dunmore-wide.jpg",
@@ -1943,9 +1941,7 @@
    "family": "calm",
    "slug": "serenity",
    "months": [
-    12,
-    1,
-    2
+    5
    ],
    "near": [
     "relaxation",
@@ -1968,7 +1964,7 @@
    "count": 13,
    "status": "Introduced 1500s",
    "sentence": "The holm oak stays green right through winter.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; catkins May–June",
    "pics": {
     "top": {
      "src": "n-holm-top.jpg",
@@ -1988,9 +1984,8 @@
    "family": "moved",
    "slug": "trust",
    "months": [
-    12,
-    1,
-    2
+    5,
+    6
    ],
    "near": [
     "amae",
@@ -2013,7 +2008,7 @@
    "count": 28,
    "status": "Native",
    "sentence": "Sessile oaks share their soil with fungi that link one tree to the next.",
-   "moment": "Bare in winter",
+   "moment": "New leaves May, acorns September–October",
    "pics": {
     "top": {
      "src": "n-sessile-top.jpg",
@@ -2032,9 +2027,9 @@
    "family": "moved",
    "slug": "belonging",
    "months": [
-    12,
-    1,
-    2
+    5,
+    9,
+    10
    ],
    "near": [
     "trust",
@@ -2057,7 +2052,7 @@
    "count": 41,
    "status": "Native",
    "sentence": "Hornbeam keeps its dead leaves through winter, sheltering small birds.",
-   "moment": "Winter (marcescence)",
+   "moment": "Keeps its brown leaves through winter (marcescence)",
    "pics": {
     "top": {
      "src": "t-carpinus-top.jpg",
@@ -2075,6 +2070,7 @@
    "family": "moved",
    "slug": "compassion",
    "months": [
+    11,
     12,
     1,
     2
@@ -2100,7 +2096,7 @@
    "count": 127,
    "status": "Native",
    "sentence": "Holly berries feed the birds when little else will.",
-   "moment": "December berries",
+   "moment": "Berries November–January",
    "pics": {
     "top": {
      "src": "t-ilex-top.jpg",
@@ -2118,7 +2114,9 @@
    "family": "moved",
    "slug": "love",
    "months": [
-    12
+    11,
+    12,
+    1
    ],
    "near": [
     "compassion",
@@ -2141,7 +2139,7 @@
    "count": 15,
    "status": "Introduced mid-1600s",
    "sentence": "The cedar of Lebanon's home forests are mostly gone.",
-   "moment": "Evergreen",
+   "moment": "Evergreen; cones break up on the branches over winter",
    "pics": {
     "top": {
      "src": "s-enfield-wide.jpg",
@@ -2159,6 +2157,7 @@
    "family": "longing",
    "slug": "hiraeth",
    "months": [
+    11,
     12,
     1,
     2
@@ -2184,7 +2183,7 @@
    "count": 8,
    "status": "Native",
    "sentence": "Dutch elm disease took the elms from the English landscape.",
-   "moment": "Bare in winter",
+   "moment": "Purple flowers February–March, papery seeds April",
    "pics": {
     "top": {
      "src": "s-bagots-wide.jpg",
@@ -2202,9 +2201,9 @@
    "family": "low",
    "slug": "solastalgia",
    "months": [
-    12,
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "near": [
     "hiraeth",
@@ -2227,7 +2226,7 @@
    "count": 68,
    "status": "Native",
    "sentence": "The yew shelters, and roots wherever it touches ground.",
-   "moment": "Evergreen; berries Sept–Oct",
+   "moment": "Evergreen; red berries September–October",
    "pics": {
     "top": {
      "src": "yew-wide.jpg",
@@ -2247,10 +2246,7 @@
    "slug": "amae",
    "months": [
     9,
-    10,
-    12,
-    1,
-    2
+    10
    ],
    "near": [
     "trust",
