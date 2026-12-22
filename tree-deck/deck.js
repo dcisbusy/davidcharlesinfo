@@ -37,12 +37,12 @@
   }
   function index(c, corner) {
     var d = el("div", { "class": "tc-idx " + corner, "aria-hidden": corner === "br" ? "true" : "false" });
-    d.appendChild(el("b", { text: c.val }));
+    d.appendChild(el("b", { text: c.val, "class": (c.val === "6" || c.val === "9") ? "u" : "" }));
     d.insertAdjacentHTML("beforeend", ICONS[c.suit].corner);
     return d;
   }
   function card(c) {
-    var t = el("div", { "class": "tcard s-" + c.suit.toLowerCase() });
+    var t = el("div", { "class": "tcard s-" + c.suit.toLowerCase() + (c.emotion.length > 13 ? " long" : "") });
     t.appendChild(picture(c, "top"));
     t.appendChild(el("div", { "class": "tc-band" }, [
       el("div", { "class": "tc-kick", text: c.suit + " · " + c.tree }),
