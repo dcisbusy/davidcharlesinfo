@@ -1724,11 +1724,11 @@
    "family": "bright",
    "slug": "anticipation",
    "months": [
+    1,
+    2,
     10,
     11,
-    12,
-    1,
-    2
+    12
    ],
    "near": [
     "hope",
@@ -1812,9 +1812,9 @@
    "family": "low",
    "slug": "loneliness",
    "months": [
-    12,
     1,
-    2
+    2,
+    12
    ],
    "near": [
     "sadness",
@@ -2070,10 +2070,10 @@
    "family": "moved",
    "slug": "compassion",
    "months": [
-    11,
-    12,
     1,
-    2
+    2,
+    11,
+    12
    ],
    "near": [
     "love",
@@ -2114,9 +2114,9 @@
    "family": "moved",
    "slug": "love",
    "months": [
+    1,
     11,
-    12,
-    1
+    12
    ],
    "near": [
     "compassion",
@@ -2157,10 +2157,10 @@
    "family": "longing",
    "slug": "hiraeth",
    "months": [
-    11,
-    12,
     1,
-    2
+    2,
+    11,
+    12
    ],
    "near": [
     "saudade",
