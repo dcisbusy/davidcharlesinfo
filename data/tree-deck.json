@@ -1,5 +1,37 @@
 {
  "note": "Draft card data for the tree feelings deck prototype (Option C, natives). Generated from the working spreadsheet; edit there.",
+ "families": [
+  {
+   "id": "edge",
+   "name": "On edge",
+   "hint": "scared, uneasy, cross or stuck"
+  },
+  {
+   "id": "low",
+   "name": "Low",
+   "hint": "sad, flat, let down or alone"
+  },
+  {
+   "id": "longing",
+   "name": "Longing",
+   "hint": "missing someone, somewhere or some time"
+  },
+  {
+   "id": "calm",
+   "name": "Calm",
+   "hint": "settled, relieved, at ease"
+  },
+  {
+   "id": "bright",
+   "name": "Bright",
+   "hint": "curious, lively, glad"
+  },
+  {
+   "id": "moved",
+   "name": "Moved",
+   "hint": "touched, close, full-hearted"
+  }
+ ],
  "cards": [
   {
    "id": "a-spring",
@@ -31,7 +63,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the silver birch, the downy birch's close relative."
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "2-spring",
@@ -62,7 +95,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Padus avium, bird cherry"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "3-spring",
@@ -93,7 +127,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus tremula, aspen"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "4-spring",
@@ -125,7 +160,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the ordinary beech; the Dawyck beech is its upright form."
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "5-spring",
@@ -157,7 +193,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the ordinary oak; the cypress oak is its upright form."
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "6-spring",
@@ -188,7 +225,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "7-spring",
@@ -219,7 +257,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Prunus domestica, wild plum"
     ],
     "short": "Sowerby c.1807"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "8-spring",
@@ -250,7 +289,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix caprea, goat willow"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "9-spring",
@@ -281,7 +321,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Crataegus oxyacantha, hawthorn"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "10-spring",
@@ -313,7 +354,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "j-spring",
@@ -344,7 +386,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Sorbus aucuparia, rowan"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "q-spring",
@@ -376,7 +419,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "k-spring",
@@ -408,7 +452,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Pyrus domestica, service tree"
     ],
     "short": "Loudon 1838 · Sowerby"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "a-summer",
@@ -440,7 +485,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "2-summer",
@@ -471,7 +517,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Acer platanoides, Norway maple"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "3-summer",
@@ -502,7 +549,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juniperus communis, juniper"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "4-summer",
@@ -533,7 +581,8 @@
      "Etching: Jacob George Strutt, Sylva Britannica (1826), “Sycamore at Bishopton, Renfrewshire”"
     ],
     "short": "Strutt 1826"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "5-summer",
@@ -566,7 +615,8 @@
     ],
     "short": "Strutt 1826 · Thomé 1885",
     "note": "The pictures show the black poplar, the species the Lombardy poplar comes from."
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "6-summer",
@@ -598,7 +648,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "7-summer",
@@ -629,7 +680,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Morus nigra, black mulberry"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "8-summer",
@@ -662,7 +714,8 @@
     ],
     "short": "Strutt 1826 · Thomé 1885",
     "note": "Thomé's plate shows the golden willow, a form of the white willow."
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "9-summer",
@@ -694,7 +747,8 @@
     ],
     "short": "Strutt 1826",
     "note": "Strutt drew an oriental plane, one parent of the London plane."
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "10-summer",
@@ -726,7 +780,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Sambucus nigra, common elder"
     ],
     "short": "Loudon 1838 · Sowerby"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "j-summer",
@@ -758,7 +813,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Castanea vulgaris, sweet chestnut"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "q-summer",
@@ -789,7 +845,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Pyrus aria, white beam-tree"
     ],
     "short": "Sowerby c.1808"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "k-summer",
@@ -820,7 +877,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "a-autumn",
@@ -851,7 +909,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Arbutus unedo, strawberry-tree"
     ],
     "short": "Sowerby c.1811"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "2-autumn",
@@ -882,7 +941,8 @@
      "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Great Ash in Woburn Park”"
     ],
     "short": "Strutt 1826"
-   }
+   },
+   "family": "low"
   },
   {
    "id": "3-autumn",
@@ -915,7 +975,8 @@
     ],
     "short": "Strutt 1826 · Thomé 1885",
     "note": "Thomé's plate shows the field elm, the group the English elm belongs to."
-   }
+   },
+   "family": "low"
   },
   {
    "id": "4-autumn",
@@ -947,7 +1008,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the orchard apple, descended in part from the crab."
-   }
+   },
+   "family": "low"
   },
   {
    "id": "5-autumn",
@@ -979,7 +1041,8 @@
      "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Cerris. The bitter, or Turkey, Oak”"
     ],
     "short": "Loudon 1838"
-   }
+   },
+   "family": "low"
   },
   {
    "id": "6-autumn",
@@ -1011,7 +1074,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Aesculus hippocastanum, horse-chestnut"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "7-autumn",
@@ -1042,7 +1106,8 @@
      "Etching: Jacob George Strutt, Sylva Britannica (1826), “Maple at Boldre, in the New Forest”"
     ],
     "short": "Strutt 1826"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "8-autumn",
@@ -1073,7 +1138,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus communis, pear"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "9-autumn",
@@ -1105,7 +1171,8 @@
     ],
     "short": "Strutt 1826",
     "note": "Strutt drew a common ash; the golden ash is its yellow-barked form."
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "10-autumn",
@@ -1137,7 +1204,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Quercus pedunculata, oak"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "j-autumn",
@@ -1168,7 +1236,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juglans regia, walnut"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "q-autumn",
@@ -1200,7 +1269,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "k-autumn",
@@ -1232,7 +1302,8 @@
     ],
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the green beech; the copper beech is its purple-leaved form."
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "a-winter",
@@ -1263,7 +1334,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Alnus glutinosa, alder"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "bright"
   },
   {
    "id": "2-winter",
@@ -1294,7 +1366,8 @@
      "Plate: Köhler's Medizinal-Pflanzen (1887), Prunus laurocerasus"
     ],
     "short": "Köhler 1887"
-   }
+   },
+   "family": "low"
   },
   {
    "id": "3-winter",
@@ -1326,7 +1399,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Populus alba, great white poplar, or abele"
     ],
     "short": "Loudon 1838 · Sowerby"
-   }
+   },
+   "family": "low"
   },
   {
    "id": "4-winter",
@@ -1358,7 +1432,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Salix fragilis, crack willow"
     ],
     "short": "Loudon 1838 · Sowerby"
-   }
+   },
+   "family": "edge"
   },
   {
    "id": "5-winter",
@@ -1389,7 +1464,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Laurus nobilis, bay"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "6-winter",
@@ -1421,7 +1497,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pinus silvestris, Scots pine"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "calm"
   },
   {
    "id": "7-winter",
@@ -1454,7 +1531,8 @@
     ],
     "short": "Loudon 1838",
     "note": "The lower picture shows the broad-leaved form of the evergreen oak."
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "8-winter",
@@ -1486,7 +1564,8 @@
      "Plate: James Sowerby, English Botany (1790–1814), Quercus sessiliflora, sessile-fruited oak"
     ],
     "short": "Loudon 1838 · Sowerby"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "9-winter",
@@ -1517,7 +1596,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Carpinus betulus, hornbeam"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "10-winter",
@@ -1548,7 +1628,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ilex aquifolium, holly"
     ],
     "short": "Thomé 1885"
-   }
+   },
+   "family": "moved"
   },
   {
    "id": "j-winter",
@@ -1579,7 +1660,8 @@
      "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Cedar in the Palace Garden at Enfield”"
     ],
     "short": "Strutt 1826"
-   }
+   },
+   "family": "longing"
   },
   {
    "id": "q-winter",
@@ -1610,7 +1692,8 @@
      "Etching: Jacob George Strutt, Sylva Britannica (1826), “Wych Elm at Bagot's Mill”"
     ],
     "short": "Strutt 1826"
-   }
+   },
+   "family": "low"
   },
   {
    "id": "k-winter",
@@ -1642,7 +1725,8 @@
      "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Taxus baccata, yew"
     ],
     "short": "Strutt 1826 · Thomé 1885"
-   }
+   },
+   "family": "moved"
   }
  ]
 }

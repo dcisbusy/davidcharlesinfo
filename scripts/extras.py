@@ -1921,12 +1921,13 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=6">
+    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=8">
 <div class="deck-page">
 <h1{title_attrs}>{title}</h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
 <div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
 <button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
+<button type="button" role="tab" id="tab-fam" aria-controls="panel-fam" aria-selected="false" tabindex="-1">Find the word</button>
 <button type="button" role="tab" id="tab-draw" aria-controls="panel-draw" aria-selected="false" tabindex="-1">Draw a card</button>
 <button type="button" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="false" tabindex="-1">All 52</button>
 </div>
@@ -1940,6 +1941,17 @@ def build_tree_deck():
 </div>
 <p class="deck-count" id="deck-feel-count" aria-live="polite"></p>
 <div class="deck-grid" id="deck-feel-grid"></div>
+</section>
+<section class="deck-panel" id="panel-fam" role="tabpanel" aria-labelledby="tab-fam" hidden>
+<h2>Which is nearest?</h2>
+<div class="deck-fams" id="deck-fam"></div>
+<div id="deck-fam-step" hidden>
+<button type="button" class="deck-btn" id="deck-fam-back">← All families</button>
+<h2 id="deck-fam-name" tabindex="-1"></h2>
+<p class="deck-count" id="deck-fam-hint"></p>
+<div class="deck-words" id="deck-fam-words"></div>
+<div class="deck-grid" id="deck-fam-grid"></div>
+</div>
 </section>
 <section class="deck-panel" id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
 <div class="deck-draw">
@@ -1957,9 +1969,9 @@ def build_tree_deck():
 </section>
 <p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Jacob George Strutt, <i>Sylva Britannica</i> (1826); Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); John Claudius Loudon, <i>Arboretum et Fruticetum Britannicum</i> (1838); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. Tree counts: GLA London Public Realm Trees (OGL v3).</p>
 </div>
-<dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><button type="button" class="deck-btn deck-close">Close</button><div class="deck-detail"></div></dialog>
+<dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/tree-deck/deck.js?v=3" defer></script>
+<script src="/tree-deck/deck.js?v=5" defer></script>
 """
     write_if_changed("tree-deck/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
