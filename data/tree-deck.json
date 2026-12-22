@@ -47,7 +47,7 @@
    "latin": "Betula pubescens",
    "count": 6,
    "status": "Native",
-   "sentence": "Downy birch lives fast on wet open ground, in thin bark.",
+   "sentence": "Downy birch lives fast and dies young on wet, open ground.",
    "moment": "New leaves April",
    "pics": {
     "top": {
@@ -300,7 +300,7 @@
    "latin": "Prunus domestica",
    "count": 1,
    "status": "Ancient introduction",
-   "sentence": "Wild plum blossoms white on bare branches, early in the year.",
+   "sentence": "Wild plum blossoms white in early spring, often before its leaves.",
    "moment": "March–April blossom",
    "pics": {
     "top": {
@@ -502,7 +502,7 @@
    "emotion": "Kama muta",
    "short": "Being moved by a sudden surge of closeness.",
    "brief": "'Being moved' – tears, chills or warmth when a bond suddenly intensifies.",
-   "source": "Fiske, Seibt & Schubert; Zickfeld et al. 2019",
+   "source": "Fiske, Seibt & Schubert 2019; Zickfeld et al. 2019",
    "tree": "Large-leaved Lime",
    "latin": "Tilia platyphyllos",
    "count": 6,
@@ -549,7 +549,7 @@
    "latin": "Sorbus domestica",
    "count": 1,
    "status": "Native, very rare in the wild",
-   "sentence": "The service-tree is Britain's rarest native tree.",
+   "sentence": "The service-tree is one of Britain's rarest native trees.",
    "moment": "May flowers",
    "pics": {
     "top": {
@@ -1320,7 +1320,7 @@
    "latin": "Quercus cerris",
    "count": 114,
    "status": "Introduced 1735",
-   "sentence": "The Turkey oak was planted for show, and brought a gall wasp that spoils native acorns.",
+   "sentence": "The Turkey oak, planted for show, gave a gall wasp the foothold to spoil native acorns.",
    "moment": "Acorns and galls autumn",
    "pics": {
     "top": {
@@ -1533,7 +1533,7 @@
    "latin": "Quercus robur",
    "count": 320,
    "status": "Native",
-   "sentence": "One oak feeds more than two thousand lives.",
+   "sentence": "Oaks support more than two thousand kinds of wildlife in Britain.",
    "moment": "Acorns September–October",
    "pics": {
     "top": {
@@ -1618,7 +1618,7 @@
    "latin": "Prunus avium",
    "count": 65,
    "status": "Native",
-   "sentence": "Wild cherry blossom lasts barely a week.",
+   "sentence": "Wild cherry blossom lasts only a week or two.",
    "moment": "Spring blossom, autumn colour",
    "pics": {
     "top": {
@@ -1792,7 +1792,7 @@
    "latin": "Populus alba",
    "count": 1,
    "status": "Long-established introduction",
-   "sentence": "There is only one white poplar in the park.",
+   "sentence": "Only one white poplar is recorded in Crystal Palace Park.",
    "moment": "White bark stands out when bare, December–February",
    "pics": {
     "top": {
@@ -2007,7 +2007,7 @@
    "latin": "Quercus petraea",
    "count": 28,
    "status": "Native",
-   "sentence": "Sessile oaks share their soil with fungi that link one tree to the next.",
+   "sentence": "Sessile oak roots grow in partnership with soil fungi, each feeding the other.",
    "moment": "New leaves May, acorns September–October",
    "pics": {
     "top": {

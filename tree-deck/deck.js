@@ -88,10 +88,11 @@
     body.textContent = "";
     body.className = "deck-detail" + (dir && !reduce ? (dir > 0 ? " slide-l" : " slide-r") : "");
     dialog.scrollTop = 0;
+    dialog.setAttribute("aria-label", c.emotion + ": " + c.tree);
     body.appendChild(card(c));
     var dl = el("dl");
     [["Card", c.rank + " of " + c.suit], ["Out of 10", c.score === "±" ? "Either way: high or low" : c.score === "—" ? "Hard to place" : c.score],
-     ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In the park", c.count + (c.count === 1 ? " tree" : " trees")],
+     ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In Crystal Palace Park", c.count + (c.count === 1 ? " tree" : " trees") + " on record"],
      ["When to look", c.moment + (inSeason(c) ? " (in season now)" : "")], ["Source", c.source]].concat(c.pics ? [["Pictures", c.pics.credits.join(". ") + (c.pics.note ? ". " + c.pics.note : "")]] : []).forEach(function (r) {
       dl.appendChild(el("dt", { text: r[0] })); dl.appendChild(el("dd", { text: r[1] }));
     });
