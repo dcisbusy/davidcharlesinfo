@@ -27,11 +27,9 @@
   }
   function picture(c, part) {
     var box = el("div", { "class": part === "top" ? "tc-top" : "tc-bot" });
-    if (c.img) {
-      var alt = part === "top" ? "Etching of a " + c.tree.toLowerCase() + " by Jacob George Strutt, 1826"
-                               : c.tree + " leaves, from Otto Wilhelm Thomé's Flora von Deutschland, 1885";
-      box.appendChild(el("img", { src: "/tree-deck/img/" + c.img + (part === "top" ? "-wide.jpg" : "-plate.jpg"),
-                                  alt: alt, loading: "lazy", decoding: "async" }));
+    var p = c.pics && c.pics[part];
+    if (p) {
+      box.appendChild(el("img", { src: "/tree-deck/img/" + p.src, alt: p.alt, loading: "lazy", decoding: "async" }));
     } else {
       box.appendChild(el("div", { "class": "tc-ph", html: ICONS[c.suit].ph }));
     }
@@ -53,7 +51,7 @@
       el("div", { "class": "tc-line", text: c.sentence })
     ]));
     t.appendChild(picture(c, "bot"));
-    if (c.img) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i> · Strutt 1826 · Thomé 1885" }));
+    if (c.pics) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i> · " + c.pics.short }));
     t.appendChild(index(c, "tl"));
     t.appendChild(index(c, "br"));
     return t;
@@ -69,7 +67,7 @@
     var dl = el("dl");
     [["Card", c.rank + " of " + c.suit], ["Out of 10", c.score === "±" ? "Either way: high or low" : c.score === "—" ? "Hard to place" : c.score],
      ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In the park", c.count + (c.count === 1 ? " tree" : " trees")],
-     ["When to look", c.moment], ["Source", c.source]].forEach(function (r) {
+     ["When to look", c.moment], ["Source", c.source]].concat(c.pics ? [["Pictures", c.pics.credits.join(". ") + (c.pics.note ? ". " + c.pics.note : "")]] : []).forEach(function (r) {
       dl.appendChild(el("dt", { text: r[0] })); dl.appendChild(el("dd", { text: r[1] }));
     });
     body.appendChild(el("div", { "class": "deck-facts" }, [

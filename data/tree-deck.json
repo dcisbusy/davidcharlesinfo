@@ -16,7 +16,22 @@
    "count": 6,
    "status": "Native",
    "sentence": "Downy birch lives fast on wet open ground, in thin bark.",
-   "moment": "New leaves April"
+   "moment": "New leaves April",
+   "pics": {
+    "top": {
+     "src": "t-betula-top.jpg",
+     "alt": "Silver birch leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-betula-strip.jpg",
+     "alt": "Detail of the same silver birch plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the silver birch, the downy birch's close relative."
+   }
   },
   {
    "id": "2-spring",
@@ -33,7 +48,21 @@
    "count": 17,
    "status": "Native",
    "sentence": "Bird cherry can vanish under caterpillar silk, then leaf again.",
-   "moment": "May–June webs"
+   "moment": "May–June webs",
+   "pics": {
+    "top": {
+     "src": "t-padus-top.jpg",
+     "alt": "Bird cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-padus-strip.jpg",
+     "alt": "Detail of the same bird cherry plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Padus avium, bird cherry"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "3-spring",
@@ -50,7 +79,21 @@
    "count": 21,
    "status": "Native",
    "sentence": "Aspen leaves tremble in the lightest breath of air.",
-   "moment": "New leaves April–May"
+   "moment": "New leaves April–May",
+   "pics": {
+    "top": {
+     "src": "t-tremula-top.jpg",
+     "alt": "Aspen leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-tremula-strip.jpg",
+     "alt": "Detail of the same aspen plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus tremula, aspen"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "4-spring",
@@ -67,7 +110,22 @@
    "count": 1,
    "status": "Upright form of native beech (found in Scotland)",
    "sentence": "The Dawyck beech is a beech squeezed into a column.",
-   "moment": "New leaves May"
+   "moment": "New leaves May",
+   "pics": {
+    "top": {
+     "src": "t-fagus-top.jpg",
+     "alt": "Beech leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-fagus-strip.jpg",
+     "alt": "Detail of the same beech plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the ordinary beech; the Dawyck beech is its upright form."
+   }
   },
   {
    "id": "5-spring",
@@ -84,7 +142,22 @@
    "count": 12,
    "status": "Upright form of native pedunculate oak",
    "sentence": "The cypress oak is an oak in a cypress's shape.",
-   "moment": "Leafs April–May"
+   "moment": "Leafs April–May",
+   "pics": {
+    "top": {
+     "src": "t-quercus-top.jpg",
+     "alt": "Oak leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-quercus-strip.jpg",
+     "alt": "Detail of the same oak plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Quercus pedunculata, oak"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the ordinary oak; the cypress oak is its upright form."
+   }
   },
   {
    "id": "6-spring",
@@ -101,7 +174,21 @@
    "count": 16,
    "status": "Native",
    "sentence": "Silver birch is first onto new ground, its bark peeling like paper.",
-   "moment": "Catkins and new leaves March–April"
+   "moment": "Catkins and new leaves March–April",
+   "pics": {
+    "top": {
+     "src": "t-betula-top.jpg",
+     "alt": "Silver birch leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-betula-strip.jpg",
+     "alt": "Detail of the same silver birch plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "7-spring",
@@ -135,7 +222,21 @@
    "count": 8,
    "status": "Native",
    "sentence": "Goat willow catkins feed the first bumblebees of the year.",
-   "moment": "March catkins"
+   "moment": "March catkins",
+   "pics": {
+    "top": {
+     "src": "t-caprea-top.jpg",
+     "alt": "Goat willow leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-caprea-strip.jpg",
+     "alt": "Detail of the same goat willow plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix caprea, goat willow"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "9-spring",
@@ -152,7 +253,21 @@
    "count": 68,
    "status": "Native",
    "sentence": "Hawthorn blossom is the May of May Day.",
-   "moment": "May blossom"
+   "moment": "May blossom",
+   "pics": {
+    "top": {
+     "src": "t-crataegus-top.jpg",
+     "alt": "Hawthorn leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-crataegus-strip.jpg",
+     "alt": "Detail of the same hawthorn plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Crataegus oxyacantha, hawthorn"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "10-spring",
@@ -169,7 +284,22 @@
    "count": 5,
    "status": "Double-flowered form of native wild cherry",
    "sentence": "The double gean is a wild cherry with twice the petals.",
-   "moment": "April blossom"
+   "moment": "April blossom",
+   "pics": {
+    "top": {
+     "src": "t-cerasus-top.jpg",
+     "alt": "Sour cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-cerasus-strip.jpg",
+     "alt": "Detail of the same sour cherry plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Cerasus vulgaris, sour cherry"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
+   }
   },
   {
    "id": "j-spring",
@@ -186,7 +316,21 @@
    "count": 2,
    "status": "Native",
    "sentence": "The rowan grows higher up British mountains than any other tree.",
-   "moment": "May flowers"
+   "moment": "May flowers",
+   "pics": {
+    "top": {
+     "src": "t-sorbus-top.jpg",
+     "alt": "Rowan leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-sorbus-strip.jpg",
+     "alt": "Detail of the same rowan plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Sorbus aucuparia, rowan"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "q-spring",
@@ -204,7 +348,21 @@
    "status": "Native",
    "sentence": "Villages once gathered and danced under the lime.",
    "moment": "June flowers",
-   "img": "lime"
+   "pics": {
+    "top": {
+     "src": "lime-wide.jpg",
+     "alt": "Etching of The Moor-Park Lime Tree, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "lime-plate.jpg",
+     "alt": "Detail of the small-leaved lime plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Moor-Park Lime Tree”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "k-spring",
@@ -238,7 +396,22 @@
    "count": 166,
    "status": "Natural hybrid of the two native limes",
    "sentence": "The lime gives bees its scent, and drips honeydew on whoever sits beneath.",
-   "moment": "July flowers and honeydew"
+   "moment": "July flowers and honeydew",
+   "pics": {
+    "top": {
+     "src": "s-cobham-wide.jpg",
+     "alt": "Etching of Lime and Sycamore in Cobham Park, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-tilia-strip.jpg",
+     "alt": "Detail of the small-leaved lime plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Lime and Sycamore in Cobham Park”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "2-summer",
@@ -255,7 +428,21 @@
    "count": 13,
    "status": "Introduced late 1600s",
    "sentence": "Norway maple grows fast and shades out what's beneath.",
-   "moment": "Summer canopy"
+   "moment": "Summer canopy",
+   "pics": {
+    "top": {
+     "src": "t-platanoides-top.jpg",
+     "alt": "Norway maple leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-platanoides-strip.jpg",
+     "alt": "Detail of the same Norway maple plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Acer platanoides, Norway maple"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "3-summer",
@@ -272,7 +459,21 @@
    "count": 1,
    "status": "Native",
    "sentence": "Juniper needles are sharp enough to draw blood.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "t-juniperus-top.jpg",
+     "alt": "Juniper leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-juniperus-strip.jpg",
+     "alt": "Detail of the same juniper plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juniperus communis, juniper"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "4-summer",
@@ -289,7 +490,21 @@
    "count": 311,
    "status": "Introduced by about the 1500s; naturalised",
    "sentence": "Sycamore seedlings come up everywhere you don't want them.",
-   "moment": "Summer"
+   "moment": "Summer",
+   "pics": {
+    "top": {
+     "src": "s-bishopton-wide.jpg",
+     "alt": "Etching of Sycamore at Bishopton, Renfrewshire, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-bishopton-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Sycamore at Bishopton, Renfrewshire”"
+    ],
+    "short": "Strutt 1826"
+   }
   },
   {
    "id": "5-summer",
@@ -306,7 +521,23 @@
    "count": 26,
    "status": "Italian form of black poplar (native species)",
    "sentence": "Lombardy poplars stand in rows of identical clones.",
-   "moment": "Full leaf in summer"
+   "moment": "Full leaf in summer",
+   "pics": {
+    "top": {
+     "src": "s-burypoplar-wide.jpg",
+     "alt": "Etching of Black Poplar at Bury St Edmunds, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-nigra-strip.jpg",
+     "alt": "Detail of the black poplar plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Black Poplar at Bury St Edmunds”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus nigra, black poplar"
+    ],
+    "short": "Strutt 1826 · Thomé 1885",
+    "note": "The pictures show the black poplar, the species the Lombardy poplar comes from."
+   }
   },
   {
    "id": "6-summer",
@@ -323,7 +554,22 @@
    "count": 20,
    "status": "Native",
    "sentence": "Beech casts the deepest, coolest summer shade.",
-   "moment": "Full canopy June–August"
+   "moment": "Full canopy June–August",
+   "pics": {
+    "top": {
+     "src": "s-knole-wide.jpg",
+     "alt": "Etching of Beech in Knole Park, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-fagus-strip.jpg",
+     "alt": "Detail of the beech plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Beech in Knole Park”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "7-summer",
@@ -340,7 +586,21 @@
    "count": 1,
    "status": "Widely planted from the early 1600s",
    "sentence": "Black mulberries ripen in August and stain your fingers purple.",
-   "moment": "August fruit"
+   "moment": "August fruit",
+   "pics": {
+    "top": {
+     "src": "t-morus-top.jpg",
+     "alt": "Black mulberry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-morus-strip.jpg",
+     "alt": "Detail of the same black mulberry plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Morus nigra, black mulberry"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "8-summer",
@@ -357,7 +617,23 @@
    "count": 12,
    "status": "Native",
    "sentence": "Cricket bats are made from a white willow.",
-   "moment": "Summer"
+   "moment": "Summer",
+   "pics": {
+    "top": {
+     "src": "s-burywillow-wide.jpg",
+     "alt": "Etching of Willow at Bury St Edmunds, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-vitellina-strip.jpg",
+     "alt": "Detail of the golden willow plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Willow at Bury St Edmunds”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix vitellina, golden willow"
+    ],
+    "short": "Strutt 1826 · Thomé 1885",
+    "note": "Thomé's plate shows the golden willow, a form of the white willow."
+   }
   },
   {
    "id": "9-summer",
@@ -374,7 +650,22 @@
    "count": 98,
    "status": "Hybrid that arose in the 1600s, possibly in England",
    "sentence": "The London plane shrugs off city air and sheds its bark in patches.",
-   "moment": "Summer canopy"
+   "moment": "Summer canopy",
+   "pics": {
+    "top": {
+     "src": "s-leeplane-wide.jpg",
+     "alt": "Etching of Oriental Plane at Lee Place, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-leeplane-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Oriental Plane at Lee Place”"
+    ],
+    "short": "Strutt 1826",
+    "note": "Strutt drew an oriental plane, one parent of the London plane."
+   }
   },
   {
    "id": "10-summer",
@@ -409,7 +700,21 @@
    "status": "Probably brought by the Romans",
    "sentence": "Sweet chestnut grain spirals round the trunk like water.",
    "moment": "July flowers",
-   "img": "chestnut"
+   "pics": {
+    "top": {
+     "src": "chestnut-wide.jpg",
+     "alt": "Etching of The Tortworth Chesnut, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "chestnut-plate.jpg",
+     "alt": "Detail of the sweet chestnut plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Tortworth Chesnut”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Castanea vulgaris, sweet chestnut"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "q-summer",
@@ -443,7 +748,21 @@
    "count": 12,
    "status": "Native",
    "sentence": "Coppiced small-leaved limes can live for well over a thousand years.",
-   "moment": "July flowers"
+   "moment": "July flowers",
+   "pics": {
+    "top": {
+     "src": "t-tilia-top.jpg",
+     "alt": "Small-leaved lime leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-tilia-strip.jpg",
+     "alt": "Detail of the same small-leaved lime plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "a-autumn",
@@ -477,7 +796,21 @@
    "count": 66,
    "status": "Native",
    "sentence": "Ash dieback is expected to take most of Britain's ash trees.",
-   "moment": "Drops leaves early, often still green"
+   "moment": "Drops leaves early, often still green",
+   "pics": {
+    "top": {
+     "src": "s-woburnash-wide.jpg",
+     "alt": "Etching of The Great Ash in Woburn Park, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-woburnash-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Great Ash in Woburn Park”"
+    ],
+    "short": "Strutt 1826"
+   }
   },
   {
    "id": "3-autumn",
@@ -494,7 +827,23 @@
    "count": 1,
    "status": "Probably brought by the Romans",
    "sentence": "English elm suckers grow back in hedges, then die before they become trees.",
-   "moment": "Autumn yellow"
+   "moment": "Autumn yellow",
+   "pics": {
+    "top": {
+     "src": "s-crawley-wide.jpg",
+     "alt": "Etching of Elm at Crawley, Sussex, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-ulmus-strip.jpg",
+     "alt": "Detail of the field elm plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Elm at Crawley, Sussex”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ulmus campestris, field elm"
+    ],
+    "short": "Strutt 1826 · Thomé 1885",
+    "note": "Thomé's plate shows the field elm, the group the English elm belongs to."
+   }
   },
   {
    "id": "4-autumn",
@@ -511,7 +860,22 @@
    "count": 7,
    "status": "Native",
    "sentence": "The crab apple looks like an apple and tastes too sour to eat.",
-   "moment": "Fruit Sept–Oct"
+   "moment": "Fruit Sept–Oct",
+   "pics": {
+    "top": {
+     "src": "t-malus-top.jpg",
+     "alt": "Apple leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-malus-strip.jpg",
+     "alt": "Detail of the same apple plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus Malus, apple"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the orchard apple, descended in part from the crab."
+   }
   },
   {
    "id": "5-autumn",
@@ -545,7 +909,22 @@
    "count": 67,
    "status": "Introduced early 1600s",
    "sentence": "Horse-chestnut conkers fall every autumn into children's pockets.",
-   "moment": "September–October conkers"
+   "moment": "September–October conkers",
+   "pics": {
+    "top": {
+     "src": "s-burleigh-wide.jpg",
+     "alt": "Etching of Horse-Chesnut at Burleigh, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-aesculus-strip.jpg",
+     "alt": "Detail of the horse-chestnut plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Horse-Chesnut at Burleigh”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Aesculus hippocastanum, horse-chestnut"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "7-autumn",
@@ -562,7 +941,21 @@
    "count": 18,
    "status": "Native",
    "sentence": "The field maple lets its leaves go in soft butter-yellow.",
-   "moment": "Autumn colour"
+   "moment": "Autumn colour",
+   "pics": {
+    "top": {
+     "src": "s-boldre-wide.jpg",
+     "alt": "Etching of Maple at Boldre, in the New Forest, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-boldre-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Maple at Boldre, in the New Forest”"
+    ],
+    "short": "Strutt 1826"
+   }
   },
   {
    "id": "8-autumn",
@@ -579,7 +972,21 @@
    "count": 4,
    "status": "Ancient introduction",
    "sentence": "Pears are picked hard in September and ripen indoors.",
-   "moment": "September fruit"
+   "moment": "September fruit",
+   "pics": {
+    "top": {
+     "src": "t-pirus-top.jpg",
+     "alt": "Pear leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-pirus-strip.jpg",
+     "alt": "Detail of the same pear plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus communis, pear"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "9-autumn",
@@ -596,7 +1003,22 @@
    "count": 7,
    "status": "Golden form of native ash",
    "sentence": "The golden ash has yellow shoots and golden autumn leaves.",
-   "moment": "Autumn colour"
+   "moment": "Autumn colour",
+   "pics": {
+    "top": {
+     "src": "s-carnock-wide.jpg",
+     "alt": "Etching of The Great Ash at Carnock, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-carnock-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Great Ash at Carnock”"
+    ],
+    "short": "Strutt 1826",
+    "note": "Strutt drew a common ash; the golden ash is its yellow-barked form."
+   }
   },
   {
    "id": "10-autumn",
@@ -614,7 +1036,21 @@
    "status": "Native",
    "sentence": "One oak feeds more than two thousand lives.",
    "moment": "Acorns September–October",
-   "img": "oak"
+   "pics": {
+    "top": {
+     "src": "oak-wide.jpg",
+     "alt": "Etching of The Swilcar Lawn Oak, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "oak-plate.jpg",
+     "alt": "Detail of the oak plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Swilcar Lawn Oak”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Quercus pedunculata, oak"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "j-autumn",
@@ -631,7 +1067,21 @@
    "count": 1,
    "status": "Roman or medieval introduction",
    "sentence": "You plant a walnut for your grandchildren, the old saying goes.",
-   "moment": "Nuts Sept–Oct"
+   "moment": "Nuts Sept–Oct",
+   "pics": {
+    "top": {
+     "src": "t-juglans-top.jpg",
+     "alt": "Walnut leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-juglans-strip.jpg",
+     "alt": "Detail of the same walnut plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juglans regia, walnut"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "q-autumn",
@@ -648,7 +1098,22 @@
    "count": 65,
    "status": "Native",
    "sentence": "Wild cherry blossom lasts barely a week.",
-   "moment": "Spring blossom, autumn colour"
+   "moment": "Spring blossom, autumn colour",
+   "pics": {
+    "top": {
+     "src": "t-cerasus-top.jpg",
+     "alt": "Sour cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-cerasus-strip.jpg",
+     "alt": "Detail of the same sour cherry plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Cerasus vulgaris, sour cherry"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
+   }
   },
   {
    "id": "k-autumn",
@@ -665,7 +1130,22 @@
    "count": 4,
    "status": "Purple form of native beech",
    "sentence": "Copper beeches often outlive the grand houses they were planted for.",
-   "moment": "Autumn copper"
+   "moment": "Autumn copper",
+   "pics": {
+    "top": {
+     "src": "t-fagus-top.jpg",
+     "alt": "Beech leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-fagus-strip.jpg",
+     "alt": "Detail of the same beech plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
+    ],
+    "short": "Thomé 1885",
+    "note": "Thomé's plate shows the green beech; the copper beech is its purple-leaved form."
+   }
   },
   {
    "id": "a-winter",
@@ -682,7 +1162,21 @@
    "count": 8,
    "status": "Native",
    "sentence": "Alder holds next spring's catkins beside last year's cones.",
-   "moment": "Catkins form autumn, open Feb"
+   "moment": "Catkins form autumn, open Feb",
+   "pics": {
+    "top": {
+     "src": "t-alnus-top.jpg",
+     "alt": "Alder leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-alnus-strip.jpg",
+     "alt": "Detail of the same alder plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Alnus glutinosa, alder"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "2-winter",
@@ -750,7 +1244,21 @@
    "count": 4,
    "status": "Long grown in Britain; date uncertain",
    "sentence": "Poets and scholars were crowned with bay leaves.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "t-laurus-top.jpg",
+     "alt": "Bay leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-laurus-strip.jpg",
+     "alt": "Detail of the same bay plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Laurus nobilis, bay"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "6-winter",
@@ -767,7 +1275,22 @@
    "count": 4,
    "status": "Native (wild only in Scotland now)",
    "sentence": "Wind sighs through the needles of the Scots pine.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "s-dunmore-wide.jpg",
+     "alt": "Etching of Scotch Fir at Dunmore, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "t-pinus-strip.jpg",
+     "alt": "Detail of the Scots pine plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Scotch Fir at Dunmore”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pinus silvestris, Scots pine"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   },
   {
    "id": "7-winter",
@@ -818,7 +1341,21 @@
    "count": 41,
    "status": "Native",
    "sentence": "Hornbeam keeps its dead leaves through winter, sheltering small birds.",
-   "moment": "Winter (marcescence)"
+   "moment": "Winter (marcescence)",
+   "pics": {
+    "top": {
+     "src": "t-carpinus-top.jpg",
+     "alt": "Hornbeam leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-carpinus-strip.jpg",
+     "alt": "Detail of the same hornbeam plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Carpinus betulus, hornbeam"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "10-winter",
@@ -835,7 +1372,21 @@
    "count": 127,
    "status": "Native",
    "sentence": "Holly berries feed the birds when little else will.",
-   "moment": "December berries"
+   "moment": "December berries",
+   "pics": {
+    "top": {
+     "src": "t-ilex-top.jpg",
+     "alt": "Holly leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "bot": {
+     "src": "t-ilex-strip.jpg",
+     "alt": "Detail of the same holly plate"
+    },
+    "credits": [
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ilex aquifolium, holly"
+    ],
+    "short": "Thomé 1885"
+   }
   },
   {
    "id": "j-winter",
@@ -852,7 +1403,21 @@
    "count": 15,
    "status": "Introduced mid-1600s",
    "sentence": "The cedar of Lebanon's home forests are mostly gone.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "s-enfield-wide.jpg",
+     "alt": "Etching of The Cedar in the Palace Garden at Enfield, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-enfield-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Cedar in the Palace Garden at Enfield”"
+    ],
+    "short": "Strutt 1826"
+   }
   },
   {
    "id": "q-winter",
@@ -869,7 +1434,21 @@
    "count": 8,
    "status": "Native",
    "sentence": "Dutch elm disease took the elms from the English landscape.",
-   "moment": "Bare in winter"
+   "moment": "Bare in winter",
+   "pics": {
+    "top": {
+     "src": "s-bagots-wide.jpg",
+     "alt": "Etching of Wych Elm at Bagot's Mill, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "s-bagots-detail.jpg",
+     "alt": "Detail of the same etching"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Wych Elm at Bagot's Mill”"
+    ],
+    "short": "Strutt 1826"
+   }
   },
   {
    "id": "k-winter",
@@ -887,7 +1466,21 @@
    "status": "Native",
    "sentence": "The yew shelters, and roots wherever it touches ground.",
    "moment": "Evergreen; berries Sept–Oct",
-   "img": "yew"
+   "pics": {
+    "top": {
+     "src": "yew-wide.jpg",
+     "alt": "Etching of The Yew Tree at Ankerwyke, by Jacob George Strutt, 1826"
+    },
+    "bot": {
+     "src": "yew-plate.jpg",
+     "alt": "Detail of the yew plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
+    },
+    "credits": [
+     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Yew Tree at Ankerwyke”",
+     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Taxus baccata, yew"
+    ],
+    "short": "Strutt 1826 · Thomé 1885"
+   }
   }
  ]
 }
