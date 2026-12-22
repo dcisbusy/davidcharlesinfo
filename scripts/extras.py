@@ -1955,7 +1955,7 @@ def build_tree_deck():
 <p class="deck-count" id="deck-all-count" aria-live="polite"></p>
 <div class="deck-grid" id="deck-all-grid"></div>
 </section>
-<p class="deck-note">Prototype. Pictures: Jacob George Strutt, <i>Sylva Britannica</i> (1826) and Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885), public domain via the Biodiversity Heritage Library. Tree counts: GLA London Public Realm Trees (OGL v3).</p>
+<p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Jacob George Strutt, <i>Sylva Britannica</i> (1826); Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); John Claudius Loudon, <i>Arboretum et Fruticetum Britannicum</i> (1838); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. Tree counts: GLA London Public Realm Trees (OGL v3).</p>
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><button type="button" class="deck-btn deck-close">Close</button><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>

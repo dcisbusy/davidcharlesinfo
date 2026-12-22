@@ -205,7 +205,21 @@
    "count": 1,
    "status": "Ancient introduction",
    "sentence": "Wild plum blossoms white on bare branches, early in the year.",
-   "moment": "March–April blossom"
+   "moment": "March–April blossom",
+   "pics": {
+    "top": {
+     "src": "n-plum-top.jpg",
+     "alt": "Leaves, flowers and fruit of the wild plum, from Sowerby's English Botany"
+    },
+    "bot": {
+     "src": "n-plum-strip.jpg",
+     "alt": "Detail of the plum fruit from the same plate"
+    },
+    "credits": [
+     "Plate: James Sowerby, English Botany (1790–1814), Prunus domestica, wild plum"
+    ],
+    "short": "Sowerby c.1807"
+   }
   },
   {
    "id": "8-spring",
@@ -379,7 +393,22 @@
    "count": 1,
    "status": "Native, very rare in the wild",
    "sentence": "The service-tree is Britain's rarest native tree.",
-   "moment": "May flowers"
+   "moment": "May flowers",
+   "pics": {
+    "top": {
+     "src": "n-service-top.jpg",
+     "alt": "Engraving of a young service tree, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-service-strip.jpg",
+     "alt": "Service-tree flowers and leaves, from Sowerby's English Botany"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Pyrus Sorbus. The True Service, or Sorb, tree”",
+     "Plate: James Sowerby, English Botany (1790–1814), Pyrus domestica, service tree"
+    ],
+    "short": "Loudon 1838 · Sowerby"
+   }
   },
   {
    "id": "a-summer",
@@ -682,7 +711,22 @@
    "count": 4,
    "status": "Native",
    "sentence": "When the elder flowers, summer has begun.",
-   "moment": "June flowers"
+   "moment": "June flowers",
+   "pics": {
+    "top": {
+     "src": "n-elder-top.jpg",
+     "alt": "Engraving of an elder, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-elder-strip.jpg",
+     "alt": "Elder flowers, from Sowerby's English Botany"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Sambucus nigra. The common, or black-berried, Elder”",
+     "Plate: James Sowerby, English Botany (1790–1814), Sambucus nigra, common elder"
+    ],
+    "short": "Loudon 1838 · Sowerby"
+   }
   },
   {
    "id": "j-summer",
@@ -731,7 +775,21 @@
    "count": 13,
    "status": "Native",
    "sentence": "A gust shows the whitebeam's white undersides, and the tree turns pale.",
-   "moment": "Summer wind"
+   "moment": "Summer wind",
+   "pics": {
+    "top": {
+     "src": "n-whitebeam-top.jpg",
+     "alt": "Whitebeam flowers and leaves, from Sowerby's English Botany"
+    },
+    "bot": {
+     "src": "n-whitebeam-strip.jpg",
+     "alt": "Whitebeam leaves and berries from the same plate"
+    },
+    "credits": [
+     "Plate: James Sowerby, English Botany (1790–1814), Pyrus aria, white beam-tree"
+    ],
+    "short": "Sowerby c.1808"
+   }
   },
   {
    "id": "k-summer",
@@ -779,7 +837,21 @@
    "count": 5,
    "status": "Native to Ireland, not Britain",
    "sentence": "The strawberry-tree flowers and fruits at the same time.",
-   "moment": "Oct–Dec flowers and fruit"
+   "moment": "Oct–Dec flowers and fruit",
+   "pics": {
+    "top": {
+     "src": "n-arbutus-top.jpg",
+     "alt": "Strawberry-tree leaves, from Sowerby's English Botany"
+    },
+    "bot": {
+     "src": "n-arbutus-strip.jpg",
+     "alt": "Strawberry-tree flowers and fruit from the same plate"
+    },
+    "credits": [
+     "Plate: James Sowerby, English Botany (1790–1814), Arbutus unedo, strawberry-tree"
+    ],
+    "short": "Sowerby c.1811"
+   }
   },
   {
    "id": "2-autumn",
@@ -892,7 +964,22 @@
    "count": 114,
    "status": "Introduced 1735",
    "sentence": "The Turkey oak was planted for show, and brought a gall wasp that spoils native acorns.",
-   "moment": "Acorns and galls autumn"
+   "moment": "Acorns and galls autumn",
+   "pics": {
+    "top": {
+     "src": "n-turkey-top.jpg",
+     "alt": "Engraving of a full-grown Turkey oak in winter at Muswell Hill, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-turkey-strip.jpg",
+     "alt": "Turkey oak acorn and leaf, from another Loudon plate"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Cerris. The Turkey Oak”",
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Cerris. The bitter, or Turkey, Oak”"
+    ],
+    "short": "Loudon 1838"
+   }
   },
   {
    "id": "6-autumn",
@@ -1193,7 +1280,21 @@
    "count": 1,
    "status": "Introduced late 1500s; now invasive",
    "sentence": "Almost nothing grows in the shade of cherry laurel.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "n-laurel-top.jpg",
+     "alt": "Cherry laurel leaves and flowers, from Köhler's Medizinal-Pflanzen"
+    },
+    "bot": {
+     "src": "n-laurel-strip.jpg",
+     "alt": "Cherry laurel berries and leaves from the same plate"
+    },
+    "credits": [
+     "Plate: Köhler's Medizinal-Pflanzen (1887), Prunus laurocerasus"
+    ],
+    "short": "Köhler 1887"
+   }
   },
   {
    "id": "3-winter",
@@ -1210,7 +1311,22 @@
    "count": 1,
    "status": "Long-established introduction",
    "sentence": "There is only one white poplar in the park.",
-   "moment": "Bare white bark in winter"
+   "moment": "Bare white bark in winter",
+   "pics": {
+    "top": {
+     "src": "n-wpoplar-top.jpg",
+     "alt": "Engraving of a white poplar, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-wpoplar-strip.jpg",
+     "alt": "White poplar leaf and catkins, from Sowerby's English Botany"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Populus alba. The white-leaved Poplar, or Abele tree”",
+     "Plate: James Sowerby, English Botany (1790–1814), Populus alba, great white poplar, or abele"
+    ],
+    "short": "Loudon 1838 · Sowerby"
+   }
   },
   {
    "id": "4-winter",
@@ -1227,7 +1343,22 @@
    "count": 17,
    "status": "Native or ancient introduction – debated",
    "sentence": "Old crack-willows split and drop limbs without warning.",
-   "moment": "Winter storms"
+   "moment": "Winter storms",
+   "pics": {
+    "top": {
+     "src": "n-crack-top.jpg",
+     "alt": "Engraving of a crack willow, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-crack-strip.jpg",
+     "alt": "Crack willow leaves and catkins, from Sowerby's English Botany"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Salix fragilis. The fragile-twigged Willow”",
+     "Plate: James Sowerby, English Botany (1790–1814), Salix fragilis, crack willow"
+    ],
+    "short": "Loudon 1838 · Sowerby"
+   }
   },
   {
    "id": "5-winter",
@@ -1307,7 +1438,23 @@
    "count": 13,
    "status": "Introduced 1500s",
    "sentence": "The holm oak stays green right through winter.",
-   "moment": "Evergreen"
+   "moment": "Evergreen",
+   "pics": {
+    "top": {
+     "src": "n-holm-top.jpg",
+     "alt": "Engraving of an evergreen oak, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-holm-strip.jpg",
+     "alt": "Evergreen oak sprigs and acorn, from another Loudon plate"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Ilex. The Holly, or evergreen, Oak”",
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Ilex latifolia. The broad-leaved Ilex, or Holm, Oak”"
+    ],
+    "short": "Loudon 1838",
+    "note": "The lower picture shows the broad-leaved form of the evergreen oak."
+   }
   },
   {
    "id": "8-winter",
@@ -1324,7 +1471,22 @@
    "count": 28,
    "status": "Native",
    "sentence": "Sessile oaks share their soil with fungi that link one tree to the next.",
-   "moment": "Bare in winter"
+   "moment": "Bare in winter",
+   "pics": {
+    "top": {
+     "src": "n-sessile-top.jpg",
+     "alt": "Engraving of a full-grown sessile oak at Woburn, from Loudon's Arboretum et Fruticetum Britannicum"
+    },
+    "bot": {
+     "src": "n-sessile-strip.jpg",
+     "alt": "Sessile oak leaves and acorns, from Sowerby's English Botany"
+    },
+    "credits": [
+     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus sessiliflora. The sessile-flowered British Oak”",
+     "Plate: James Sowerby, English Botany (1790–1814), Quercus sessiliflora, sessile-fruited oak"
+    ],
+    "short": "Loudon 1838 · Sowerby"
+   }
   },
   {
    "id": "9-winter",
