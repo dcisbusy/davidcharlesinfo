@@ -64,7 +64,16 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the silver birch, the downy birch's close relative."
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "vulnerability",
+   "months": [
+    4
+   ],
+   "near": [
+    "fear",
+    "awkwardness",
+    "trust"
+   ]
   },
   {
    "id": "2-spring",
@@ -96,7 +105,17 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "fear",
+   "months": [
+    5,
+    6
+   ],
+   "near": [
+    "anxiety",
+    "dread",
+    "vulnerability"
+   ]
   },
   {
    "id": "3-spring",
@@ -128,7 +147,17 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "anxiety",
+   "months": [
+    4,
+    5
+   ],
+   "near": [
+    "fear",
+    "dread",
+    "anticipation"
+   ]
   },
   {
    "id": "4-spring",
@@ -161,7 +190,16 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the ordinary beech; the Dawyck beech is its upright form."
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "awkwardness",
+   "months": [
+    5
+   ],
+   "near": [
+    "vulnerability",
+    "confusion",
+    "loneliness"
+   ]
   },
   {
    "id": "5-spring",
@@ -194,7 +232,17 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the ordinary oak; the cypress oak is its upright form."
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "confusion",
+   "months": [
+    4,
+    5
+   ],
+   "near": [
+    "awkwardness",
+    "frustration",
+    "anxiety"
+   ]
   },
   {
    "id": "6-spring",
@@ -226,7 +274,17 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "interest",
+   "months": [
+    3,
+    4
+   ],
+   "near": [
+    "excitement",
+    "flow",
+    "delight"
+   ]
   },
   {
    "id": "7-spring",
@@ -258,7 +316,17 @@
     ],
     "short": "Sowerby c.1807"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "hope",
+   "months": [
+    3,
+    4
+   ],
+   "near": [
+    "anticipation",
+    "excitement",
+    "trust"
+   ]
   },
   {
    "id": "8-spring",
@@ -290,7 +358,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "excitement",
+   "months": [
+    3
+   ],
+   "near": [
+    "anticipation",
+    "hope",
+    "joy"
+   ]
   },
   {
    "id": "9-spring",
@@ -322,7 +399,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "romance",
+   "months": [
+    5
+   ],
+   "near": [
+    "love",
+    "sehnsucht",
+    "kama-muta"
+   ]
   },
   {
    "id": "10-spring",
@@ -355,7 +441,16 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "delight",
+   "months": [
+    4
+   ],
+   "near": [
+    "joy",
+    "amusement",
+    "surprise"
+   ]
   },
   {
    "id": "j-spring",
@@ -387,7 +482,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "elevation",
+   "months": [
+    5
+   ],
+   "near": [
+    "kama-muta",
+    "awe",
+    "gratitude"
+   ]
   },
   {
    "id": "q-spring",
@@ -420,7 +524,16 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "kama-muta",
+   "months": [
+    6
+   ],
+   "near": [
+    "elevation",
+    "love",
+    "frisson"
+   ]
   },
   {
    "id": "k-spring",
@@ -453,7 +566,16 @@
     ],
     "short": "Loudon 1838 · Sowerby"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "sehnsucht",
+   "months": [
+    5
+   ],
+   "near": [
+    "saudade",
+    "hiraeth",
+    "hope"
+   ]
   },
   {
    "id": "a-summer",
@@ -486,7 +608,16 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "surprise",
+   "months": [
+    7
+   ],
+   "near": [
+    "delight",
+    "awe",
+    "confusion"
+   ]
   },
   {
    "id": "2-summer",
@@ -518,7 +649,18 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "envy",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "frustration",
+    "pride",
+    "disappointment"
+   ]
   },
   {
    "id": "3-summer",
@@ -550,7 +692,18 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "anger",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "frustration",
+    "envy",
+    "disappointment"
+   ]
   },
   {
    "id": "4-summer",
@@ -582,7 +735,18 @@
     ],
     "short": "Strutt 1826"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "frustration",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "anger",
+    "boredom",
+    "confusion"
+   ]
   },
   {
    "id": "5-summer",
@@ -616,7 +780,18 @@
     "short": "Strutt 1826 · Thomé 1885",
     "note": "The pictures show the black poplar, the species the Lombardy poplar comes from."
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "boredom",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "frustration",
+    "pensiveness",
+    "interest"
+   ]
   },
   {
    "id": "6-summer",
@@ -649,7 +824,18 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "relaxation",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "serenity",
+    "relief",
+    "contentment"
+   ]
   },
   {
    "id": "7-summer",
@@ -681,7 +867,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "satisfaction",
+   "months": [
+    8
+   ],
+   "near": [
+    "contentment",
+    "pride",
+    "relief"
+   ]
   },
   {
    "id": "8-summer",
@@ -715,7 +910,18 @@
     "short": "Strutt 1826 · Thomé 1885",
     "note": "Thomé's plate shows the golden willow, a form of the white willow."
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "amusement",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "delight",
+    "joy",
+    "surprise"
+   ]
   },
   {
    "id": "9-summer",
@@ -748,7 +954,18 @@
     "short": "Strutt 1826",
     "note": "Strutt drew an oriental plane, one parent of the London plane."
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "pride",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "satisfaction",
+    "belonging",
+    "envy"
+   ]
   },
   {
    "id": "10-summer",
@@ -781,7 +998,16 @@
     ],
     "short": "Loudon 1838 · Sowerby"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "joy",
+   "months": [
+    6
+   ],
+   "near": [
+    "delight",
+    "love",
+    "excitement"
+   ]
   },
   {
    "id": "j-summer",
@@ -814,7 +1040,16 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "flow",
+   "months": [
+    7
+   ],
+   "near": [
+    "interest",
+    "serenity",
+    "awe"
+   ]
   },
   {
    "id": "q-summer",
@@ -846,7 +1081,18 @@
     ],
     "short": "Sowerby c.1808"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "frisson",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "near": [
+    "awe",
+    "aesthetic-appreciation",
+    "kama-muta"
+   ]
   },
   {
    "id": "k-summer",
@@ -878,7 +1124,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "awe",
+   "months": [
+    7
+   ],
+   "near": [
+    "frisson",
+    "elevation",
+    "aesthetic-appreciation"
+   ]
   },
   {
    "id": "a-autumn",
@@ -910,7 +1165,18 @@
     ],
     "short": "Sowerby c.1811"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "bittersweetness",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "near": [
+    "mono-no-aware",
+    "nostalgia",
+    "anticipatory-nostalgia"
+   ]
   },
   {
    "id": "2-autumn",
@@ -942,7 +1208,17 @@
     ],
     "short": "Strutt 1826"
    },
-   "family": "low"
+   "family": "low",
+   "slug": "grief",
+   "months": [
+    9,
+    10
+   ],
+   "near": [
+    "sadness",
+    "loneliness",
+    "saudade"
+   ]
   },
   {
    "id": "3-autumn",
@@ -976,7 +1252,17 @@
     "short": "Strutt 1826 · Thomé 1885",
     "note": "Thomé's plate shows the field elm, the group the English elm belongs to."
    },
-   "family": "low"
+   "family": "low",
+   "slug": "sadness",
+   "months": [
+    10,
+    11
+   ],
+   "near": [
+    "grief",
+    "disappointment",
+    "loneliness"
+   ]
   },
   {
    "id": "4-autumn",
@@ -1009,7 +1295,17 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the orchard apple, descended in part from the crab."
    },
-   "family": "low"
+   "family": "low",
+   "slug": "disappointment",
+   "months": [
+    9,
+    10
+   ],
+   "near": [
+    "sadness",
+    "regret",
+    "frustration"
+   ]
   },
   {
    "id": "5-autumn",
@@ -1042,7 +1338,18 @@
     ],
     "short": "Loudon 1838"
    },
-   "family": "low"
+   "family": "low",
+   "slug": "regret",
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "near": [
+    "disappointment",
+    "grief",
+    "nostalgia"
+   ]
   },
   {
    "id": "6-autumn",
@@ -1075,7 +1382,17 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "nostalgia",
+   "months": [
+    9,
+    10
+   ],
+   "near": [
+    "anticipatory-nostalgia",
+    "saudade",
+    "bittersweetness"
+   ]
   },
   {
    "id": "7-autumn",
@@ -1107,7 +1424,17 @@
     ],
     "short": "Strutt 1826"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "relief",
+   "months": [
+    10,
+    11
+   ],
+   "near": [
+    "relaxation",
+    "gratitude",
+    "serenity"
+   ]
   },
   {
    "id": "8-autumn",
@@ -1139,7 +1466,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "contentment",
+   "months": [
+    9
+   ],
+   "near": [
+    "satisfaction",
+    "serenity",
+    "gratitude"
+   ]
   },
   {
    "id": "9-autumn",
@@ -1172,7 +1508,17 @@
     "short": "Strutt 1826",
     "note": "Strutt drew a common ash; the golden ash is its yellow-barked form."
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "aesthetic-appreciation",
+   "months": [
+    10,
+    11
+   ],
+   "near": [
+    "awe",
+    "frisson",
+    "mono-no-aware"
+   ]
   },
   {
    "id": "10-autumn",
@@ -1205,7 +1551,17 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "gratitude",
+   "months": [
+    9,
+    10
+   ],
+   "near": [
+    "elevation",
+    "contentment",
+    "love"
+   ]
   },
   {
    "id": "j-autumn",
@@ -1237,7 +1593,17 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "anticipatory-nostalgia",
+   "months": [
+    9,
+    10
+   ],
+   "near": [
+    "nostalgia",
+    "mono-no-aware",
+    "bittersweetness"
+   ]
   },
   {
    "id": "q-autumn",
@@ -1270,7 +1636,18 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "mono-no-aware",
+   "months": [
+    4,
+    10,
+    11
+   ],
+   "near": [
+    "bittersweetness",
+    "anticipatory-nostalgia",
+    "aesthetic-appreciation"
+   ]
   },
   {
    "id": "k-autumn",
@@ -1303,7 +1680,17 @@
     "short": "Thomé 1885",
     "note": "Thomé's plate shows the green beech; the copper beech is its purple-leaved form."
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "saudade",
+   "months": [
+    10,
+    11
+   ],
+   "near": [
+    "hiraeth",
+    "nostalgia",
+    "grief"
+   ]
   },
   {
    "id": "a-winter",
@@ -1335,7 +1722,18 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "bright"
+   "family": "bright",
+   "slug": "anticipation",
+   "months": [
+    2,
+    10,
+    11
+   ],
+   "near": [
+    "hope",
+    "excitement",
+    "anxiety"
+   ]
   },
   {
    "id": "2-winter",
@@ -1367,7 +1765,18 @@
     ],
     "short": "Köhler 1887"
    },
-   "family": "low"
+   "family": "low",
+   "slug": "despair",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "sadness",
+    "grief",
+    "solastalgia"
+   ]
   },
   {
    "id": "3-winter",
@@ -1400,7 +1809,18 @@
     ],
     "short": "Loudon 1838 · Sowerby"
    },
-   "family": "low"
+   "family": "low",
+   "slug": "loneliness",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "sadness",
+    "hiraeth",
+    "belonging"
+   ]
   },
   {
    "id": "4-winter",
@@ -1433,7 +1853,18 @@
     ],
     "short": "Loudon 1838 · Sowerby"
    },
-   "family": "edge"
+   "family": "edge",
+   "slug": "dread",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "anxiety",
+    "fear",
+    "solastalgia"
+   ]
   },
   {
    "id": "5-winter",
@@ -1465,7 +1896,18 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "pensiveness",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "serenity",
+    "nostalgia",
+    "boredom"
+   ]
   },
   {
    "id": "6-winter",
@@ -1498,7 +1940,18 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "calm"
+   "family": "calm",
+   "slug": "serenity",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "relaxation",
+    "contentment",
+    "pensiveness"
+   ]
   },
   {
    "id": "7-winter",
@@ -1532,7 +1985,18 @@
     "short": "Loudon 1838",
     "note": "The lower picture shows the broad-leaved form of the evergreen oak."
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "trust",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "amae",
+    "belonging",
+    "vulnerability"
+   ]
   },
   {
    "id": "8-winter",
@@ -1565,7 +2029,18 @@
     ],
     "short": "Loudon 1838 · Sowerby"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "belonging",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "trust",
+    "love",
+    "loneliness"
+   ]
   },
   {
    "id": "9-winter",
@@ -1597,7 +2072,18 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "compassion",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "love",
+    "kama-muta",
+    "grief"
+   ]
   },
   {
    "id": "10-winter",
@@ -1629,7 +2115,16 @@
     ],
     "short": "Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "love",
+   "months": [
+    12
+   ],
+   "near": [
+    "compassion",
+    "joy",
+    "amae"
+   ]
   },
   {
    "id": "j-winter",
@@ -1661,7 +2156,18 @@
     ],
     "short": "Strutt 1826"
    },
-   "family": "longing"
+   "family": "longing",
+   "slug": "hiraeth",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "saudade",
+    "solastalgia",
+    "nostalgia"
+   ]
   },
   {
    "id": "q-winter",
@@ -1693,7 +2199,18 @@
     ],
     "short": "Strutt 1826"
    },
-   "family": "low"
+   "family": "low",
+   "slug": "solastalgia",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "hiraeth",
+    "grief",
+    "dread"
+   ]
   },
   {
    "id": "k-winter",
@@ -1726,7 +2243,20 @@
     ],
     "short": "Strutt 1826 · Thomé 1885"
    },
-   "family": "moved"
+   "family": "moved",
+   "slug": "amae",
+   "months": [
+    9,
+    10,
+    12,
+    1,
+    2
+   ],
+   "near": [
+    "trust",
+    "love",
+    "belonging"
+   ]
   }
  ]
 }

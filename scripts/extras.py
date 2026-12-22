@@ -1921,7 +1921,7 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=8">
+    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=9">
 <div class="deck-page">
 <h1{title_attrs}>{title}</h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
@@ -1962,7 +1962,7 @@ def build_tree_deck():
 </div>
 </section>
 <section class="deck-panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all" hidden>
-<div class="deck-row">{chip("All", True)}{chip("Spring")}{chip("Summer")}{chip("Autumn")}{chip("Winter")}
+<div class="deck-row">{chip("All", True)}<button type="button" class="deck-chip deck-now" data-season="Now" aria-pressed="false">In season now</button>{chip("Spring")}{chip("Summer")}{chip("Autumn")}{chip("Winter")}
 <input type="search" class="deck-search" id="deck-q" placeholder="Search feelings or trees" aria-label="Search feelings or trees"></div>
 <p class="deck-count" id="deck-all-count" aria-live="polite"></p>
 <div class="deck-grid" id="deck-all-grid"></div>
@@ -1971,7 +1971,7 @@ def build_tree_deck():
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/tree-deck/deck.js?v=5" defer></script>
+<script src="/tree-deck/deck.js?v=6" defer></script>
 """
     write_if_changed("tree-deck/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",

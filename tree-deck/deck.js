@@ -7,6 +7,10 @@
   var SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
   var m = new Date().getMonth();
   var NOW = m >= 2 && m <= 4 ? "Spring" : m >= 5 && m <= 7 ? "Summer" : m >= 8 && m <= 10 ? "Autumn" : "Winter";
+  var MONTH = new Date().getMonth() + 1;
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var bySlug = {}; cards.forEach(function (c) { bySlug[c.slug] = c; });
+  function inSeason(c) { return (c.months || []).indexOf(MONTH) >= 0; }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, attrs, kids) {
@@ -88,12 +92,41 @@
     var dl = el("dl");
     [["Card", c.rank + " of " + c.suit], ["Out of 10", c.score === "±" ? "Either way: high or low" : c.score === "—" ? "Hard to place" : c.score],
      ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In the park", c.count + (c.count === 1 ? " tree" : " trees")],
-     ["When to look", c.moment], ["Source", c.source]].concat(c.pics ? [["Pictures", c.pics.credits.join(". ") + (c.pics.note ? ". " + c.pics.note : "")]] : []).forEach(function (r) {
+     ["When to look", c.moment + (inSeason(c) ? " (in season now)" : "")], ["Source", c.source]].concat(c.pics ? [["Pictures", c.pics.credits.join(". ") + (c.pics.note ? ". " + c.pics.note : "")]] : []).forEach(function (r) {
       dl.appendChild(el("dt", { text: r[0] })); dl.appendChild(el("dd", { text: r[1] }));
     });
+    var send = el("button", { type: "button", "class": "deck-btn deck-send", text: "Send this card" });
+    send.addEventListener("click", function () { share(c, send); });
+    var near = el("div", { "class": "deck-near" }, [el("h3", { text: "Close to this feeling" })]);
+    var nearRow = el("div", { "class": "deck-words" });
+    (c.near || []).forEach(function (s) {
+      var n = bySlug[s]; if (!n) return;
+      var b = el("button", { type: "button", "class": "deck-word s-" + n.suit.toLowerCase() }, [el("b", { text: n.emotion }), el("span", { text: n.short })]);
+      b.addEventListener("click", function () {
+        var list = [c].concat(c.near.map(function (x) { return bySlug[x]; }).filter(Boolean));
+        dList = list; dIdx = list.indexOf(n); render(1);
+      });
+      nearRow.appendChild(b);
+    });
+    near.appendChild(nearRow);
     body.appendChild(el("div", { "class": "deck-facts" }, [
-      el("h2", { text: c.emotion }), el("p", { "class": "what", text: c.brief }), el("p", { text: c.sentence }), dl]));
+      el("h2", { text: c.emotion }), el("p", { "class": "what", text: c.brief }), el("p", { text: c.sentence }), send, near, dl]));
+    if (history.replaceState) history.replaceState(null, "", "#" + c.slug);
   }
+  // 1. a link for every card, and a way to send it
+  function link(c) { return location.origin + location.pathname + "#" + c.slug; }
+  function share(c, btn) {
+    var url = link(c), title = c.emotion + " · " + c.tree;
+    if (navigator.share) { navigator.share({ title: title, text: c.emotion + ": " + c.short, url: url }).catch(function () {}); return; }
+    var done = function () { btn.textContent = "Link copied"; setTimeout(function () { btn.textContent = "Send this card"; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
+    else prompt("Copy this link:", url);
+  }
+  function fromHash() {
+    var c = bySlug[decodeURIComponent(location.hash.slice(1))];
+    if (c) open(c, null, cards);
+  }
+  window.addEventListener("hashchange", fromHash);
   dPrev.addEventListener("click", function () { step(-1); });
   dNext.addEventListener("click", function () { step(1); });
   dialog.addEventListener("keydown", function (e) {
@@ -110,7 +143,10 @@
   }, { passive: true });
   dialog.querySelector(".deck-close").addEventListener("click", function () { dialog.close(); });
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", function () { if (dialog._from) dialog._from.focus(); });
+  dialog.addEventListener("close", function () {
+    if (history.replaceState && location.hash) history.replaceState(null, "", location.pathname + location.search);
+    if (dialog._from) dialog._from.focus();
+  });
 
   // On phones each grid is a swipeable row of cards (CSS scroll-snap); the line under it says where you are.
   function grid(target, list) {
@@ -233,10 +269,10 @@
   function all() {
     var s = q.value.trim().toLowerCase();
     var list = cards.filter(function (c) {
-      return (season === "All" || c.suit === season) &&
+      return (season === "All" || (season === "Now" ? inSeason(c) : c.suit === season)) &&
         (!s || (c.emotion + " " + c.tree + " " + c.latin + " " + c.short).toLowerCase().indexOf(s) >= 0);
     });
-    allCount.textContent = list.length + (list.length === 1 ? " card" : " cards");
+    allCount.textContent = list.length + (list.length === 1 ? " card" : " cards") + (season === "Now" ? " with something to see in " + MONTHS[MONTH - 1] : "");
     grid(allGrid, list);
   }
   chips.forEach(function (b) {
@@ -248,4 +284,5 @@
   });
   q.addEventListener("input", all);
   all();
+  fromHash();
 })();

@@ -115,3 +115,8 @@
 .deck-note { font-size: 13px; color: #5e5848; margin-top: 28px; }
 #deck-draw-out { width: 100%; }
 .deck-fams[hidden], #deck-fam-step[hidden] { display: none; }
+.deck-send { margin: 4px 0 18px; }
+.deck-near h3 { font: 600 15px var(--ui, system-ui, sans-serif); text-transform: none; letter-spacing: 0; margin: 0 0 8px; color: #1e2a22; border: 0; padding: 0; }
+.deck-near .deck-words { margin-bottom: 6px; }
+.deck-near .deck-word { width: auto; }
+.deck-now { border-color: #8a7a3a; }
