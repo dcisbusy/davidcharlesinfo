@@ -122,3 +122,13 @@
 .deck-near .deck-word { width: auto; }
 .deck-now { border-color: #8a7a3a; }
 .deck-dialog:focus { outline: none; }
+
+/* page title: the Treemotions wordmark (Fraunces italic, soft and wonky; letters in the four season colours) */
+@font-face { font-family: "Fraunces Wordmark"; src: url("/tree-deck/fraunces-wordmark.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+.deck-wordmark { margin: .9em 0 .35em; text-align: center; line-height: 1; font-weight: normal; }
+.dw-leaves { display: flex; justify-content: center; gap: clamp(10px, 2.6vw, 18px); margin-bottom: .3em; }
+.dw-leaves img { width: clamp(30px, 6vw, 46px); height: clamp(30px, 6vw, 46px); object-fit: contain; }
+.dw-word { display: block; font-family: "Fraunces Wordmark", Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(56px, 15vw, 120px);
+  font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.01em; line-height: 1.15; }
+.dw-sp { color: #4f7f2e; } .dw-su { color: #c99212; } .dw-au { color: #b24a22; } .dw-wi { color: #2e4a68; }
+:root[data-theme="dark"] .dw-sp { color: #8fc068; } :root[data-theme="dark"] .dw-su { color: #e5b53a; } :root[data-theme="dark"] .dw-au { color: #e07a4c; } :root[data-theme="dark"] .dw-wi { color: #8fb3d9; }

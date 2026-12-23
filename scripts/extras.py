@@ -1921,9 +1921,9 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=13">
+    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=14">
 <div class="deck-page">
-<h1{title_attrs}>{title}</h1>
+<h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/tree-deck/img/suit-spring.png" alt=""><img src="/tree-deck/img/suit-summer.png" alt=""><img src="/tree-deck/img/suit-autumn.png" alt=""><img src="/tree-deck/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
 <div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
 <button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
