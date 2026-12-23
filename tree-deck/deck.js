@@ -80,15 +80,14 @@
     if (!dialog.open) { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", ""); }
   }
   function step(d) {
-    var j = dIdx + d;
-    if (j < 0 || j >= dList.length) return;
-    dIdx = j; render(d);
+    if (dList.length < 2) return;
+    dIdx = (dIdx + d + dList.length) % dList.length; // wrap round: after the last card comes the first
+    render(d);
   }
   function render(dir) {
     var c = dList[dIdx];
     var many = dList.length > 1;
     dPrev.hidden = dNext.hidden = dPos.hidden = !many;
-    dPrev.disabled = dIdx === 0; dNext.disabled = dIdx === dList.length - 1;
     dPos.textContent = (dIdx + 1) + " of " + dList.length;
     var body = dialog.querySelector(".deck-detail");
     body.textContent = "";
@@ -119,6 +118,8 @@
     body.appendChild(el("div", { "class": "deck-facts" }, [
       el("h2", { text: c.emotion }), el("p", { "class": "what", text: c.brief }), el("p", { text: c.sentence }), send, near, dl]));
     if (history.replaceState) history.replaceState(null, "", "#" + c.slug);
+    // re-drawing removes whatever was focused inside the card (a close-feeling button, Send); keep focus in the dialog so the arrow keys still work
+    if (dialog.open && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   }
   // 1. a link for every card, and a way to send it
   function link(c) { return location.origin + "/tree-deck/" + c.slug + "/"; } // that page has the preview picture
@@ -136,7 +137,11 @@
   window.addEventListener("hashchange", fromHash);
   dPrev.addEventListener("click", function () { step(-1); });
   dNext.addEventListener("click", function () { step(1); });
-  dialog.addEventListener("keydown", function (e) {
+  if (!dialog.hasAttribute("tabindex")) dialog.setAttribute("tabindex", "-1");
+  // listen on the whole page, so the arrows work wherever focus has ended up while a card is open
+  document.addEventListener("keydown", function (e) {
+    if (!dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
     if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
   });

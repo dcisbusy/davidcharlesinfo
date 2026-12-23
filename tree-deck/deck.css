@@ -122,3 +122,4 @@
 .deck-near .deck-words { margin-bottom: 6px; }
 .deck-near .deck-word { width: auto; }
 .deck-now { border-color: #8a7a3a; }
+.deck-dialog:focus { outline: none; }

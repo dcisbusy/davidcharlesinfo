@@ -1921,7 +1921,7 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=11">
+    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=12">
 <div class="deck-page">
 <h1{title_attrs}>{title}</h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
@@ -1971,7 +1971,7 @@ def build_tree_deck():
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/tree-deck/deck.js?v=10" defer></script>
+<script src="/tree-deck/deck.js?v=11" defer></script>
 """
     write_if_changed("tree-deck/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
