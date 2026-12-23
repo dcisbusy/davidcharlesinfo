@@ -35,36 +35,52 @@
       return ((SEASONS.indexOf(a.suit) - start + 4) % 4) - ((SEASONS.indexOf(b.suit) - start + 4) % 4);
     });
   }
-  function picture(c, part) {
-    var box = el("div", { "class": part === "top" ? "tc-top" : "tc-bot" });
-    var p = c.pics && c.pics[part];
-    if (p) {
-      box.appendChild(el("img", { src: "/tree-deck/img/" + p.src, alt: p.alt, loading: "lazy", decoding: "async" }));
-    } else {
-      box.appendChild(el("div", { "class": "tc-ph", html: ICONS[c.suit].ph }));
-    }
-    return box;
-  }
   function index(c, corner) {
     var d = el("div", { "class": "tc-idx " + corner, "aria-hidden": corner === "br" ? "true" : "false" });
     d.appendChild(el("b", { text: c.val, "class": (c.val === "6" || c.val === "9") ? "u" : "" }));
     d.insertAdjacentHTML("beforeend", ICONS[c.suit].corner);
     return d;
   }
+  // little icons on the band: eaten, medicine, poisonous (same drawings as the printed deck)
+  var FICON = {
+    eat: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 4c-1 6-4 10-8 13M16 4c1 6 3 9 8 12M16 4c3-1 6 0 8 2"/><circle cx="8.5" cy="22" r="5.5" fill="currentColor"/><circle cx="23.5" cy="21" r="5.5" fill="currentColor"/></svg>',
+    med: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4l7 11"/><path d="M4 15h24c0 7-5 12-12 12S4 22 4 15z" fill="currentColor"/><path d="M11 27h10"/></svg>',
+    poison: '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 5 8 5 13.5c0 3.4 1.6 5.7 4 7V25a2 2 0 002 2h10a2 2 0 002-2v-4.5c2.4-1.3 4-3.6 4-7C27 8 23 3 16 3z"/><circle cx="11.3" cy="14" r="3.3" style="fill:var(--hole)"/><circle cx="20.7" cy="14" r="3.3" style="fill:var(--hole)"/><path d="M16 17.5l-2 3.5h4z" style="fill:var(--hole)"/><path d="M13.5 23.5v3M16 23.5v3M18.5 23.5v3" style="stroke:var(--hole)" stroke-width="1.4"/></svg>'
+  };
+  var FNAME = { eat: "People eat or drink part of it", med: "Used in medicine", poison: "Poisonous to people" };
+  function factIcons(c, cls) {
+    var f = c.facts; if (!f || !f.icons.length) return null;
+    var span = el("span", { "class": cls || "tc-ic", role: "img", "aria-label": f.icons.map(function (k) { return FNAME[k]; }).join("; ") });
+    span.innerHTML = f.icons.map(function (k) { return FICON[k]; }).join("");
+    return span;
+  }
   function card(c) {
     var t = el("div", { "class": "tcard s-" + c.suit.toLowerCase() + (c.emotion.length > 13 ? " long" : "") });
-    t.appendChild(picture(c, "top"));
+    if (c.card) t.appendChild(el("img", { "class": "tc-pic", src: "/tree-deck/img/" + c.card.src, alt: c.card.alt, loading: "lazy", decoding: "async" }));
+    else t.appendChild(el("div", { "class": "tc-pic tc-ph", html: ICONS[c.suit].ph }));
+    var kick = el("div", { "class": "tc-kick" + (c.facts && c.facts.line.length + 3 * c.facts.icons.length > 38 ? " tight" : "") }, [el("span", { "class": "tc-kt", text: c.facts ? c.facts.line : c.tree.toUpperCase() }), factIcons(c)]);
     t.appendChild(el("div", { "class": "tc-band" }, [
-      el("div", { "class": "tc-kick", text: c.suit + " · " + c.tree }),
+      kick,
       el("div", { "class": "tc-emo", text: c.emotion }),
       el("div", { "class": "tc-def", text: c.short }),
       el("div", { "class": "tc-line", text: c.sentence })
     ]));
-    t.appendChild(picture(c, "bot"));
-    if (c.pics) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i> · " + c.pics.short }));
+    if (c.card) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i> · " + c.card.short }));
     t.appendChild(index(c, "tl"));
     t.appendChild(index(c, "br"));
     return t;
+  }
+  // the tree's size, age and uses, for the detail view
+  function treeFacts(c) {
+    var f = c.facts; if (!f) return [];
+    var rows = [["Can grow to", f.height], ["Can live", f.age]];
+    if (f.eat) rows.push(["Eaten", f.eat]);
+    if (f.med) rows.push(["Medicine", f.med]);
+    if (f.poison) rows.push(["Poison", f.poison]);
+    if (f.note) rows.push(["Note", f.note]);
+    if (f.eat || f.poison) rows.push(["Take care", "Never eat anything from a tree unless you're sure what it is. Uses here are traditional, not advice."]);
+    rows.push(["Size and age from", f.sources.join(", ")]);
+    return rows;
   }
   function label(c) { return c.rank + " of " + c.suit + ": " + c.emotion + ", " + c.tree; }
 
@@ -98,7 +114,7 @@
     var dl = el("dl");
     [["Card", c.rank + " of " + c.suit], ["Out of 10", c.score === "±" ? "Either way: high or low" : c.score === "—" ? "Hard to place" : c.score],
      ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In Crystal Palace Park", c.count + (c.count === 1 ? " tree" : " trees") + " on record"],
-     ["When to look", c.moment + (inSeason(c) ? " (in season now)" : "")], ["Source", c.source]].concat(c.pics ? [["Pictures", c.pics.credits.join(". ") + (c.pics.note ? ". " + c.pics.note : "")]] : []).forEach(function (r) {
+     ["When to look", c.moment + (inSeason(c) ? " (in season now)" : "")]].concat(treeFacts(c)).concat([["Feeling source", c.source]]).concat(c.card ? [["Picture", c.card.credit + (c.card.note ? ". " + c.card.note : "")]] : []).forEach(function (r) {
       dl.appendChild(el("dt", { text: r[0] })); dl.appendChild(el("dd", { text: r[1] }));
     });
     var send = el("button", { type: "button", "class": "deck-btn deck-send", text: "Send this card" });

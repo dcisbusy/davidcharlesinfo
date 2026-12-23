@@ -49,21 +49,6 @@
    "status": "Native",
    "sentence": "Downy birch lives fast and dies young on wet, open ground.",
    "moment": "New leaves April",
-   "pics": {
-    "top": {
-     "src": "t-betula-top.jpg",
-     "alt": "Silver birch leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-betula-strip.jpg",
-     "alt": "Detail of the same silver birch plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the silver birch, the downy birch's close relative."
-   },
    "family": "edge",
    "slug": "vulnerability",
    "months": [
@@ -73,7 +58,28 @@
     "fear",
     "awkwardness",
     "trust"
-   ]
+   ],
+   "facts": {
+    "line": "DOWNY BIRCH · 150Y · 30M",
+    "height": "30m",
+    "age": "150 years",
+    "icons": [],
+    "eat": "In famines the inner bark was ground into bread flour, and the spring sap makes drinks and wine.",
+    "med": "Several parts were used in old herbal remedies.",
+    "poison": "",
+    "note": "Age: usually 60–90 years, a few reach 150.",
+    "sources": [
+     "Woodland Trust",
+     "Trees for Life"
+    ]
+   },
+   "card": {
+    "src": "c-vulnerability.jpg",
+    "alt": "Downy Birch, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "2-spring",
@@ -91,20 +97,6 @@
    "status": "Native",
    "sentence": "Bird cherry can vanish under caterpillar silk, then leaf again.",
    "moment": "May–June webs",
-   "pics": {
-    "top": {
-     "src": "t-padus-top.jpg",
-     "alt": "Bird cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-padus-strip.jpg",
-     "alt": "Detail of the same bird cherry plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Padus avium, bird cherry"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "edge",
    "slug": "fear",
    "months": [
@@ -115,7 +107,30 @@
     "anxiety",
     "dread",
     "vulnerability"
-   ]
+   ],
+   "facts": {
+    "line": "BIRD CHERRY · 200Y · 25M",
+    "height": "25m",
+    "age": "200 years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "Once used to make cough medicine.",
+    "poison": "The leaves are toxic to livestock.",
+    "note": "The bitter black cherries have been used to flavour liqueur.",
+    "sources": [
+     "Woodland Trust",
+     "Trees for Life"
+    ]
+   },
+   "card": {
+    "src": "c-fear.jpg",
+    "alt": "Bird Cherry, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Padus avium, bird cherry",
+    "note": null
+   }
   },
   {
    "id": "3-spring",
@@ -133,20 +148,6 @@
    "status": "Native",
    "sentence": "Aspen leaves tremble in the lightest breath of air.",
    "moment": "New leaves April–May",
-   "pics": {
-    "top": {
-     "src": "t-tremula-top.jpg",
-     "alt": "Aspen leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-tremula-strip.jpg",
-     "alt": "Detail of the same aspen plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus tremula, aspen"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "edge",
    "slug": "anxiety",
    "months": [
@@ -157,7 +158,28 @@
     "fear",
     "dread",
     "anticipation"
-   ]
+   ],
+   "facts": {
+    "line": "ASPEN · 200Y · 25M",
+    "height": "25m",
+    "age": "200 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Age is for a single trunk. Aspen spreads by suckers, and a clone can be far older than any one stem.",
+    "sources": [
+     "Woodland Trust",
+     "Scottish Wildlife Trust"
+    ]
+   },
+   "card": {
+    "src": "c-anxiety.jpg",
+    "alt": "Aspen, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus tremula, aspen",
+    "note": null
+   }
   },
   {
    "id": "4-spring",
@@ -175,21 +197,6 @@
    "status": "Upright form of native beech (found in Scotland)",
    "sentence": "The Dawyck beech is a beech squeezed into a column.",
    "moment": "New leaves May",
-   "pics": {
-    "top": {
-     "src": "t-fagus-top.jpg",
-     "alt": "Beech leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-fagus-strip.jpg",
-     "alt": "Detail of the same beech plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the ordinary beech; the Dawyck beech is its upright form."
-   },
    "family": "edge",
    "slug": "awkwardness",
    "months": [
@@ -199,7 +206,27 @@
     "vulnerability",
     "confusion",
     "loneliness"
-   ]
+   ],
+   "facts": {
+    "line": "DAWYCK BEECH · 350Y · 40M",
+    "height": "40m",
+    "age": "350 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for common beech; the Dawyck beech is its upright form.",
+    "sources": [
+     "Forestry England"
+    ]
+   },
+   "card": {
+    "src": "c-awkwardness.jpg",
+    "alt": "Dawyck Beech, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech",
+    "note": "Thomé's plate shows the ordinary beech; the Dawyck beech is its upright form."
+   }
   },
   {
    "id": "5-spring",
@@ -217,21 +244,6 @@
    "status": "Upright form of native pedunculate oak",
    "sentence": "The cypress oak is an oak in a cypress's shape.",
    "moment": "Leafs April–May",
-   "pics": {
-    "top": {
-     "src": "t-quercus-top.jpg",
-     "alt": "Oak leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-quercus-strip.jpg",
-     "alt": "Detail of the same oak plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Quercus pedunculata, oak"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the ordinary oak; the cypress oak is its upright form."
-   },
    "family": "edge",
    "slug": "confusion",
    "months": [
@@ -242,7 +254,27 @@
     "awkwardness",
     "frustration",
     "anxiety"
-   ]
+   ],
+   "facts": {
+    "line": "CYPRESS OAK · 1,000+Y · 40M",
+    "height": "40m",
+    "age": "1,000+ years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for pedunculate oak; the cypress oak is its upright form. The oldest oaks pass 1,000 years.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-confusion.jpg",
+    "alt": "Cypress Oak, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "6-spring",
@@ -260,20 +292,6 @@
    "status": "Native",
    "sentence": "Silver birch is first onto new ground, its bark peeling like paper.",
    "moment": "Catkins and new leaves March–April",
-   "pics": {
-    "top": {
-     "src": "t-betula-top.jpg",
-     "alt": "Silver birch leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-betula-strip.jpg",
-     "alt": "Detail of the same silver birch plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "bright",
    "slug": "interest",
    "months": [
@@ -284,7 +302,28 @@
     "excitement",
     "flow",
     "delight"
-   ]
+   ],
+   "facts": {
+    "line": "SILVER BIRCH · 120Y · 30M",
+    "height": "30m",
+    "age": "120 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust",
+     "Forestry England"
+    ]
+   },
+   "card": {
+    "src": "c-interest.jpg",
+    "alt": "Silver Birch, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Betula verrucosa, silver birch",
+    "note": null
+   }
   },
   {
    "id": "7-spring",
@@ -302,20 +341,6 @@
    "status": "Ancient introduction",
    "sentence": "Wild plum blossoms white in early spring, often before its leaves.",
    "moment": "March–April blossom",
-   "pics": {
-    "top": {
-     "src": "n-plum-top.jpg",
-     "alt": "Leaves, flowers and fruit of the wild plum, from Sowerby's English Botany"
-    },
-    "bot": {
-     "src": "n-plum-strip.jpg",
-     "alt": "Detail of the plum fruit from the same plate"
-    },
-    "credits": [
-     "Plate: James Sowerby, English Botany (1790–1814), Prunus domestica, wild plum"
-    ],
-    "short": "Sowerby c.1807"
-   },
    "family": "bright",
    "slug": "hope",
    "months": [
@@ -326,7 +351,30 @@
     "anticipation",
     "excitement",
     "trust"
-   ]
+   ],
+   "facts": {
+    "line": "WILD PLUM · 100Y · 10M",
+    "height": "10m",
+    "age": "100 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The plums: eaten fresh, stewed, made into jam and drinks.",
+    "med": "",
+    "poison": "",
+    "note": "Age is a general figure for plums and cherries. Height: up to about 10m grown as a tree, much smaller as a garden fruit tree.",
+    "sources": [
+     "RHS",
+     "Queen's University Belfast"
+    ]
+   },
+   "card": {
+    "src": "c-hope.jpg",
+    "alt": "Wild Plum, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "8-spring",
@@ -344,20 +392,6 @@
    "status": "Native",
    "sentence": "Goat willow catkins feed the first bumblebees of the year.",
    "moment": "March catkins",
-   "pics": {
-    "top": {
-     "src": "t-caprea-top.jpg",
-     "alt": "Goat willow leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-caprea-strip.jpg",
-     "alt": "Detail of the same goat willow plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix caprea, goat willow"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "bright",
    "slug": "excitement",
    "months": [
@@ -367,7 +401,29 @@
     "anticipation",
     "hope",
     "joy"
-   ]
+   ],
+   "facts": {
+    "line": "GOAT WILLOW · 300Y · 10M",
+    "height": "10m",
+    "age": "300 years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "Willow bark contains salicin, from which aspirin was later developed; it was used for headaches and toothache.",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-excitement.jpg",
+    "alt": "Goat Willow, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix caprea, goat willow",
+    "note": null
+   }
   },
   {
    "id": "9-spring",
@@ -385,20 +441,6 @@
    "status": "Native",
    "sentence": "Hawthorn blossom is the May of May Day.",
    "moment": "May blossom",
-   "pics": {
-    "top": {
-     "src": "t-crataegus-top.jpg",
-     "alt": "Hawthorn leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-crataegus-strip.jpg",
-     "alt": "Detail of the same hawthorn plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Crataegus oxyacantha, hawthorn"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "longing",
    "slug": "romance",
    "months": [
@@ -408,7 +450,30 @@
     "love",
     "sehnsucht",
     "kama-muta"
-   ]
+   ],
+   "facts": {
+    "line": "HAWTHORN · 250–400Y · 15M",
+    "height": "15m",
+    "age": "250–400 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "Young leaves, buds and flowers are edible; the haws (berries) go into jellies, wines and ketchups. Raw haws can upset the stomach.",
+    "med": "",
+    "poison": "",
+    "note": "Age: 250 is more typical than 400.",
+    "sources": [
+     "Woodland Trust",
+     "Woodland Trust Ancient Tree Inventory"
+    ]
+   },
+   "card": {
+    "src": "c-romance.jpg",
+    "alt": "Hawthorn, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Crataegus oxyacantha, hawthorn",
+    "note": null
+   }
   },
   {
    "id": "10-spring",
@@ -426,21 +491,6 @@
    "status": "Double-flowered form of native wild cherry",
    "sentence": "The double gean is a wild cherry with twice the petals.",
    "moment": "April blossom",
-   "pics": {
-    "top": {
-     "src": "t-cerasus-top.jpg",
-     "alt": "Sour cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-cerasus-strip.jpg",
-     "alt": "Detail of the same sour cherry plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Cerasus vulgaris, sour cherry"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
-   },
    "family": "bright",
    "slug": "delight",
    "months": [
@@ -450,7 +500,27 @@
     "joy",
     "amusement",
     "surprise"
-   ]
+   ],
+   "facts": {
+    "line": "WILD CHERRY DOUBLE GEAN · 60Y · 30M",
+    "height": "30m",
+    "age": "60 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for wild cherry. The double gean is grown for its blossom and sets little or no fruit, so it has no food icon.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-delight.jpg",
+    "alt": "Wild Cherry Double Gean, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Cerasus vulgaris, sour cherry",
+    "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
+   }
   },
   {
    "id": "j-spring",
@@ -468,20 +538,6 @@
    "status": "Native",
    "sentence": "The rowan grows higher up British mountains than any other tree.",
    "moment": "May flowers",
-   "pics": {
-    "top": {
-     "src": "t-sorbus-top.jpg",
-     "alt": "Rowan leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-sorbus-strip.jpg",
-     "alt": "Detail of the same rowan plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Sorbus aucuparia, rowan"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "moved",
    "slug": "elevation",
    "months": [
@@ -491,7 +547,29 @@
     "kama-muta",
     "awe",
     "gratitude"
-   ]
+   ],
+   "facts": {
+    "line": "ROWAN · 200Y · 15M",
+    "height": "15m",
+    "age": "200 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The berries are edible cooked, usually as a sharp jelly. Not raw.",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-elevation.jpg",
+    "alt": "Rowan, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Sorbus aucuparia, rowan",
+    "note": null
+   }
   },
   {
    "id": "q-spring",
@@ -509,21 +587,6 @@
    "status": "Native",
    "sentence": "Villages once gathered and danced under the lime.",
    "moment": "June flowers",
-   "pics": {
-    "top": {
-     "src": "lime-wide.jpg",
-     "alt": "Etching of The Moor-Park Lime Tree, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "lime-plate.jpg",
-     "alt": "Detail of the small-leaved lime plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Moor-Park Lime Tree”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "moved",
    "slug": "kama-muta",
    "months": [
@@ -533,7 +596,32 @@
     "elevation",
     "love",
     "frisson"
-   ]
+   ],
+   "facts": {
+    "line": "LARGE-LEAVED LIME · 300–400Y · 35M",
+    "height": "35m",
+    "age": "300–400 years",
+    "icons": [
+     "eat",
+     "med"
+    ],
+    "eat": "The dried flowers make lime-flower tea; the sap was once made into wine.",
+    "med": "The flowers were a traditional remedy for sleeplessness and headaches.",
+    "poison": "",
+    "note": "Age is for a single-stemmed tree; coppiced limes can live much longer. Height from the Wildlife Trusts.",
+    "sources": [
+     "Woodland Trust",
+     "the Wildlife Trusts",
+     "Woodland Trust Ancient Tree Inventory"
+    ]
+   },
+   "card": {
+    "src": "c-kama-muta.jpg",
+    "alt": "Large-leaved Lime, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "k-spring",
@@ -551,21 +639,6 @@
    "status": "Native, very rare in the wild",
    "sentence": "The service-tree is one of Britain's rarest native trees.",
    "moment": "May flowers",
-   "pics": {
-    "top": {
-     "src": "n-service-top.jpg",
-     "alt": "Engraving of a young service tree, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-service-strip.jpg",
-     "alt": "Service-tree flowers and leaves, from Sowerby's English Botany"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Pyrus Sorbus. The True Service, or Sorb, tree”",
-     "Plate: James Sowerby, English Botany (1790–1814), Pyrus domestica, service tree"
-    ],
-    "short": "Loudon 1838 · Sowerby"
-   },
    "family": "longing",
    "slug": "sehnsucht",
    "months": [
@@ -575,7 +648,28 @@
     "saudade",
     "hiraeth",
     "hope"
-   ]
+   ],
+   "facts": {
+    "line": "SERVICE-TREE · 200–400Y · 20M",
+    "height": "20m",
+    "age": "200–400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Often 200 years, occasionally 400 or more. One of Britain's rarest trees, so few have been measured here.",
+    "sources": [
+     "RHS",
+     "European Atlas of Forest Tree Species"
+    ]
+   },
+   "card": {
+    "src": "c-sehnsucht.jpg",
+    "alt": "Service-tree, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "a-summer",
@@ -593,21 +687,6 @@
    "status": "Natural hybrid of the two native limes",
    "sentence": "The lime gives bees its scent, and drips honeydew on whoever sits beneath.",
    "moment": "July flowers and honeydew",
-   "pics": {
-    "top": {
-     "src": "s-cobham-wide.jpg",
-     "alt": "Etching of Lime and Sycamore in Cobham Park, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-tilia-strip.jpg",
-     "alt": "Detail of the small-leaved lime plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Lime and Sycamore in Cobham Park”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "bright",
    "slug": "surprise",
    "months": [
@@ -617,7 +696,28 @@
     "delight",
     "awe",
     "confusion"
-   ]
+   ],
+   "facts": {
+    "line": "LIME · 300–400Y · 40M",
+    "height": "40m",
+    "age": "300–400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Age is for a single-stemmed tree; coppiced limes can live much longer. Height from the Wildlife Trusts.",
+    "sources": [
+     "the Wildlife Trusts",
+     "Woodland Trust Ancient Tree Inventory"
+    ]
+   },
+   "card": {
+    "src": "c-surprise.jpg",
+    "alt": "Lime, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "2-summer",
@@ -635,20 +735,6 @@
    "status": "Introduced late 1600s",
    "sentence": "Norway maple grows fast and shades out what's beneath.",
    "moment": "Summer canopy",
-   "pics": {
-    "top": {
-     "src": "t-platanoides-top.jpg",
-     "alt": "Norway maple leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-platanoides-strip.jpg",
-     "alt": "Detail of the same Norway maple plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Acer platanoides, Norway maple"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "edge",
    "slug": "envy",
    "months": [
@@ -660,7 +746,28 @@
     "frustration",
     "pride",
     "disappointment"
-   ]
+   ],
+   "facts": {
+    "line": "NORWAY MAPLE · 150–250Y · 25M",
+    "height": "25m",
+    "age": "150–250 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Age is for its native range; elsewhere it is often shorter-lived. It can be tapped for syrup, like other maples.",
+    "sources": [
+     "Woodland Trust",
+     "Buffalo State arboretum / Wikipedia"
+    ]
+   },
+   "card": {
+    "src": "c-envy.jpg",
+    "alt": "Norway Maple, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Acer platanoides, Norway maple",
+    "note": null
+   }
   },
   {
    "id": "3-summer",
@@ -678,20 +785,6 @@
    "status": "Native",
    "sentence": "Juniper needles are sharp enough to draw blood.",
    "moment": "Evergreen; berries ripen blue-black in autumn",
-   "pics": {
-    "top": {
-     "src": "t-juniperus-top.jpg",
-     "alt": "Juniper leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-juniperus-strip.jpg",
-     "alt": "Detail of the same juniper plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juniperus communis, juniper"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "edge",
    "slug": "anger",
    "months": [
@@ -702,7 +795,30 @@
     "frustration",
     "envy",
     "disappointment"
-   ]
+   ],
+   "facts": {
+    "line": "JUNIPER · 200Y · 8M",
+    "height": "8m",
+    "age": "200 years",
+    "icons": [
+     "eat",
+     "med"
+    ],
+    "eat": "The berries flavour gin and are used as a spice.",
+    "med": "Oil from the berries was used for breathing and digestive complaints.",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-anger.jpg",
+    "alt": "Juniper, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juniperus communis, juniper",
+    "note": null
+   }
   },
   {
    "id": "4-summer",
@@ -720,20 +836,6 @@
    "status": "Introduced by about the 1500s; naturalised",
    "sentence": "Sycamore seedlings come up everywhere you don't want them.",
    "moment": "Summer",
-   "pics": {
-    "top": {
-     "src": "s-bishopton-wide.jpg",
-     "alt": "Etching of Sycamore at Bishopton, Renfrewshire, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-bishopton-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Sycamore at Bishopton, Renfrewshire”"
-    ],
-    "short": "Strutt 1826"
-   },
    "family": "edge",
    "slug": "frustration",
    "months": [
@@ -745,7 +847,27 @@
     "anger",
     "boredom",
     "confusion"
-   ]
+   ],
+   "facts": {
+    "line": "SYCAMORE · 400Y · 35M",
+    "height": "35m",
+    "age": "400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Usually 200–400 years in the wild; some planted trees are over 500.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-frustration.jpg",
+    "alt": "Sycamore, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "5-summer",
@@ -763,22 +885,6 @@
    "status": "Italian form of black poplar (native species)",
    "sentence": "Lombardy poplars stand in rows of identical clones.",
    "moment": "Full leaf in summer",
-   "pics": {
-    "top": {
-     "src": "s-burypoplar-wide.jpg",
-     "alt": "Etching of Black Poplar at Bury St Edmunds, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-nigra-strip.jpg",
-     "alt": "Detail of the black poplar plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Black Poplar at Bury St Edmunds”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Populus nigra, black poplar"
-    ],
-    "short": "Strutt 1826 · Thomé 1885",
-    "note": "The pictures show the black poplar, the species the Lombardy poplar comes from."
-   },
    "family": "edge",
    "slug": "boredom",
    "months": [
@@ -790,7 +896,27 @@
     "frustration",
     "pensiveness",
     "interest"
-   ]
+   ],
+   "facts": {
+    "line": "FEMALE LOMBARDY POPLAR · 200Y · 30M",
+    "height": "30m",
+    "age": "200 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for black poplar; the Lombardy poplar is its narrow, upright form.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-boredom.jpg",
+    "alt": "Female Lombardy Poplar, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": "Thomé's plate shows the black poplar, the species the Lombardy poplar comes from."
+   }
   },
   {
    "id": "6-summer",
@@ -808,21 +934,6 @@
    "status": "Native",
    "sentence": "Beech casts the deepest, coolest summer shade.",
    "moment": "Full canopy June–August",
-   "pics": {
-    "top": {
-     "src": "s-knole-wide.jpg",
-     "alt": "Etching of Beech in Knole Park, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-fagus-strip.jpg",
-     "alt": "Detail of the beech plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Beech in Knole Park”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "calm",
    "slug": "relaxation",
    "months": [
@@ -834,7 +945,27 @@
     "serenity",
     "relief",
     "contentment"
-   ]
+   ],
+   "facts": {
+    "line": "BEECH · 350Y · 40M",
+    "height": "40m",
+    "age": "350 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Forestry England"
+    ]
+   },
+   "card": {
+    "src": "c-relaxation.jpg",
+    "alt": "Beech, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "7-summer",
@@ -852,20 +983,6 @@
    "status": "Widely planted from the early 1600s",
    "sentence": "Black mulberries ripen in August and stain your fingers purple.",
    "moment": "August fruit",
-   "pics": {
-    "top": {
-     "src": "t-morus-top.jpg",
-     "alt": "Black mulberry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-morus-strip.jpg",
-     "alt": "Detail of the same black mulberry plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Morus nigra, black mulberry"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "calm",
    "slug": "satisfaction",
    "months": [
@@ -875,7 +992,30 @@
     "contentment",
     "pride",
     "relief"
-   ]
+   ],
+   "facts": {
+    "line": "BLACK MULBERRY · 400Y · 12M",
+    "height": "12m",
+    "age": "400 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The fruit, eaten fresh or in jam.",
+    "med": "",
+    "poison": "",
+    "note": "Many London mulberries planted around 1600 are still alive.",
+    "sources": [
+     "RHS",
+     "Country Life"
+    ]
+   },
+   "card": {
+    "src": "c-satisfaction.jpg",
+    "alt": "Black Mulberry, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Morus nigra, black mulberry",
+    "note": null
+   }
   },
   {
    "id": "8-summer",
@@ -893,22 +1033,6 @@
    "status": "Native",
    "sentence": "Cricket bats are made from a white willow.",
    "moment": "Summer",
-   "pics": {
-    "top": {
-     "src": "s-burywillow-wide.jpg",
-     "alt": "Etching of Willow at Bury St Edmunds, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-vitellina-strip.jpg",
-     "alt": "Detail of the golden willow plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Willow at Bury St Edmunds”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Salix vitellina, golden willow"
-    ],
-    "short": "Strutt 1826 · Thomé 1885",
-    "note": "Thomé's plate shows the golden willow, a form of the white willow."
-   },
    "family": "bright",
    "slug": "amusement",
    "months": [
@@ -920,7 +1044,30 @@
     "delight",
     "joy",
     "surprise"
-   ]
+   ],
+   "facts": {
+    "line": "WHITE WILLOW · 150+Y · 25M",
+    "height": "25m",
+    "age": "150+ years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "Willow bark contains salicin, from which aspirin was later developed; it was used for pain.",
+    "poison": "",
+    "note": "Age from a weaker source: 150 years or more.",
+    "sources": [
+     "Woodland Trust",
+     "Salford University tree trail"
+    ]
+   },
+   "card": {
+    "src": "c-amusement.jpg",
+    "alt": "White Willow, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": "Thomé's plate shows the golden willow, a form of the white willow."
+   }
   },
   {
    "id": "9-summer",
@@ -938,21 +1085,6 @@
    "status": "Hybrid that arose in the 1600s, possibly in England",
    "sentence": "The London plane shrugs off city air and sheds its bark in patches.",
    "moment": "Summer canopy",
-   "pics": {
-    "top": {
-     "src": "s-leeplane-wide.jpg",
-     "alt": "Etching of Oriental Plane at Lee Place, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-leeplane-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Oriental Plane at Lee Place”"
-    ],
-    "short": "Strutt 1826",
-    "note": "Strutt drew an oriental plane, one parent of the London plane."
-   },
    "family": "bright",
    "slug": "pride",
    "months": [
@@ -964,7 +1096,27 @@
     "satisfaction",
     "belonging",
     "envy"
-   ]
+   ],
+   "facts": {
+    "line": "LONDON PLANE · CENTURIES · 35M",
+    "height": "35m",
+    "age": "several hundred years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "The Woodland Trust says only 'several hundred years'.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-pride.jpg",
+    "alt": "London Plane, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "10-summer",
@@ -982,21 +1134,6 @@
    "status": "Native",
    "sentence": "When the elder flowers, summer has begun.",
    "moment": "June flowers",
-   "pics": {
-    "top": {
-     "src": "n-elder-top.jpg",
-     "alt": "Engraving of an elder, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-elder-strip.jpg",
-     "alt": "Elder flowers, from Sowerby's English Botany"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Sambucus nigra. The common, or black-berried, Elder”",
-     "Plate: James Sowerby, English Botany (1790–1814), Sambucus nigra, common elder"
-    ],
-    "short": "Loudon 1838 · Sowerby"
-   },
    "family": "bright",
    "slug": "joy",
    "months": [
@@ -1006,7 +1143,30 @@
     "delight",
     "love",
     "excitement"
-   ]
+   ],
+   "facts": {
+    "line": "ELDER · 60Y · 15M",
+    "height": "15m",
+    "age": "60 years",
+    "icons": [
+     "eat",
+     "poison"
+    ],
+    "eat": "The flowers make cordial, wine, tea and fritters; the berries are eaten cooked.",
+    "med": "",
+    "poison": "Raw berries, and the leaves, stems and bark, are poisonous.",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-joy.jpg",
+    "alt": "Elder, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "j-summer",
@@ -1024,21 +1184,6 @@
    "status": "Probably brought by the Romans",
    "sentence": "Sweet chestnut grain spirals round the trunk like water.",
    "moment": "July flowers",
-   "pics": {
-    "top": {
-     "src": "chestnut-wide.jpg",
-     "alt": "Etching of The Tortworth Chesnut, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "chestnut-plate.jpg",
-     "alt": "Detail of the sweet chestnut plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Tortworth Chesnut”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Castanea vulgaris, sweet chestnut"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "bright",
    "slug": "flow",
    "months": [
@@ -1048,7 +1193,29 @@
     "interest",
     "serenity",
     "awe"
-   ]
+   ],
+   "facts": {
+    "line": "SWEET CHESTNUT · 700Y · 35M",
+    "height": "35m",
+    "age": "700 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The nuts, roasted or in cooking.",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-flow.jpg",
+    "alt": "Sweet Chestnut, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": null
+   }
   },
   {
    "id": "q-summer",
@@ -1066,20 +1233,6 @@
    "status": "Native",
    "sentence": "A gust shows the whitebeam's white undersides, and the tree turns pale.",
    "moment": "Summer wind",
-   "pics": {
-    "top": {
-     "src": "n-whitebeam-top.jpg",
-     "alt": "Whitebeam flowers and leaves, from Sowerby's English Botany"
-    },
-    "bot": {
-     "src": "n-whitebeam-strip.jpg",
-     "alt": "Whitebeam leaves and berries from the same plate"
-    },
-    "credits": [
-     "Plate: James Sowerby, English Botany (1790–1814), Pyrus aria, white beam-tree"
-    ],
-    "short": "Sowerby c.1808"
-   },
    "family": "moved",
    "slug": "frisson",
    "months": [
@@ -1091,7 +1244,28 @@
     "awe",
     "aesthetic-appreciation",
     "kama-muta"
-   ]
+   ],
+   "facts": {
+    "line": "COMMON WHITEBEAM · 100–200Y · 20M",
+    "height": "20m",
+    "age": "100–200 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "The berries were once eaten when nearly rotten, but the RHS says not to eat them, so there's no food icon.",
+    "sources": [
+     "Woodland Trust",
+     "European Atlas of Forest Tree Species"
+    ]
+   },
+   "card": {
+    "src": "c-frisson.jpg",
+    "alt": "Common Whitebeam, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "k-summer",
@@ -1109,20 +1283,6 @@
    "status": "Native",
    "sentence": "Coppiced small-leaved limes can live for well over a thousand years.",
    "moment": "July flowers",
-   "pics": {
-    "top": {
-     "src": "t-tilia-top.jpg",
-     "alt": "Small-leaved lime leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-tilia-strip.jpg",
-     "alt": "Detail of the same small-leaved lime plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "moved",
    "slug": "awe",
    "months": [
@@ -1132,7 +1292,31 @@
     "frisson",
     "elevation",
     "aesthetic-appreciation"
-   ]
+   ],
+   "facts": {
+    "line": "SMALL-LEAVED LIME · 400Y · 38M",
+    "height": "38m",
+    "age": "400 years",
+    "icons": [
+     "eat",
+     "med"
+    ],
+    "eat": "The dried flowers make lime-flower tea; the sap was once made into wine.",
+    "med": "The flowers were a traditional remedy for sleeplessness and headaches.",
+    "poison": "",
+    "note": "Figures from Forestry England; the Woodland Trust says only 'over 20m'.",
+    "sources": [
+     "Forestry England",
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-awe.jpg",
+    "alt": "Small-leaved Lime, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Tilia parvifolia, small-leaved lime",
+    "note": null
+   }
   },
   {
    "id": "a-autumn",
@@ -1150,20 +1334,6 @@
    "status": "Native to Ireland, not Britain",
    "sentence": "The strawberry-tree flowers and fruits at the same time.",
    "moment": "Oct–Dec flowers and fruit",
-   "pics": {
-    "top": {
-     "src": "n-arbutus-top.jpg",
-     "alt": "Strawberry-tree leaves, from Sowerby's English Botany"
-    },
-    "bot": {
-     "src": "n-arbutus-strip.jpg",
-     "alt": "Strawberry-tree flowers and fruit from the same plate"
-    },
-    "credits": [
-     "Plate: James Sowerby, English Botany (1790–1814), Arbutus unedo, strawberry-tree"
-    ],
-    "short": "Sowerby c.1811"
-   },
    "family": "longing",
    "slug": "bittersweetness",
    "months": [
@@ -1175,7 +1345,30 @@
     "mono-no-aware",
     "nostalgia",
     "anticipatory-nostalgia"
-   ]
+   ],
+   "facts": {
+    "line": "STRAWBERRY-TREE · 400Y · 8M",
+    "height": "8m",
+    "age": "400 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The fruit is edible but bland; used for jam and liqueur in southern Europe.",
+    "med": "",
+    "poison": "",
+    "note": "Age is anecdotal: Gardeners' World reports some living 400 years; other sources say 50–150.",
+    "sources": [
+     "RHS",
+     "Gardeners' World"
+    ]
+   },
+   "card": {
+    "src": "c-bittersweetness.jpg",
+    "alt": "Strawberry-tree, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "2-autumn",
@@ -1193,20 +1386,6 @@
    "status": "Native",
    "sentence": "Ash dieback is expected to take most of Britain's ash trees.",
    "moment": "Drops leaves early, often still green",
-   "pics": {
-    "top": {
-     "src": "s-woburnash-wide.jpg",
-     "alt": "Etching of The Great Ash in Woburn Park, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-woburnash-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Great Ash in Woburn Park”"
-    ],
-    "short": "Strutt 1826"
-   },
    "family": "low",
    "slug": "grief",
    "months": [
@@ -1217,7 +1396,27 @@
     "sadness",
     "loneliness",
     "saudade"
-   ]
+   ],
+   "facts": {
+    "line": "ASH · 400Y · 35M",
+    "height": "35m",
+    "age": "400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Young green ash seeds are edible and were used in herbal medicine; coppiced ash can live longer than 400 years.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-grief.jpg",
+    "alt": "Ash, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "3-autumn",
@@ -1235,22 +1434,6 @@
    "status": "Probably brought by the Romans",
    "sentence": "English elm suckers grow back in hedges, then die before they become trees.",
    "moment": "Autumn yellow",
-   "pics": {
-    "top": {
-     "src": "s-crawley-wide.jpg",
-     "alt": "Etching of Elm at Crawley, Sussex, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-ulmus-strip.jpg",
-     "alt": "Detail of the field elm plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Elm at Crawley, Sussex”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ulmus campestris, field elm"
-    ],
-    "short": "Strutt 1826 · Thomé 1885",
-    "note": "Thomé's plate shows the field elm, the group the English elm belongs to."
-   },
    "family": "low",
    "slug": "sadness",
    "months": [
@@ -1261,7 +1444,27 @@
     "grief",
     "disappointment",
     "loneliness"
-   ]
+   ],
+   "facts": {
+    "line": "ENGLISH ELM · 100+Y · 30M",
+    "height": "30m",
+    "age": "100+ years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Most English elms now die young from Dutch elm disease.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-sadness.jpg",
+    "alt": "English Elm, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": "Thomé's plate shows the field elm, the group the English elm belongs to."
+   }
   },
   {
    "id": "4-autumn",
@@ -1279,21 +1482,6 @@
    "status": "Native",
    "sentence": "The crab apple looks like an apple and tastes too sour to eat.",
    "moment": "Fruit Sept–Oct",
-   "pics": {
-    "top": {
-     "src": "t-malus-top.jpg",
-     "alt": "Apple leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-malus-strip.jpg",
-     "alt": "Detail of the same apple plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus Malus, apple"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the orchard apple, descended in part from the crab."
-   },
    "family": "low",
    "slug": "disappointment",
    "months": [
@@ -1304,7 +1492,29 @@
     "sadness",
     "regret",
     "frustration"
-   ]
+   ],
+   "facts": {
+    "line": "CRAB APPLE · 100Y · 10M",
+    "height": "10m",
+    "age": "100 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The sour fruit makes crab-apple jelly, and was roasted or added to ales.",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-disappointment.jpg",
+    "alt": "Crab Apple, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus Malus, apple",
+    "note": "Thomé's plate shows the orchard apple, descended in part from the crab."
+   }
   },
   {
    "id": "5-autumn",
@@ -1322,21 +1532,6 @@
    "status": "Introduced 1735",
    "sentence": "The Turkey oak, planted for show, gave a gall wasp the foothold to spoil native acorns.",
    "moment": "Acorns and galls autumn",
-   "pics": {
-    "top": {
-     "src": "n-turkey-top.jpg",
-     "alt": "Engraving of a full-grown Turkey oak in winter at Muswell Hill, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-turkey-strip.jpg",
-     "alt": "Turkey oak acorn and leaf, from another Loudon plate"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Cerris. The Turkey Oak”",
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Cerris. The bitter, or Turkey, Oak”"
-    ],
-    "short": "Loudon 1838"
-   },
    "family": "low",
    "slug": "regret",
    "months": [
@@ -1348,7 +1543,28 @@
     "disappointment",
     "grief",
     "nostalgia"
-   ]
+   ],
+   "facts": {
+    "line": "TURKEY OAK · 150–200Y · 30M",
+    "height": "30m",
+    "age": "150–200 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Age from a weaker source: 150–200 years. It is shorter-lived than our native oaks.",
+    "sources": [
+     "Woodland Trust",
+     "Charlois (French timber firm)"
+    ]
+   },
+   "card": {
+    "src": "c-regret.jpg",
+    "alt": "Turkey Oak, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "6-autumn",
@@ -1366,21 +1582,6 @@
    "status": "Introduced early 1600s",
    "sentence": "Horse-chestnut conkers fall every autumn into children's pockets.",
    "moment": "September–October conkers",
-   "pics": {
-    "top": {
-     "src": "s-burleigh-wide.jpg",
-     "alt": "Etching of Horse-Chesnut at Burleigh, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-aesculus-strip.jpg",
-     "alt": "Detail of the horse-chestnut plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Horse-Chesnut at Burleigh”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Aesculus hippocastanum, horse-chestnut"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "longing",
    "slug": "nostalgia",
    "months": [
@@ -1391,7 +1592,30 @@
     "anticipatory-nostalgia",
     "saudade",
     "bittersweetness"
-   ]
+   ],
+   "facts": {
+    "line": "HORSE-CHESTNUT · 300Y · 40M",
+    "height": "40m",
+    "age": "300 years",
+    "icons": [
+     "med",
+     "poison"
+    ],
+    "eat": "",
+    "med": "Extracts from conkers are used for bruises and strains.",
+    "poison": "Conkers are mildly poisonous if eaten.",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-nostalgia.jpg",
+    "alt": "Horse-chestnut, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": null
+   }
   },
   {
    "id": "7-autumn",
@@ -1409,20 +1633,6 @@
    "status": "Native",
    "sentence": "The field maple lets its leaves go in soft butter-yellow.",
    "moment": "Autumn colour",
-   "pics": {
-    "top": {
-     "src": "s-boldre-wide.jpg",
-     "alt": "Etching of Maple at Boldre, in the New Forest, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-boldre-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Maple at Boldre, in the New Forest”"
-    ],
-    "short": "Strutt 1826"
-   },
    "family": "calm",
    "slug": "relief",
    "months": [
@@ -1433,7 +1643,27 @@
     "relaxation",
     "gratitude",
     "serenity"
-   ]
+   ],
+   "facts": {
+    "line": "FIELD MAPLE · 350Y · 20M",
+    "height": "20m",
+    "age": "350 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "The sap can be made into maple syrup.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-relief.jpg",
+    "alt": "Field Maple, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "8-autumn",
@@ -1451,20 +1681,6 @@
    "status": "Ancient introduction",
    "sentence": "Pears are picked hard in September and ripen indoors.",
    "moment": "September fruit",
-   "pics": {
-    "top": {
-     "src": "t-pirus-top.jpg",
-     "alt": "Pear leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-pirus-strip.jpg",
-     "alt": "Detail of the same pear plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus communis, pear"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "calm",
    "slug": "contentment",
    "months": [
@@ -1474,7 +1690,29 @@
     "satisfaction",
     "serenity",
     "gratitude"
-   ]
+   ],
+   "facts": {
+    "line": "PEAR · 250Y · 20M",
+    "height": "20m",
+    "age": "250 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The fruit.",
+    "med": "",
+    "poison": "",
+    "note": "Usually about 12m tall; some reach 20m.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-contentment.jpg",
+    "alt": "Pear, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pirus communis, pear",
+    "note": null
+   }
   },
   {
    "id": "9-autumn",
@@ -1492,21 +1730,6 @@
    "status": "Golden form of native ash",
    "sentence": "The golden ash has yellow shoots and golden autumn leaves.",
    "moment": "Autumn colour",
-   "pics": {
-    "top": {
-     "src": "s-carnock-wide.jpg",
-     "alt": "Etching of The Great Ash at Carnock, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-carnock-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Great Ash at Carnock”"
-    ],
-    "short": "Strutt 1826",
-    "note": "Strutt drew a common ash; the golden ash is its yellow-barked form."
-   },
    "family": "moved",
    "slug": "aesthetic-appreciation",
    "months": [
@@ -1517,7 +1740,27 @@
     "awe",
     "frisson",
     "mono-no-aware"
-   ]
+   ],
+   "facts": {
+    "line": "GOLDEN ASH · 400Y · 35M",
+    "height": "35m",
+    "age": "400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for common ash; the golden ash is its yellow-barked form.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-aesthetic-appreciation.jpg",
+    "alt": "Golden Ash, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": "Sowerby's plate shows the common ash; the golden ash is its yellow-barked form."
+   }
   },
   {
    "id": "10-autumn",
@@ -1535,21 +1778,6 @@
    "status": "Native",
    "sentence": "Oaks support more than two thousand kinds of wildlife in Britain.",
    "moment": "Acorns September–October",
-   "pics": {
-    "top": {
-     "src": "oak-wide.jpg",
-     "alt": "Etching of The Swilcar Lawn Oak, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "oak-plate.jpg",
-     "alt": "Detail of the oak plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Swilcar Lawn Oak”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Quercus pedunculata, oak"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "moved",
    "slug": "gratitude",
    "months": [
@@ -1560,7 +1788,27 @@
     "elevation",
     "contentment",
     "love"
-   ]
+   ],
+   "facts": {
+    "line": "PEDUNCULATE OAK · 1,000+Y · 40M",
+    "height": "40m",
+    "age": "1,000+ years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "The oldest English oaks are thought to be over 1,000 years old.",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-gratitude.jpg",
+    "alt": "Pedunculate Oak, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": null
+   }
   },
   {
    "id": "j-autumn",
@@ -1578,20 +1826,6 @@
    "status": "Roman or medieval introduction",
    "sentence": "You plant a walnut for your grandchildren, the old saying goes.",
    "moment": "Nuts Sept–Oct",
-   "pics": {
-    "top": {
-     "src": "t-juglans-top.jpg",
-     "alt": "Walnut leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-juglans-strip.jpg",
-     "alt": "Detail of the same walnut plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juglans regia, walnut"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "longing",
    "slug": "anticipatory-nostalgia",
    "months": [
@@ -1602,7 +1836,31 @@
     "nostalgia",
     "mono-no-aware",
     "bittersweetness"
-   ]
+   ],
+   "facts": {
+    "line": "WALNUT · 100–200Y · 35M",
+    "height": "35m",
+    "age": "100–200 years",
+    "icons": [
+     "eat",
+     "med"
+    ],
+    "eat": "The nuts.",
+    "med": "The leaves and nuts have many traditional medicinal uses.",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust",
+     "European Atlas of Forest Tree Species"
+    ]
+   },
+   "card": {
+    "src": "c-anticipatory-nostalgia.jpg",
+    "alt": "Walnut, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Juglans regia, walnut",
+    "note": null
+   }
   },
   {
    "id": "q-autumn",
@@ -1620,21 +1878,6 @@
    "status": "Native",
    "sentence": "Wild cherry blossom lasts only a week or two.",
    "moment": "Spring blossom, autumn colour",
-   "pics": {
-    "top": {
-     "src": "t-cerasus-top.jpg",
-     "alt": "Sour cherry leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-cerasus-strip.jpg",
-     "alt": "Detail of the same sour cherry plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Cerasus vulgaris, sour cherry"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the sour cherry, a close cousin of the wild cherry."
-   },
    "family": "longing",
    "slug": "mono-no-aware",
    "months": [
@@ -1646,7 +1889,29 @@
     "bittersweetness",
     "anticipatory-nostalgia",
     "aesthetic-appreciation"
-   ]
+   ],
+   "facts": {
+    "line": "WILD CHERRY · 60Y · 30M",
+    "height": "30m",
+    "age": "60 years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The cherries, though birds usually get there first.",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-mono-no-aware.jpg",
+    "alt": "Wild Cherry, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "k-autumn",
@@ -1664,21 +1929,6 @@
    "status": "Purple form of native beech",
    "sentence": "Copper beeches often outlive the grand houses they were planted for.",
    "moment": "Autumn copper",
-   "pics": {
-    "top": {
-     "src": "t-fagus-top.jpg",
-     "alt": "Beech leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-fagus-strip.jpg",
-     "alt": "Detail of the same beech plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech"
-    ],
-    "short": "Thomé 1885",
-    "note": "Thomé's plate shows the green beech; the copper beech is its purple-leaved form."
-   },
    "family": "longing",
    "slug": "saudade",
    "months": [
@@ -1689,7 +1939,27 @@
     "hiraeth",
     "nostalgia",
     "grief"
-   ]
+   ],
+   "facts": {
+    "line": "COPPER BEECH · 350Y · 40M",
+    "height": "40m",
+    "age": "350 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Figures are for common beech; the copper beech is its purple-leaved form.",
+    "sources": [
+     "Forestry England"
+    ]
+   },
+   "card": {
+    "src": "c-saudade.jpg",
+    "alt": "Copper Beech, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Fagus silvatica, beech",
+    "note": "Thomé's plate shows the green beech; the copper beech is its purple-leaved form."
+   }
   },
   {
    "id": "a-winter",
@@ -1707,20 +1977,6 @@
    "status": "Native",
    "sentence": "Alder holds next spring's catkins beside last year's cones.",
    "moment": "Catkins form in autumn and hang all winter, opening February",
-   "pics": {
-    "top": {
-     "src": "t-alnus-top.jpg",
-     "alt": "Alder leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-alnus-strip.jpg",
-     "alt": "Detail of the same alder plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Alnus glutinosa, alder"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "bright",
    "slug": "anticipation",
    "months": [
@@ -1734,7 +1990,27 @@
     "hope",
     "excitement",
     "anxiety"
-   ]
+   ],
+   "facts": {
+    "line": "ALDER · 60Y · 28M",
+    "height": "28m",
+    "age": "60 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-anticipation.jpg",
+    "alt": "Alder, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Alnus glutinosa, alder",
+    "note": null
+   }
   },
   {
    "id": "2-winter",
@@ -1752,20 +2028,6 @@
    "status": "Introduced late 1500s; now invasive",
    "sentence": "Almost nothing grows in the shade of cherry laurel.",
    "moment": "Evergreen; white flower spikes April–May",
-   "pics": {
-    "top": {
-     "src": "n-laurel-top.jpg",
-     "alt": "Cherry laurel leaves and flowers, from Köhler's Medizinal-Pflanzen"
-    },
-    "bot": {
-     "src": "n-laurel-strip.jpg",
-     "alt": "Cherry laurel berries and leaves from the same plate"
-    },
-    "credits": [
-     "Plate: Köhler's Medizinal-Pflanzen (1887), Prunus laurocerasus"
-    ],
-    "short": "Köhler 1887"
-   },
    "family": "low",
    "slug": "despair",
    "months": [
@@ -1776,7 +2038,30 @@
     "sadness",
     "grief",
     "solastalgia"
-   ]
+   ],
+   "facts": {
+    "line": "CHERRY LAUREL · 50+Y · 8M",
+    "height": "8m",
+    "age": "50+ years",
+    "icons": [
+     "poison"
+    ],
+    "eat": "",
+    "med": "",
+    "poison": "Seriously poisonous: the leaves, stems and seeds release cyanide. The cherry-like fruit is not edible.",
+    "note": "Age from a weak source: 50 years or more.",
+    "sources": [
+     "RHS",
+     "Plant database (Shemin/NetPS)"
+    ]
+   },
+   "card": {
+    "src": "c-despair.jpg",
+    "alt": "Cherry Laurel, botanical plate (Köhler 1887)",
+    "short": "Köhler 1887",
+    "credit": "Plate: Köhler's Medizinal-Pflanzen (1887)",
+    "note": null
+   }
   },
   {
    "id": "3-winter",
@@ -1794,21 +2079,6 @@
    "status": "Long-established introduction",
    "sentence": "Only one white poplar is recorded in Crystal Palace Park.",
    "moment": "White bark stands out when bare, December–February",
-   "pics": {
-    "top": {
-     "src": "n-wpoplar-top.jpg",
-     "alt": "Engraving of a white poplar, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-wpoplar-strip.jpg",
-     "alt": "White poplar leaf and catkins, from Sowerby's English Botany"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Populus alba. The white-leaved Poplar, or Abele tree”",
-     "Plate: James Sowerby, English Botany (1790–1814), Populus alba, great white poplar, or abele"
-    ],
-    "short": "Loudon 1838 · Sowerby"
-   },
    "family": "low",
    "slug": "loneliness",
    "months": [
@@ -1820,7 +2090,30 @@
     "sadness",
     "hiraeth",
     "belonging"
-   ]
+   ],
+   "facts": {
+    "line": "WHITE POPLAR · 300–400Y · 20M",
+    "height": "20m",
+    "age": "300–400 years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "The bark is astringent and antiseptic.",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust",
+     "EUFORGEN"
+    ]
+   },
+   "card": {
+    "src": "c-loneliness.jpg",
+    "alt": "White Poplar, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "4-winter",
@@ -1838,21 +2131,6 @@
    "status": "Native or ancient introduction – debated",
    "sentence": "Old crack-willows split and drop limbs without warning.",
    "moment": "Catkins March–April; branches crack off in winter storms",
-   "pics": {
-    "top": {
-     "src": "n-crack-top.jpg",
-     "alt": "Engraving of a crack willow, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-crack-strip.jpg",
-     "alt": "Crack willow leaves and catkins, from Sowerby's English Botany"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Salix fragilis. The fragile-twigged Willow”",
-     "Plate: James Sowerby, English Botany (1790–1814), Salix fragilis, crack willow"
-    ],
-    "short": "Loudon 1838 · Sowerby"
-   },
    "family": "edge",
    "slug": "dread",
    "months": [
@@ -1863,7 +2141,28 @@
     "anxiety",
     "fear",
     "solastalgia"
-   ]
+   ],
+   "facts": {
+    "line": "CRACK-WILLOW · 100Y · 25M",
+    "height": "25m",
+    "age": "100 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Age is a general figure for willows. Pollarded crack willows can live much longer.",
+    "sources": [
+     "Woodland Trust",
+     "Queen's University Belfast"
+    ]
+   },
+   "card": {
+    "src": "c-dread.jpg",
+    "alt": "Crack-willow, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "5-winter",
@@ -1881,20 +2180,6 @@
    "status": "Long grown in Britain; date uncertain",
    "sentence": "Poets and scholars were crowned with bay leaves.",
    "moment": "Evergreen; small yellow flowers March–April",
-   "pics": {
-    "top": {
-     "src": "t-laurus-top.jpg",
-     "alt": "Bay leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-laurus-strip.jpg",
-     "alt": "Detail of the same bay plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Laurus nobilis, bay"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "calm",
    "slug": "pensiveness",
    "months": [
@@ -1905,7 +2190,30 @@
     "serenity",
     "nostalgia",
     "boredom"
-   ]
+   ],
+   "facts": {
+    "line": "BAY · 100+Y · 12M",
+    "height": "12m",
+    "age": "100+ years",
+    "icons": [
+     "eat"
+    ],
+    "eat": "The leaves are the kitchen herb bay. The RHS says not to eat the berries.",
+    "med": "",
+    "poison": "",
+    "note": "Age from a weaker source: over 100 years.",
+    "sources": [
+     "RHS",
+     "The Joy of Plants"
+    ]
+   },
+   "card": {
+    "src": "c-pensiveness.jpg",
+    "alt": "Bay, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Laurus nobilis, bay",
+    "note": null
+   }
   },
   {
    "id": "6-winter",
@@ -1923,21 +2231,6 @@
    "status": "Native (wild only in Scotland now)",
    "sentence": "Wind sighs through the needles of the Scots pine.",
    "moment": "Evergreen; new shoots (candles) May",
-   "pics": {
-    "top": {
-     "src": "s-dunmore-wide.jpg",
-     "alt": "Etching of Scotch Fir at Dunmore, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "t-pinus-strip.jpg",
-     "alt": "Detail of the Scots pine plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Scotch Fir at Dunmore”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Pinus silvestris, Scots pine"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "calm",
    "slug": "serenity",
    "months": [
@@ -1947,7 +2240,27 @@
     "relaxation",
     "contentment",
     "pensiveness"
-   ]
+   ],
+   "facts": {
+    "line": "SCOTS PINE · 700Y · 35M",
+    "height": "35m",
+    "age": "700 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-serenity.jpg",
+    "alt": "Scots Pine, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": null
+   }
   },
   {
    "id": "7-winter",
@@ -1965,22 +2278,6 @@
    "status": "Introduced 1500s",
    "sentence": "The holm oak stays green right through winter.",
    "moment": "Evergreen; catkins May–June",
-   "pics": {
-    "top": {
-     "src": "n-holm-top.jpg",
-     "alt": "Engraving of an evergreen oak, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-holm-strip.jpg",
-     "alt": "Evergreen oak sprigs and acorn, from another Loudon plate"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Ilex. The Holly, or evergreen, Oak”",
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus Ilex latifolia. The broad-leaved Ilex, or Holm, Oak”"
-    ],
-    "short": "Loudon 1838",
-    "note": "The lower picture shows the broad-leaved form of the evergreen oak."
-   },
    "family": "moved",
    "slug": "trust",
    "months": [
@@ -1991,7 +2288,28 @@
     "amae",
     "belonging",
     "vulnerability"
-   ]
+   ],
+   "facts": {
+    "line": "EVERGREEN OAK · 1,000Y · 20M",
+    "height": "20m",
+    "age": "1,000 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Can live more than 1,000 years in its Mediterranean home.",
+    "sources": [
+     "Woodland Trust",
+     "European Atlas of Forest Tree Species"
+    ]
+   },
+   "card": {
+    "src": "c-trust.jpg",
+    "alt": "Evergreen Oak, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "8-winter",
@@ -2009,21 +2327,6 @@
    "status": "Native",
    "sentence": "Sessile oak roots grow in partnership with soil fungi, each feeding the other.",
    "moment": "New leaves May, acorns September–October",
-   "pics": {
-    "top": {
-     "src": "n-sessile-top.jpg",
-     "alt": "Engraving of a full-grown sessile oak at Woburn, from Loudon's Arboretum et Fruticetum Britannicum"
-    },
-    "bot": {
-     "src": "n-sessile-strip.jpg",
-     "alt": "Sessile oak leaves and acorns, from Sowerby's English Botany"
-    },
-    "credits": [
-     "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838), “Quercus sessiliflora. The sessile-flowered British Oak”",
-     "Plate: James Sowerby, English Botany (1790–1814), Quercus sessiliflora, sessile-fruited oak"
-    ],
-    "short": "Loudon 1838 · Sowerby"
-   },
    "family": "moved",
    "slug": "belonging",
    "months": [
@@ -2035,7 +2338,30 @@
     "trust",
     "love",
     "loneliness"
-   ]
+   ],
+   "facts": {
+    "line": "SESSILE OAK · 1,000Y · 40M",
+    "height": "40m",
+    "age": "1,000 years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "Leaves, bark and acorns were used in traditional remedies.",
+    "poison": "",
+    "note": "600 years is more typical than 1,000.",
+    "sources": [
+     "Woodland Trust",
+     "Woodland Trust Ancient Tree Inventory"
+    ]
+   },
+   "card": {
+    "src": "c-belonging.jpg",
+    "alt": "Sessile Oak, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "9-winter",
@@ -2053,20 +2379,6 @@
    "status": "Native",
    "sentence": "Hornbeam keeps its dead leaves through winter, sheltering small birds.",
    "moment": "Keeps its brown leaves through winter (marcescence)",
-   "pics": {
-    "top": {
-     "src": "t-carpinus-top.jpg",
-     "alt": "Hornbeam leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-carpinus-strip.jpg",
-     "alt": "Detail of the same hornbeam plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Carpinus betulus, hornbeam"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "moved",
    "slug": "compassion",
    "months": [
@@ -2079,7 +2391,29 @@
     "love",
     "kama-muta",
     "grief"
-   ]
+   ],
+   "facts": {
+    "line": "HORNBEAM · 300+Y · 30M",
+    "height": "30m",
+    "age": "300+ years",
+    "icons": [
+     "med"
+    ],
+    "eat": "",
+    "med": "A hornbeam tonic was taken for tiredness, and the leaves were used on wounds.",
+    "poison": "",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-compassion.jpg",
+    "alt": "Hornbeam, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Carpinus betulus, hornbeam",
+    "note": null
+   }
   },
   {
    "id": "10-winter",
@@ -2097,20 +2431,6 @@
    "status": "Native",
    "sentence": "Holly berries feed the birds when little else will.",
    "moment": "Berries November–January",
-   "pics": {
-    "top": {
-     "src": "t-ilex-top.jpg",
-     "alt": "Holly leaves and flowers, from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "bot": {
-     "src": "t-ilex-strip.jpg",
-     "alt": "Detail of the same holly plate"
-    },
-    "credits": [
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ilex aquifolium, holly"
-    ],
-    "short": "Thomé 1885"
-   },
    "family": "moved",
    "slug": "love",
    "months": [
@@ -2122,7 +2442,29 @@
     "compassion",
     "joy",
     "amae"
-   ]
+   ],
+   "facts": {
+    "line": "HOLLY · 300Y · 15M",
+    "height": "15m",
+    "age": "300 years",
+    "icons": [
+     "poison"
+    ],
+    "eat": "",
+    "med": "",
+    "poison": "The berries are poisonous to people: the RHS says not to eat them.",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-love.jpg",
+    "alt": "Holly, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Ilex aquifolium, holly",
+    "note": null
+   }
   },
   {
    "id": "j-winter",
@@ -2140,20 +2482,6 @@
    "status": "Introduced mid-1600s",
    "sentence": "The cedar of Lebanon's home forests are mostly gone.",
    "moment": "Evergreen; cones break up on the branches over winter",
-   "pics": {
-    "top": {
-     "src": "s-enfield-wide.jpg",
-     "alt": "Etching of The Cedar in the Palace Garden at Enfield, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-enfield-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Cedar in the Palace Garden at Enfield”"
-    ],
-    "short": "Strutt 1826"
-   },
    "family": "longing",
    "slug": "hiraeth",
    "months": [
@@ -2166,7 +2494,28 @@
     "saudade",
     "solastalgia",
     "nostalgia"
-   ]
+   ],
+   "facts": {
+    "line": "CEDAR-OF-LEBANON · 600+Y · 35M",
+    "height": "35m",
+    "age": "600+ years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Recorded at over 600 years and thought to live beyond 1,000. Britain's oldest, at Childrey, was planted in 1646.",
+    "sources": [
+     "Woodland Trust",
+     "Gardeners' World"
+    ]
+   },
+   "card": {
+    "src": "c-hiraeth.jpg",
+    "alt": "Cedar-of-Lebanon, botanical plate (Loudon 1838)",
+    "short": "Loudon 1838",
+    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "note": null
+   }
   },
   {
    "id": "q-winter",
@@ -2184,20 +2533,6 @@
    "status": "Native",
    "sentence": "Dutch elm disease took the elms from the English landscape.",
    "moment": "Purple flowers February–March, papery seeds April",
-   "pics": {
-    "top": {
-     "src": "s-bagots-wide.jpg",
-     "alt": "Etching of Wych Elm at Bagot's Mill, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "s-bagots-detail.jpg",
-     "alt": "Detail of the same etching"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “Wych Elm at Bagot's Mill”"
-    ],
-    "short": "Strutt 1826"
-   },
    "family": "low",
    "slug": "solastalgia",
    "months": [
@@ -2209,7 +2544,28 @@
     "hiraeth",
     "grief",
     "dread"
-   ]
+   ],
+   "facts": {
+    "line": "WYCH ELM · 400Y · 30M",
+    "height": "30m",
+    "age": "400 years",
+    "icons": [],
+    "eat": "",
+    "med": "",
+    "poison": "",
+    "note": "Reported to reach 400 years, though most wych elms are now killed young by Dutch elm disease.",
+    "sources": [
+     "Woodland Trust",
+     "Trees for Life and Scottish Wildlife Trust"
+    ]
+   },
+   "card": {
+    "src": "c-solastalgia.jpg",
+    "alt": "Wych Elm, botanical plate (Sowerby c.1800)",
+    "short": "Sowerby c.1800",
+    "credit": "Plate: James Sowerby, English Botany (1790–1814)",
+    "note": null
+   }
   },
   {
    "id": "k-winter",
@@ -2227,21 +2583,6 @@
    "status": "Native",
    "sentence": "The yew shelters, and roots wherever it touches ground.",
    "moment": "Evergreen; red berries September–October",
-   "pics": {
-    "top": {
-     "src": "yew-wide.jpg",
-     "alt": "Etching of The Yew Tree at Ankerwyke, by Jacob George Strutt, 1826"
-    },
-    "bot": {
-     "src": "yew-plate.jpg",
-     "alt": "Detail of the yew plate from Otto Wilhelm Thomé's Flora von Deutschland, 1885"
-    },
-    "credits": [
-     "Etching: Jacob George Strutt, Sylva Britannica (1826), “The Yew Tree at Ankerwyke”",
-     "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885), Taxus baccata, yew"
-    ],
-    "short": "Strutt 1826 · Thomé 1885"
-   },
    "family": "moved",
    "slug": "amae",
    "months": [
@@ -2252,7 +2593,30 @@
     "trust",
     "love",
     "belonging"
-   ]
+   ],
+   "facts": {
+    "line": "YEW · 1,000+Y · 20M",
+    "height": "20m",
+    "age": "1,000+ years",
+    "icons": [
+     "med",
+     "poison"
+    ],
+    "eat": "",
+    "med": "Anti-cancer drugs are made from yew leaves.",
+    "poison": "Seriously poisonous: seeds, leaves and bark. A few leaves can make a small child very ill. The red flesh round the seed isn't poisonous, but the seed inside it is.",
+    "note": "",
+    "sources": [
+     "Woodland Trust"
+    ]
+   },
+   "card": {
+    "src": "c-amae.jpg",
+    "alt": "Yew, botanical plate (Thomé 1885)",
+    "short": "Thomé 1885",
+    "credit": "Plate: Otto Wilhelm Thomé, Flora von Deutschland (1885)",
+    "note": null
+   }
   }
  ]
 }
