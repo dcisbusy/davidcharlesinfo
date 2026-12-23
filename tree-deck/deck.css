@@ -37,7 +37,7 @@
 .tc-bot { flex: 0 1 43.5cqw; min-height: 24cqw; }
 .tc-top img, .tc-bot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tc-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-.tc-ph svg { width: 30cqw; height: 30cqw; opacity: .28; }
+.tc-ph img { width: 30cqw; height: 30cqw; opacity: .35; }
 .tc-band { flex: 0 0 auto; width: 100%; min-height: 38.1cqw; box-sizing: border-box;
   padding: 2.6cqw 6.3cqw; display: flex; flex-direction: column; justify-content: center; }
 .tc-kick { font-size: 3.4cqw; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
@@ -50,7 +50,7 @@
   display: flex; flex-direction: column; align-items: center; gap: .6cqw; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .tc-idx b { font-size: 8.9cqw; line-height: 1; }
 .tc-idx b.u { text-decoration: underline; text-decoration-thickness: .5cqw; text-underline-offset: .9cqw; } /* 6 and 9 read the same upside down */
-.tc-idx svg { width: 9.5cqw; height: 9.5cqw; }
+.tc-idx .tc-suit { width: 10.5cqw; height: 10.5cqw; object-fit: contain; display: block; }
 .tc-idx.tl { left: 3.2cqw; top: 3.2cqw; }
 .tc-idx.br { right: 3.2cqw; bottom: 3.2cqw; transform: rotate(180deg); }
 .tc-credit { position: absolute; left: 3.2cqw; bottom: 2.9cqw; padding: .9cqw 2.2cqw; background: rgba(251,248,241,.92);
