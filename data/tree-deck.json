@@ -270,9 +270,9 @@
    },
    "card": {
     "src": "c-confusion.jpg",
-    "alt": "Cypress Oak, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "alt": "Cypress Oak, hand-coloured botanical plate (Bessa, Nouveau Duhamel)",
+    "short": "Bessa, Nouveau Duhamel",
+    "credit": "Plate: Pancrace Bessa, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Quercus fastigiata, the pyramid oak",
     "note": null
    }
   },
@@ -617,9 +617,9 @@
    },
    "card": {
     "src": "c-kama-muta.jpg",
-    "alt": "Large-leaved Lime, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "alt": "Large-leaved Lime, hand-coloured botanical plate (Redouté, Nouveau Duhamel)",
+    "short": "Redouté, Nouveau Duhamel",
+    "credit": "Plate: Pierre-Joseph Redouté, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Tilia platyphyllos, large-leaved lime",
     "note": null
    }
   },
@@ -1112,10 +1112,10 @@
    },
    "card": {
     "src": "c-pride.jpg",
-    "alt": "London Plane, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
-    "note": null
+    "alt": "London Plane, hand-coloured botanical plate (Redouté, Nouveau Duhamel)",
+    "short": "Redouté, Nouveau Duhamel",
+    "credit": "Plate: Pierre-Joseph Redouté, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Platanus orientalis, oriental plane",
+    "note": "The plate shows the oriental plane, one of the London plane's two parents."
    }
   },
   {
@@ -1560,9 +1560,9 @@
    },
    "card": {
     "src": "c-regret.jpg",
-    "alt": "Turkey Oak, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "alt": "Turkey Oak, hand-coloured botanical plate (Bessa, Nouveau Duhamel)",
+    "short": "Bessa, Nouveau Duhamel",
+    "credit": "Plate: Pancrace Bessa, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Quercus cerris, Turkey oak",
     "note": null
    }
   },
@@ -2305,9 +2305,9 @@
    },
    "card": {
     "src": "c-trust.jpg",
-    "alt": "Evergreen Oak, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "alt": "Evergreen Oak, hand-coloured botanical plate (Bessa, Nouveau Duhamel)",
+    "short": "Bessa, Nouveau Duhamel",
+    "credit": "Plate: Pancrace Bessa, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Quercus ilex, holm oak",
     "note": null
    }
   },
@@ -2511,9 +2511,9 @@
    },
    "card": {
     "src": "c-hiraeth.jpg",
-    "alt": "Cedar-of-Lebanon, botanical plate (Loudon 1838)",
-    "short": "Loudon 1838",
-    "credit": "Plate: John Claudius Loudon, Arboretum et Fruticetum Britannicum (1838)",
+    "alt": "Cedar-of-Lebanon, hand-coloured botanical plate (Bessa, Nouveau Duhamel)",
+    "short": "Bessa, Nouveau Duhamel",
+    "credit": "Plate: Pancrace Bessa, Nouveau Duhamel, ou Traité des arbres et arbustes que l'on cultive en France (Paris, 1800–1819), Abies cedrus (now Cedrus libani), cedar of Lebanon",
     "note": null
    }
   },

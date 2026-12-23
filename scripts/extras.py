@@ -1911,9 +1911,9 @@ DECK = "data/tree-deck.json"
 
 
 def build_tree_deck():
-    """/tree-deck/: a prototype of the tree feelings deck, kept out of search and the menu while it's drafted.
+    """/treemotion/ (moved from /tree-deck/ on 23 Dec 2026): a prototype of the tree feelings deck, kept out of search and the menu while it's drafted.
     The cards come from data/tree-deck.json (made from the working spreadsheet); the drawing is done by
-    tree-deck/deck.js and tree-deck/deck.css."""
+    treemotion/deck.js and treemotion/deck.css."""
     data = read(DECK)
     if not data:
         return
@@ -1921,9 +1921,9 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/tree-deck/deck.css?v=14">
+    body = f"""<link rel="stylesheet" href="/treemotion/deck.css?v=15">
 <div class="deck-page">
-<h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/tree-deck/img/suit-spring.png" alt=""><img src="/tree-deck/img/suit-summer.png" alt=""><img src="/tree-deck/img/suit-autumn.png" alt=""><img src="/tree-deck/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
+<h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotion/img/suit-spring.png" alt=""><img src="/treemotion/img/suit-summer.png" alt=""><img src="/treemotion/img/suit-autumn.png" alt=""><img src="/treemotion/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
 <div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
 <button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
@@ -1967,28 +1967,38 @@ def build_tree_deck():
 <p class="deck-count" id="deck-all-count" aria-live="polite"></p>
 <div class="deck-grid" id="deck-all-grid"></div>
 </section>
-<p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); John Claudius Loudon, <i>Arboretum et Fruticetum Britannicum</i> (1838); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. The line above each feeling gives the tree, how long it can live (Y = years) and how tall it can grow, mostly from the Woodland Trust, Forestry England and the RHS; tap a card for the details and caveats. Little icons on the band: cherries, people eat or drink part of it (some only cooked); bowl, used in medicine, past or present; skull, poisonous to people (some or all parts). Never eat anything from a tree unless you're sure what it is. Tree counts: trees recorded in Crystal Palace Park in the GLA London Public Realm Trees data (OGL v3); there may be more.</p>
+<p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); Pierre-Joseph Redouté and Pancrace Bessa, the hand-coloured <i>Nouveau Duhamel</i> (1800–1819); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. The line above each feeling gives the tree, how long it can live (Y = years) and how tall it can grow, mostly from the Woodland Trust, Forestry England and the RHS; tap a card for the details and caveats. Little icons on the band: cherries, people eat or drink part of it (some only cooked); bowl, used in medicine, past or present; skull, poisonous to people (some or all parts). Never eat anything from a tree unless you're sure what it is. Tree counts: trees recorded in Crystal Palace Park in the GLA London Public Realm Trees data (OGL v3); there may be more.</p>
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/tree-deck/deck.js?v=12" defer></script>
+<script src="/treemotion/deck.js?v=13" defer></script>
 """
-    write_if_changed("tree-deck/index.html", page(
+    write_if_changed("treemotion/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
-        "/tree-deck/", body, noindex=True))
+        "/treemotion/", body, noindex=True))
     # One small page per card, so a shared link previews that card (WhatsApp and the like read these
     # tags but don't run scripts). The page sends people straight on to the card in the deck.
     deck_name = html.unescape(title)
     for c in json.loads(data)["cards"]:
         slug = c["slug"]
-        img = f"/cards/tree-deck--{slug}.jpg"
-        body = (f'<p><a href="/tree-deck/#{slug}"><img src="{img}" alt="{esc(c["emotion"])}: {esc(c["short"])}" '
+        img = f"/cards/treemotion--{slug}.jpg"
+        body = (f'<p><a href="/treemotion/#{slug}"><img src="{img}" alt="{esc(c["emotion"])}: {esc(c["short"])}" '
                 f'width="1200" height="630" style="width:100%;height:auto;border-radius:12px"></a></p>'
-                f'<p><a href="/tree-deck/#{slug}">Open {esc(c["emotion"])} in the deck</a></p>'
-                f'<script>location.replace("/tree-deck/#{slug}");</script>')
-        write_if_changed(f"tree-deck/{slug}/index.html", page(
+                f'<p><a href="/treemotion/#{slug}">Open {esc(c["emotion"])} in the deck</a></p>'
+                f'<script>location.replace("/treemotion/#{slug}");</script>')
+        write_if_changed(f"treemotion/{slug}/index.html", page(
             f"{c['emotion']} · {c['tree']} | {deck_name}", f"{c['short']} {c['sentence']}",
-            f"/tree-deck/{slug}/", body, noindex=True))
+            f"/treemotion/{slug}/", body, noindex=True))
+    # The deck moved from /tree-deck/ to /treemotion/ on 23 Dec 2026: the old addresses send people on,
+    # keeping the #card part, so links already shared still work.
+    go = lambda to: (f'<p>The deck has moved to <a href="{to}">{to}</a>.</p>'
+                     f'<script>location.replace("{to}" + location.hash);</script>')
+    write_if_changed("tree-deck/index.html", page(f"{deck_name} | David Charles", "This deck has moved.",
+                                                   "/tree-deck/", go("/treemotion/"), noindex=True))
+    for c in json.loads(data)["cards"]:
+        write_if_changed(f"tree-deck/{c['slug']}/index.html", page(
+            f"{c['emotion']} · {c['tree']} | {deck_name}", "This card has moved.",
+            f"/tree-deck/{c['slug']}/", go(f"/treemotion/{c['slug']}/"), noindex=True))
 
 
 # ---------------------------------------------------------------- Meet The Forest: in-person walks
