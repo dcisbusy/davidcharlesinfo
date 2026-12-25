@@ -5,7 +5,7 @@
   // (Sowerby's service-tree and beech, Thomé's small-leaved lime and yew).
   var SUITLEAF = {"Spring": "Service-tree", "Summer": "Small-leaved lime", "Autumn": "Beech", "Winter": "Yew"};
   function suitIcon(suit) {
-    return '<img class="tc-suit" src="/treemotion/img/suit-' + suit.toLowerCase() + '.png" alt="' + suit + ': ' + SUITLEAF[suit] + ' leaf" width="80" height="80">';
+    return '<img class="tc-suit" src="/treemotions/img/suit-' + suit.toLowerCase() + '.png" alt="' + suit + ': ' + SUITLEAF[suit] + ' leaf" width="80" height="80">';
   }
   var ICONS = {}; ["Spring", "Summer", "Autumn", "Winter"].forEach(function (s) { ICONS[s] = { corner: suitIcon(s), ph: suitIcon(s) }; });
   var data = JSON.parse(document.getElementById("deck-data").textContent);
@@ -56,7 +56,7 @@
   }
   function card(c) {
     var t = el("div", { "class": "tcard s-" + c.suit.toLowerCase() + (c.emotion.length > 13 ? " long" : "") });
-    if (c.card) t.appendChild(el("img", { "class": "tc-pic", src: "/treemotion/img/" + c.card.src, alt: c.card.alt, loading: "lazy", decoding: "async" }));
+    if (c.card) t.appendChild(el("img", { "class": "tc-pic", src: "/treemotions/img/" + c.card.src, alt: c.card.alt, loading: "lazy", decoding: "async" }));
     else t.appendChild(el("div", { "class": "tc-pic tc-ph", html: ICONS[c.suit].ph }));
     var kick = el("div", { "class": "tc-kick" + (c.facts && c.facts.line.length + 3 * c.facts.icons.length > 38 ? " tight" : "") }, [el("span", { "class": "tc-kt", text: c.facts ? c.facts.line : c.tree.toUpperCase() }), factIcons(c)]);
     t.appendChild(el("div", { "class": "tc-band" }, [
@@ -138,7 +138,7 @@
     if (dialog.open && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   }
   // 1. a link for every card, and a way to send it
-  function link(c) { return location.origin + "/treemotion/" + c.slug + "/"; } // that page has the preview picture
+  function link(c) { return location.origin + "/treemotions/" + c.slug + "/"; } // that page has the preview picture
   function share(c, btn) {
     var url = link(c), title = c.emotion + " · " + c.tree;
     if (navigator.share) { navigator.share({ title: title, text: c.emotion + ": " + c.short, url: url }).catch(function () {}); return; }

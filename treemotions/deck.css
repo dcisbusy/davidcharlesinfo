@@ -124,7 +124,7 @@
 .deck-dialog:focus { outline: none; }
 
 /* page title: the Treemotions wordmark (Fraunces italic, soft and wonky; letters in the four season colours) */
-@font-face { font-family: "Fraunces Wordmark"; src: url("/treemotion/fraunces-wordmark.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fraunces Wordmark"; src: url("/treemotions/fraunces-wordmark.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
 .deck-wordmark { margin: .9em 0 .35em; text-align: center; line-height: 1; font-weight: normal; }
 .dw-leaves { display: flex; justify-content: center; gap: clamp(10px, 2.6vw, 18px); margin-bottom: .3em; }
 .dw-leaves img { width: clamp(30px, 6vw, 46px); height: clamp(30px, 6vw, 46px); object-fit: contain; }

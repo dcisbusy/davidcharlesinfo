@@ -1911,9 +1911,9 @@ DECK = "data/tree-deck.json"
 
 
 def build_tree_deck():
-    """/treemotion/ (moved from /tree-deck/ on 23 Dec 2026): a prototype of the tree feelings deck, kept out of search and the menu while it's drafted.
+    """/treemotions/ (moved from /tree-deck/ on 23 Dec 2026, then from /treemotion/ on 25 Dec 2026): a prototype of the tree feelings deck, kept out of search and the menu while it's drafted.
     The cards come from data/tree-deck.json (made from the working spreadsheet); the drawing is done by
-    treemotion/deck.js and treemotion/deck.css."""
+    treemotions/deck.js and treemotions/deck.css."""
     data = read(DECK)
     if not data:
         return
@@ -1921,9 +1921,9 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/treemotion/deck.css?v=15">
+    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=16">
 <div class="deck-page">
-<h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotion/img/suit-spring.png" alt=""><img src="/treemotion/img/suit-summer.png" alt=""><img src="/treemotion/img/suit-autumn.png" alt=""><img src="/treemotion/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
+<h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotions/img/suit-spring.png" alt=""><img src="/treemotions/img/suit-summer.png" alt=""><img src="/treemotions/img/suit-autumn.png" alt=""><img src="/treemotions/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
 <div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
 <button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
@@ -1971,34 +1971,35 @@ def build_tree_deck():
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/treemotion/deck.js?v=13" defer></script>
+<script src="/treemotions/deck.js?v=14" defer></script>
 """
-    write_if_changed("treemotion/index.html", page(
+    write_if_changed("treemotions/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",
-        "/treemotion/", body, noindex=True))
+        "/treemotions/", body, noindex=True))
     # One small page per card, so a shared link previews that card (WhatsApp and the like read these
     # tags but don't run scripts). The page sends people straight on to the card in the deck.
     deck_name = html.unescape(title)
     for c in json.loads(data)["cards"]:
         slug = c["slug"]
-        img = f"/cards/treemotion--{slug}.jpg"
-        body = (f'<p><a href="/treemotion/#{slug}"><img src="{img}" alt="{esc(c["emotion"])}: {esc(c["short"])}" '
+        img = f"/cards/treemotions--{slug}.jpg"
+        body = (f'<p><a href="/treemotions/#{slug}"><img src="{img}" alt="{esc(c["emotion"])}: {esc(c["short"])}" '
                 f'width="1200" height="630" style="width:100%;height:auto;border-radius:12px"></a></p>'
-                f'<p><a href="/treemotion/#{slug}">Open {esc(c["emotion"])} in the deck</a></p>'
-                f'<script>location.replace("/treemotion/#{slug}");</script>')
-        write_if_changed(f"treemotion/{slug}/index.html", page(
+                f'<p><a href="/treemotions/#{slug}">Open {esc(c["emotion"])} in the deck</a></p>'
+                f'<script>location.replace("/treemotions/#{slug}");</script>')
+        write_if_changed(f"treemotions/{slug}/index.html", page(
             f"{c['emotion']} · {c['tree']} | {deck_name}", f"{c['short']} {c['sentence']}",
-            f"/treemotion/{slug}/", body, noindex=True))
-    # The deck moved from /tree-deck/ to /treemotion/ on 23 Dec 2026: the old addresses send people on,
-    # keeping the #card part, so links already shared still work.
+            f"/treemotions/{slug}/", body, noindex=True))
+    # The deck lived at /tree-deck/ (to 23 Dec 2026) and /treemotion/ (23-25 Dec 2026). Both old addresses send
+    # people on to the same card at /treemotions/, keeping the #card part, so links already shared still work.
     go = lambda to: (f'<p>The deck has moved to <a href="{to}">{to}</a>.</p>'
                      f'<script>location.replace("{to}" + location.hash);</script>')
-    write_if_changed("tree-deck/index.html", page(f"{deck_name} | David Charles", "This deck has moved.",
-                                                   "/tree-deck/", go("/treemotion/"), noindex=True))
-    for c in json.loads(data)["cards"]:
-        write_if_changed(f"tree-deck/{c['slug']}/index.html", page(
-            f"{c['emotion']} · {c['tree']} | {deck_name}", "This card has moved.",
-            f"/tree-deck/{c['slug']}/", go(f"/treemotion/{c['slug']}/"), noindex=True))
+    for old in ("tree-deck", "treemotion"):
+        write_if_changed(f"{old}/index.html", page(f"{deck_name} | David Charles", "This deck has moved.",
+                                                    f"/{old}/", go("/treemotions/"), noindex=True))
+        for c in json.loads(data)["cards"]:
+            write_if_changed(f"{old}/{c['slug']}/index.html", page(
+                f"{c['emotion']} · {c['tree']} | {deck_name}", "This card has moved.",
+                f"/{old}/{c['slug']}/", go(f"/treemotions/{c['slug']}/"), noindex=True))
 
 
 # ---------------------------------------------------------------- Meet The Forest: in-person walks

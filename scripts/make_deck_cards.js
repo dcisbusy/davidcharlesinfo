@@ -1,5 +1,5 @@
-// Makes the 1200 x 630 link-preview pictures for the tree deck: cards/treemotion.jpg and
-// cards/treemotion--<slug>.jpg (one per card). Run after changing the cards or their pictures:
+// Makes the 1200 x 630 link-preview pictures for the tree deck: cards/treemotions.jpg and
+// cards/treemotions--<slug>.jpg (one per card). Run after changing the cards or their pictures:
 //   python3 -m http.server 8765   (in the repo folder, after building)
 //   node scripts/make_deck_cards.js   (needs: npm install puppeteer-core, and Chrome)
 const puppeteer = require("puppeteer-core");
@@ -8,7 +8,7 @@ const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
   const b = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   const pg = await b.newPage();
   await pg.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  await pg.goto("http://localhost:8765/treemotion/", { waitUntil: "networkidle0" });
+  await pg.goto("http://localhost:8765/treemotions/", { waitUntil: "networkidle0" });
   const slugs = await pg.evaluate(() => {
     const st = document.createElement("style");
     st.textContent = `body > * { display: none !important; }
@@ -35,12 +35,12 @@ const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
   await pg.evaluate(() => {
     const box = document.getElementById("share"), all = [...document.querySelectorAll("#deck-all-grid .tcard")];
     const pick = ["Kama muta", "Flow", "Gratitude"].map(n => all.find(c => c.querySelector(".tc-emo").textContent === n));
-    box.innerHTML = '<div class="fan"></div><div class="txt"><div class="emo"></div><div class="def"></div><div class="site">davidcharles.info/treemotion</div></div>';
+    box.innerHTML = '<div class="fan"></div><div class="txt"><div class="emo"></div><div class="def"></div><div class="site">davidcharles.info/treemotions</div></div>';
     pick.forEach((c, i) => { const n = c.cloneNode(true); n.style.left = (i * 105) + "px"; n.style.transform = "rotate(" + (i - 1) * 7 + "deg)"; box.querySelector(".fan").appendChild(n); });
     box.querySelector(".emo").textContent = document.querySelector("h1").textContent.trim();
     box.querySelector(".def").textContent = document.querySelector('meta[name="description"]').content;
   });
-  await shot("treemotion");
+  await shot("treemotions");
   for (const slug of slugs) {
     await pg.evaluate((slug) => {
       const data = JSON.parse(document.getElementById("deck-data").textContent).cards;
@@ -48,14 +48,14 @@ const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
       const el = [...document.querySelectorAll("#deck-all-grid .tcard")].find(t => t.querySelector(".tc-emo").textContent === c.emotion);
       const box = document.getElementById("share");
       const col = { Spring: "#a9cf7c", Summer: "#f0c548", Autumn: "#b24a22", Winter: "#2e4a68" }[c.suit];
-      box.innerHTML = '<div class="cardbox"></div><div class="txt"><div class="bar"></div><div class="emo"></div><div class="def"></div><div class="tree"></div><div class="site">davidcharles.info/treemotion</div></div>';
+      box.innerHTML = '<div class="cardbox"></div><div class="txt"><div class="bar"></div><div class="emo"></div><div class="def"></div><div class="tree"></div><div class="site">davidcharles.info/treemotions</div></div>';
       box.querySelector(".cardbox").appendChild(el.cloneNode(true));
       box.querySelector(".bar").style.background = col;
       box.querySelector(".emo").textContent = c.emotion;
       box.querySelector(".def").textContent = c.short;
       box.querySelector(".tree").textContent = c.tree + " · " + c.rank + " of " + c.suit;
     }, slug);
-    await shot("treemotion--" + slug);
+    await shot("treemotions--" + slug);
   }
   await b.close();
 })();
