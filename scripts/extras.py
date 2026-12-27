@@ -1921,7 +1921,7 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=16">
+    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=17">
 <div class="deck-page">
 <h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotions/img/suit-spring.png" alt=""><img src="/treemotions/img/suit-summer.png" alt=""><img src="/treemotions/img/suit-autumn.png" alt=""><img src="/treemotions/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
@@ -1967,11 +1967,11 @@ def build_tree_deck():
 <p class="deck-count" id="deck-all-count" aria-live="polite"></p>
 <div class="deck-grid" id="deck-all-grid"></div>
 </section>
-<p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); Pierre-Joseph Redouté and Pancrace Bessa, the hand-coloured <i>Nouveau Duhamel</i> (1800–1819); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. The line above each feeling gives the tree, how long it can live (Y = years) and how tall it can grow, mostly from the Woodland Trust, Forestry England and the RHS; tap a card for the details and caveats. Little icons on the band: cherries, people eat or drink part of it (some only cooked); bowl, used in medicine, past or present; skull, poisonous to people (some or all parts). Never eat anything from a tree unless you're sure what it is. Tree counts: trees recorded in Crystal Palace Park in the GLA London Public Realm Trees data (OGL v3); there may be more.</p>
+<p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); Pierre-Joseph Redouté and Pancrace Bessa, the hand-coloured <i>Nouveau Duhamel</i> (1800–1819); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. The line above each feeling gives the tree, how long it can live (Y = years) and how tall it can grow, mostly from the Woodland Trust, Forestry England and the RHS; tap a card for the details and caveats. Little icons on the band: a filled dot, native to Britain; a half dot, brought to Britain before 1500; a ring, brought after 1500 (the botanists' native, archaeophyte and neophyte, as used by the BSBI's Plant Atlas 2020); then cherries, people eat or drink part of it (some only cooked); bowl, used in medicine, past or present; skull, poisonous to people (some or all parts). Never eat anything from a tree unless you're sure what it is. Tree counts: trees recorded in Crystal Palace Park in the GLA London Public Realm Trees data (OGL v3); there may be more.</p>
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <script type="application/json" id="deck-data">{js}</script>
-<script src="/treemotions/deck.js?v=14" defer></script>
+<script src="/treemotions/deck.js?v=16" defer></script>
 """
     write_if_changed("treemotions/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",

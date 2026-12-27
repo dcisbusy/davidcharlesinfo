@@ -47,25 +47,32 @@
     med: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4l7 11"/><path d="M4 15h24c0 7-5 12-12 12S4 22 4 15z" fill="currentColor"/><path d="M11 27h10"/></svg>',
     poison: '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 5 8 5 13.5c0 3.4 1.6 5.7 4 7V25a2 2 0 002 2h10a2 2 0 002-2v-4.5c2.4-1.3 4-3.6 4-7C27 8 23 3 16 3z"/><circle cx="11.3" cy="14" r="3.3" style="fill:var(--hole)"/><circle cx="20.7" cy="14" r="3.3" style="fill:var(--hole)"/><path d="M16 17.5l-2 3.5h4z" style="fill:var(--hole)"/><path d="M13.5 23.5v3M16 23.5v3M18.5 23.5v3" style="stroke:var(--hole)" stroke-width="1.4"/></svg>'
   };
+  // native-status dots: filled = native, half = brought before 1500, ring = brought after 1500
+  var SICON = {
+    N: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="currentColor"/></svg>',
+    A: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 5.5a10.5 10.5 0 010 21z" fill="currentColor"/></svg>',
+    I: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>'
+  };
   var FNAME = { eat: "People eat or drink part of it", med: "Used in medicine", poison: "Poisonous to people" };
   function factIcons(c, cls) {
-    var f = c.facts; if (!f || !f.icons.length) return null;
-    var span = el("span", { "class": cls || "tc-ic", role: "img", "aria-label": f.icons.map(function (k) { return FNAME[k]; }).join("; ") });
-    span.innerHTML = f.icons.map(function (k) { return FICON[k]; }).join("");
+    var f = c.facts; if (!f || (!f.icons.length && !f.status)) return null;
+    var names = (f.status ? [f.statusText] : []).concat(f.icons.map(function (k) { return FNAME[k]; }));
+    var span = el("span", { "class": cls || "tc-ic", role: "img", "aria-label": names.join("; ") });
+    span.innerHTML = (f.status ? SICON[f.status] + (f.icons.length ? '<i class="tc-sep"></i>' : "") : "") + f.icons.map(function (k) { return FICON[k]; }).join("");
     return span;
   }
   function card(c) {
     var t = el("div", { "class": "tcard s-" + c.suit.toLowerCase() + (c.emotion.length > 13 ? " long" : "") });
     if (c.card) t.appendChild(el("img", { "class": "tc-pic", src: "/treemotions/img/" + c.card.src, alt: c.card.alt, loading: "lazy", decoding: "async" }));
     else t.appendChild(el("div", { "class": "tc-pic tc-ph", html: ICONS[c.suit].ph }));
-    var kick = el("div", { "class": "tc-kick" + (c.facts && c.facts.line.length + 3 * c.facts.icons.length > 38 ? " tight" : "") }, [el("span", { "class": "tc-kt", text: c.facts ? c.facts.line : c.tree.toUpperCase() }), factIcons(c)]);
+    var kick = el("div", { "class": "tc-kick" + (c.facts && c.facts.line.length + 3 * (c.facts.icons.length + (c.facts.status ? 1 : 0)) > 38 ? " tight" : "") }, [el("span", { "class": "tc-kt", text: c.facts ? c.facts.line : c.tree.toUpperCase() }), factIcons(c)]);
     t.appendChild(el("div", { "class": "tc-band" }, [
       kick,
       el("div", { "class": "tc-emo", text: c.emotion }),
       el("div", { "class": "tc-def", text: c.short }),
       el("div", { "class": "tc-line", text: c.sentence })
     ]));
-    if (c.card) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i> · " + c.card.short }));
+    if (c.card) t.appendChild(el("div", { "class": "tc-credit", html: "<i>" + c.latin + "</i>" }));
     t.appendChild(index(c, "tl"));
     t.appendChild(index(c, "br"));
     return t;
@@ -113,7 +120,7 @@
     body.appendChild(card(c));
     var dl = el("dl");
     [["Card", c.rank + " of " + c.suit], ["Out of 10", c.score === "±" ? "Either way: high or low" : c.score === "—" ? "Hard to place" : c.score],
-     ["Tree", c.tree], ["Latin", c.latin], ["Native status", c.status], ["In Crystal Palace Park", c.count + (c.count === 1 ? " tree" : " trees") + " on record"],
+     ["Tree", c.tree], ["Latin", c.latin], ["Native status", (c.facts && c.facts.statusText ? c.facts.statusText + (c.status && c.status !== "Native" ? ". " + c.status : "") : c.status) + (c.facts && c.facts.statusNote ? ". " + c.facts.statusNote : "")], ["In Crystal Palace Park", c.count + (c.count === 1 ? " tree" : " trees") + " on record"],
      ["When to look", c.moment + (inSeason(c) ? " (in season now)" : "")]].concat(treeFacts(c)).concat([["Feeling source", c.source]]).concat(c.card ? [["Picture", c.card.credit + (c.card.note ? ". " + c.card.note : "")]] : []).forEach(function (r) {
       dl.appendChild(el("dt", { text: r[0] })); dl.appendChild(el("dd", { text: r[1] }));
     });

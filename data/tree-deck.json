@@ -71,7 +71,9 @@
     "sources": [
      "Woodland Trust",
      "Trees for Life"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-vulnerability.jpg",
@@ -122,7 +124,9 @@
     "sources": [
      "Woodland Trust",
      "Trees for Life"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-fear.jpg",
@@ -171,7 +175,9 @@
     "sources": [
      "Woodland Trust",
      "Scottish Wildlife Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-anxiety.jpg",
@@ -218,7 +224,9 @@
     "note": "Figures are for common beech; the Dawyck beech is its upright form.",
     "sources": [
      "Forestry England"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-awkwardness.jpg",
@@ -266,7 +274,9 @@
     "note": "Figures are for pedunculate oak; the cypress oak is its upright form. The oldest oaks pass 1,000 years.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-confusion.jpg",
@@ -315,7 +325,9 @@
     "sources": [
      "Woodland Trust",
      "Forestry England"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-interest.jpg",
@@ -366,7 +378,9 @@
     "sources": [
      "RHS",
      "Queen's University Belfast"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-hope.jpg",
@@ -415,7 +429,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-excitement.jpg",
@@ -465,7 +481,9 @@
     "sources": [
      "Woodland Trust",
      "Woodland Trust Ancient Tree Inventory"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-romance.jpg",
@@ -512,7 +530,9 @@
     "note": "Figures are for wild cherry. The double gean is grown for its blossom and sets little or no fruit, so it has no food icon.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-delight.jpg",
@@ -561,7 +581,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-elevation.jpg",
@@ -613,7 +635,9 @@
      "Woodland Trust",
      "the Wildlife Trusts",
      "Woodland Trust Ancient Tree Inventory"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-kama-muta.jpg",
@@ -636,7 +660,7 @@
    "tree": "Service-tree",
    "latin": "Sorbus domestica",
    "count": 1,
-   "status": "Native, very rare in the wild",
+   "status": "Very rare in the wild",
    "sentence": "The service-tree is one of Britain's rarest native trees.",
    "moment": "May flowers",
    "family": "longing",
@@ -661,7 +685,10 @@
     "sources": [
      "RHS",
      "European Atlas of Forest Tree Species"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain",
+    "statusNote": "Critically endangered in the wild in Great Britain (GB Red List); its native status is debated."
    },
    "card": {
     "src": "c-sehnsucht.jpg",
@@ -684,7 +711,7 @@
    "tree": "Lime",
    "latin": "Tilia europaea",
    "count": 166,
-   "status": "Natural hybrid of the two native limes",
+   "status": "Natural hybrid of the two native limes, but park trees are planted European stock",
    "sentence": "The lime gives bees its scent, and drips honeydew on whoever sits beneath.",
    "moment": "July flowers and honeydew",
    "family": "bright",
@@ -709,7 +736,9 @@
     "sources": [
      "the Wildlife Trusts",
      "Woodland Trust Ancient Tree Inventory"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-surprise.jpg",
@@ -759,7 +788,9 @@
     "sources": [
      "Woodland Trust",
      "Buffalo State arboretum / Wikipedia"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-envy.jpg",
@@ -810,7 +841,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-anger.jpg",
@@ -859,7 +892,9 @@
     "note": "Usually 200–400 years in the wild; some planted trees are over 500.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-frustration.jpg",
@@ -908,7 +943,9 @@
     "note": "Figures are for black poplar; the Lombardy poplar is its narrow, upright form.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-boredom.jpg",
@@ -957,7 +994,9 @@
     "note": "",
     "sources": [
      "Forestry England"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-relaxation.jpg",
@@ -1007,7 +1046,9 @@
     "sources": [
      "RHS",
      "Country Life"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-satisfaction.jpg",
@@ -1030,7 +1071,7 @@
    "tree": "White Willow",
    "latin": "Salix alba",
    "count": 12,
-   "status": "Native",
+   "status": "Long treated as native; botanists class it as an ancient introduction",
    "sentence": "Cricket bats are made from a white willow.",
    "moment": "Summer",
    "family": "bright",
@@ -1059,7 +1100,9 @@
     "sources": [
      "Woodland Trust",
      "Salford University tree trail"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-amusement.jpg",
@@ -1108,7 +1151,9 @@
     "note": "The Woodland Trust says only 'several hundred years'.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-pride.jpg",
@@ -1158,7 +1203,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-joy.jpg",
@@ -1207,7 +1254,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-flow.jpg",
@@ -1257,7 +1306,9 @@
     "sources": [
      "Woodland Trust",
      "European Atlas of Forest Tree Species"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-frisson.jpg",
@@ -1308,7 +1359,9 @@
     "sources": [
      "Forestry England",
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-awe.jpg",
@@ -1360,7 +1413,9 @@
     "sources": [
      "RHS",
      "Gardeners' World"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-bittersweetness.jpg",
@@ -1408,7 +1463,9 @@
     "note": "Young green ash seeds are edible and were used in herbal medicine; coppiced ash can live longer than 400 years.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-grief.jpg",
@@ -1456,7 +1513,9 @@
     "note": "Most English elms now die young from Dutch elm disease.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-sadness.jpg",
@@ -1506,7 +1565,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-disappointment.jpg",
@@ -1556,7 +1617,9 @@
     "sources": [
      "Woodland Trust",
      "Charlois (French timber firm)"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-regret.jpg",
@@ -1607,7 +1670,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-nostalgia.jpg",
@@ -1655,7 +1720,9 @@
     "note": "The sap can be made into maple syrup.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-relief.jpg",
@@ -1704,7 +1771,9 @@
     "note": "Usually about 12m tall; some reach 20m.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-contentment.jpg",
@@ -1752,7 +1821,9 @@
     "note": "Figures are for common ash; the golden ash is its yellow-barked form.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-aesthetic-appreciation.jpg",
@@ -1800,7 +1871,9 @@
     "note": "The oldest English oaks are thought to be over 1,000 years old.",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-gratitude.jpg",
@@ -1852,7 +1925,9 @@
     "sources": [
      "Woodland Trust",
      "European Atlas of Forest Tree Species"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-anticipatory-nostalgia.jpg",
@@ -1903,7 +1978,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-mono-no-aware.jpg",
@@ -1951,7 +2028,9 @@
     "note": "Figures are for common beech; the copper beech is its purple-leaved form.",
     "sources": [
      "Forestry England"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-saudade.jpg",
@@ -2002,7 +2081,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-anticipation.jpg",
@@ -2053,7 +2134,9 @@
     "sources": [
      "RHS",
      "Plant database (Shemin/NetPS)"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-despair.jpg",
@@ -2105,7 +2188,9 @@
     "sources": [
      "Woodland Trust",
      "EUFORGEN"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-loneliness.jpg",
@@ -2154,7 +2239,9 @@
     "sources": [
      "Woodland Trust",
      "Queen's University Belfast"
-    ]
+    ],
+    "status": "A",
+    "statusText": "Brought to Britain before 1500"
    },
    "card": {
     "src": "c-dread.jpg",
@@ -2205,7 +2292,9 @@
     "sources": [
      "RHS",
      "The Joy of Plants"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-pensiveness.jpg",
@@ -2228,7 +2317,7 @@
    "tree": "Scots Pine",
    "latin": "Pinus sylvestris",
    "count": 4,
-   "status": "Native (wild only in Scotland now)",
+   "status": "Wild only in Scotland now",
    "sentence": "Wind sighs through the needles of the Scots pine.",
    "moment": "Evergreen; new shoots (candles) May",
    "family": "calm",
@@ -2252,7 +2341,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-serenity.jpg",
@@ -2301,7 +2392,9 @@
     "sources": [
      "Woodland Trust",
      "European Atlas of Forest Tree Species"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-trust.jpg",
@@ -2353,7 +2446,9 @@
     "sources": [
      "Woodland Trust",
      "Woodland Trust Ancient Tree Inventory"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-belonging.jpg",
@@ -2405,7 +2500,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-compassion.jpg",
@@ -2456,7 +2553,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-love.jpg",
@@ -2507,7 +2606,9 @@
     "sources": [
      "Woodland Trust",
      "Gardeners' World"
-    ]
+    ],
+    "status": "I",
+    "statusText": "Brought to Britain after 1500"
    },
    "card": {
     "src": "c-hiraeth.jpg",
@@ -2557,7 +2658,9 @@
     "sources": [
      "Woodland Trust",
      "Trees for Life and Scottish Wildlife Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-solastalgia.jpg",
@@ -2608,7 +2711,9 @@
     "note": "",
     "sources": [
      "Woodland Trust"
-    ]
+    ],
+    "status": "N",
+    "statusText": "Native to Britain"
    },
    "card": {
     "src": "c-amae.jpg",
