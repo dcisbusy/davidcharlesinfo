@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "43"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "44"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -210,7 +210,15 @@ def page(title, description, path, body, current=None, image=None, kind="website
                     "document.head.appendChild(g);}}catch(e){}</script>")
     contact, contact_attrs = page_text(
         "footer-contact", f'To get in touch, message me through <a href="{SUBSTACK}">my newsletter on Substack</a>.')
-    footer = (f'<footer class="site-foot"><p{contact_attrs}>{contact}</p>'
+    # Three feathers, each linking to its newsletter story: day, dusk, night
+    birds = "".join(
+        f'<li><a href="{SUBSTACK}/p/{slug}" aria-label="{bird}: read {story}">'
+        f'<span class="feather {css}" aria-hidden="true"></span>{bird}</a></li>'
+        for css, bird, slug, story in (
+            ("eagle", "Golden eagle", "iolair-nan-speur-eagle-of-the-skies", "Iolair Nan Speur"),
+            ("nightjar", "Nightjar", "unbelievably-lucky", "Unbelievably Lucky"),
+            ("tawny-owl", "Tawny owl", "twit-twoo", "Twit-Twoo")))
+    footer = (f'<footer class="site-foot"><ul class="foot-birds">{birds}</ul><p{contact_attrs}>{contact}</p>'
               '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
               '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
               f'<a href="{sub_url("footer")}">Subscribe</a><a href="/feed.xml">RSS feed</a></p>'
