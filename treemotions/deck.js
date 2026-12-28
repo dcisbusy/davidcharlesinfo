@@ -320,4 +320,7 @@
   q.addEventListener("input", all);
   all();
   fromHash();
+  // shared with play.js (the Ways to play tab)
+  window.Treemotions = { data: data, cards: cards, bySlug: bySlug, card: card, open: open, label: label, el: el, show: show, NOW: NOW, SEASONS: SEASONS, reduce: reduce };
+  document.dispatchEvent(new Event("treemotions:ready"));
 })();
