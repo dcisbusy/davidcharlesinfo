@@ -775,14 +775,15 @@ footer.site-foot p { margin: 0 0 10px; }
 footer.site-foot .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 footer.site-foot a { color: var(--muted); }
 footer.site-foot a:hover { color: var(--accent); }
-/* Three feathers above the footer text (Dec 2026). Dark versions keep the white markings white. */
-footer.site-foot .foot-birds { list-style: none; margin: 0 0 24px; padding: 0; display: grid;
-                               grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; }
+/* Three feathers above the footer text (Dec 2026). Dark versions keep the white markings white.
+   No visible names: each link has a title and a screen-reader label. */
+footer.site-foot .foot-birds { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px;
+                               grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; }
 footer.site-foot .foot-birds li { margin: 0; }
-footer.site-foot .foot-birds a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 2px;
-                                 font-size: 14px; line-height: 1.3; text-align: center; text-decoration: none; }
-footer.site-foot .foot-birds a:hover, footer.site-foot .foot-birds a:focus-visible { text-decoration: underline; }
-.feather { display: block; width: 72px; height: 72px; background: center / contain no-repeat; }
+footer.site-foot .foot-birds a { display: block; border-radius: 8px; transition: transform .2s; }
+footer.site-foot .foot-birds a:hover { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { footer.site-foot .foot-birds a { transition: none; } footer.site-foot .foot-birds a:hover { transform: none; } }
+.feather { display: block; width: 100%; aspect-ratio: 1; background: center / contain no-repeat; }
 .feather.eagle { background-image: url("/assets/feathers/eagle-light.svg"); }
 .feather.nightjar { background-image: url("/assets/feathers/nightjar-light.svg"); }
 .feather.tawny-owl { background-image: url("/assets/feathers/tawny-owl-light.svg"); }

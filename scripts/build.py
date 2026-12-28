@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "44"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "45"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -212,8 +212,8 @@ def page(title, description, path, body, current=None, image=None, kind="website
         "footer-contact", f'To get in touch, message me through <a href="{SUBSTACK}">my newsletter on Substack</a>.')
     # Three feathers, each linking to its newsletter story: day, dusk, night
     birds = "".join(
-        f'<li><a href="{SUBSTACK}/p/{slug}" aria-label="{bird}: read {story}">'
-        f'<span class="feather {css}" aria-hidden="true"></span>{bird}</a></li>'
+        f'<li><a href="{SUBSTACK}/p/{slug}" title="{bird}" aria-label="{bird}: read {story}">'
+        f'<span class="feather {css}" aria-hidden="true"></span></a></li>'
         for css, bird, slug, story in (
             ("eagle", "Golden eagle", "iolair-nan-speur-eagle-of-the-skies", "Iolair Nan Speur"),
             ("nightjar", "Nightjar", "unbelievably-lucky", "Unbelievably Lucky"),
