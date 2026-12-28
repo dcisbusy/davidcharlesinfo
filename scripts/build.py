@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "46"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "47"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -218,7 +218,10 @@ def page(title, description, path, body, current=None, image=None, kind="website
             ("eagle", "Golden eagle", "iolair-nan-speur-eagle-of-the-skies", "Iolair Nan Speur"),
             ("nightjar", "Nightjar", "unbelievably-lucky", "Unbelievably Lucky"),
             ("tawny-owl", "Tawny owl", "twit-twoo", "Twit-Twoo")))
-    footer = (f'<footer class="site-foot"><ul class="foot-birds">{birds}</ul><p{contact_attrs}>{contact}</p>'
+    birds_line, birds_attrs = page_text(
+        "footer-feathers", "One named me, one watched me, one answered me. Tap a feather for the story.")
+    footer = (f'<footer class="site-foot"><ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
+              f'<p{contact_attrs}>{contact}</p>'
               '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
               '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
               f'<a href="{sub_url("footer")}">Subscribe</a><a href="/feed.xml">RSS feed</a></p>'
