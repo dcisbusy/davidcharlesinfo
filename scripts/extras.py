@@ -1138,7 +1138,7 @@ def build_books(series_list):
     write_if_changed("books/index.html", page("Books | David Charles",
                                               "Free ebooks by David Charles, made from his travel stories, "
                                               "plus his paperbacks and pay-what-you-like ebooks.",
-                                              "/books/", body + '<script src="/assets/lock.js?v=8" defer></script>'))
+                                              "/books/", body + TIP_LINE.replace('class="tip"', 'class="tip page-tip"') + '<script src="/assets/lock.js?v=8" defer></script>'))
     build_subscribers(books, load_paid_books())
 
 

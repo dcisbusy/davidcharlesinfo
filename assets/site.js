@@ -234,3 +234,15 @@ document.addEventListener("keydown", function (e) {
     else { box.value = text() + " " + url; box.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
   });
 })();
+
+// ---------- Comments are folded away at the end of posts: open them when a link points at one ----------
+(function () {
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("comment") !== 0) return;
+    var el = document.getElementById(id), fold = el && el.closest("details");
+    if (fold && !fold.open) { fold.open = true; el.scrollIntoView(); }
+  }
+  reveal();
+  window.addEventListener("hashchange", reveal);
+})();

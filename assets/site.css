@@ -164,12 +164,6 @@ img.alignleft.size-full, img.alignright.size-full, img.alignleft.size-large, img
 .comments .says { display: none; }
 
 /* Older / newer post links */
-.post-nav { display: flex; gap: 16px; justify-content: space-between; margin: 48px 0 0; padding-top: 16px;
-            border-top: 1px solid var(--line); }
-.post-nav a { flex: 1 1 0; color: var(--ink); text-decoration: none; }
-.post-nav a:hover { color: var(--accent); }
-.post-nav small { display: block; font: 13px/1.4 var(--ui); color: var(--muted); }
-.post-nav .next { text-align: right; }
 
 .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
@@ -182,8 +176,6 @@ img.alignleft.size-full, img.alignright.size-full, img.alignleft.size-large, img
   ul.posts li { flex-direction: column; gap: 0; }
   ul.posts time { flex-basis: auto; }
   .alignleft, .alignright { float: none; margin: 1.2em 0; }
-  .post-nav { flex-direction: column; }
-  .post-nav .next { text-align: left; }
 }
 
 /* ---------- Map ---------- */
@@ -824,3 +816,17 @@ main { padding-bottom: 40px; }
 .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .share-buttons .button { cursor: pointer; }
 .share-buttons button.button.secondary { font: 600 15px/1 var(--ui); }
+
+/* ---------- The end of a post, trimmed (28 Dec 2026): where next, subscribe, share button, tags, comments ---------- */
+.post-subscribe h2 { padding: 0; border: 0; font: 600 21px/1.25 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.share-panel.share-fold { margin: 24px 0 0; padding: 0; border: 0; border-radius: 0; }
+.share-fold summary { display: inline-block; cursor: pointer; list-style: none; }
+.share-fold summary::-webkit-details-marker { display: none; }
+.share-fold details[open] { padding: 20px; border: 1px solid var(--line); border-radius: 12px; }
+.share-fold details[open] summary { margin-bottom: 18px; }
+.comments details { margin: 24px 0 0; }
+.comments summary { display: inline-block; padding: 10px 0; cursor: pointer; font: 600 15px/1.4 var(--ui); color: var(--accent); }
+.comments summary::before { content: "+"; display: inline-block; width: 1em; }
+.comments details[open] summary::before { content: "\2212"; }
+.comments summary::-webkit-details-marker { display: none; }
+.page-tip { margin: 32px 0 0; font: 15px/1.4 var(--ui); color: var(--muted); }

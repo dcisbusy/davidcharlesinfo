@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "49"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "50"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -115,6 +115,7 @@ def slugify(s):
 
 # ---------------------------------------------------------------- page template
 
+FEATHER_PAGES = ("/", "/start-here/", "/meet-the-forest/")   # the three feathers show in the footer of these pages only
 NAV = [("/start-here/", "Start here"), ("/newsletter-archive/", "Archive"), ("/books/", "Books"), ("/meet-the-forest/", "Walks"), ("/subscribers/", "Subscribers"), ("/search/", "Search")]
 # Pages that light up a menu item other than their own: both archives sit under "Archive"
 NAV_SAME = {"/blog-archive/": "/newsletter-archive/"}
@@ -221,10 +222,10 @@ def page(title, description, path, body, current=None, image=None, kind="website
     birds_line, birds_attrs = page_text(
         "footer-feathers", "Choose a feather for the story.")
     birds_head, birds_head_attrs = page_text("footer-feathers-heading", "One named me, one watched me, one answered me", rich=False)
-    footer = (f'<footer class="site-foot"><h2 class="foot-birds-heading"{birds_head_attrs}>{birds_head}</h2>'
-              f'<ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
-              '<div class="foot-break" aria-hidden="true">~</div>'
-              f'<p{contact_attrs}>{contact}</p>'
+    feathers = (f'<h2 class="foot-birds-heading"{birds_head_attrs}>{birds_head}</h2>'
+                f'<ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
+                '<div class="foot-break" aria-hidden="true">~</div>') if path in FEATHER_PAGES else ""
+    footer = (f'<footer class="site-foot">{feathers}<p{contact_attrs}>{contact}</p>'
               '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
               '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
               f'<a href="{sub_url("footer")}">Subscribe</a><a href="/feed.xml">RSS feed</a></p>'
@@ -314,11 +315,12 @@ TIP_LINE = (f'<p class="tip"><span{_TTA}>{_TT}</span> <a class="tip-link" href="
             f'data-goatcounter-click="tip-paypal"><span{_TBA}>{_TB}</span> &rarr;</a></p>')
 _BP, _BPA = page_text("books-plug", "Or take a story with you: free ebooks and paperbacks.", rich=False)
 _SP, _SPA = page_text("subscribers-plug", "Already a subscriber? Unlock the ebooks and maps.", rich=False)
-def share_panel():
+def share_panel(fold=False):
     """'Share this with someone' (Dec 2026): a ready-made message the reader edits, a choice of where to meet that
     fills it in, then Send (the phone's own share menu), WhatsApp, Email or Copy, with a link to this page.
     Words in data/page-text.json: share-heading (editable on the page), share-message ({place} marks where the
-    place goes) and share-places (separated by |). assets/site.js does the rest; each send counts in GoatCounter."""
+    place goes) and share-places (separated by |). fold: just a button that opens the panel, for the end of posts
+    (its heading is then edited on a series page or Meet The Forest). assets/site.js does the rest; each send counts in GoatCounter."""
     heading, attrs = page_text("share-heading", "Share this with someone", rich=False)
     msg = html.unescape(page_text("share-message", "Hey – reading this made me think of you. "
                                                    "Fancy catching up {place}?", rich=False)[0])
@@ -327,8 +329,10 @@ def share_panel():
     first = places[0] if places else ""
     chips = "".join(f'<button type="button" class="share-place" aria-pressed="{"true" if i == 0 else "false"}">'
                     f'{html.escape(p)}</button>' for i, p in enumerate(places))
-    return (f'<section class="share-panel" data-share-places="{html.escape(json.dumps(places))}">'
-            f'<h2{attrs}>{heading}</h2>'
+    top = (f'<details><summary class="button secondary" data-goatcounter-click="share-open">{heading}</summary>'
+           if fold else f'<h2{attrs}>{heading}</h2>')
+    return (f'<section class="share-panel{" share-fold" if fold else ""}" data-share-places="{html.escape(json.dumps(places))}">'
+            + top
             + (f'<div class="share-places" role="group" aria-label="Where?">{chips}</div>' if "{place}" in msg and places else "")
             + '<label class="share-label" for="share-text">Your message (edit it before you send)</label>'
             f'<textarea id="share-text" class="share-text" rows="3">{html.escape(msg.replace("{place}", first))}</textarea>'
@@ -338,7 +342,7 @@ def share_panel():
             '<a class="button secondary share-wa" href="https://wa.me/" target="_blank" rel="noopener" data-goatcounter-click="share-whatsapp">WhatsApp</a>'
             '<a class="button secondary share-mail" href="mailto:" data-goatcounter-click="share-email">Email</a>'
             '<button type="button" class="button secondary share-copy" data-goatcounter-click="share-copy">Copy</button>'
-            '</div></section>')
+            '</div>' + ("</details>" if fold else "") + '</section>')
 
 
 SUBSCRIBE_BOX = (
@@ -351,7 +355,12 @@ SUBSCRIBE_BOX = (
     f'<p class="books-plug"><a href="/books/"><span{_BPA}>{_BP}</span> &rarr;</a></p>'
     f'<p class="books-plug subscribers-plug"><a href="/subscribers/"><span{_SPA}>{_SP}</span> &rarr;</a></p>'
     + TIP_LINE +
-    '</aside>')
+    '</aside>')      # the homepage's box
+_PT, _PTA = page_text("subscribe-post-text", "I write a free newsletter about adventure, nature and how to be human.")
+POST_SUBSCRIBE_BOX = (      # the end of posts and long pages: one heading, one sentence, one button
+    f'<aside class="newsletter-box subscribe-box post-subscribe"><h2{_SHA}>{_SH}</h2><p{_PTA}>{_PT}</p>'
+    f'<div class="buttons"><a class="button primary subscribe-open" href="{sub_url("post-end")}">Subscribe free</a></div>'
+    '<div class="subscribe-embed"></div></aside>')
 
 
 # ---------------------------------------------------------------- 1. newsletter
@@ -642,7 +651,7 @@ def archive_links(content):
 COMMENTS_RE = re.compile(r"<!--comments:start-->(.*?)<!--comments:end-->", re.S)
 
 
-def wrap_entry(e, older, newer, extra=None):
+def wrap_entry(e, extra=None):
     extra = extra or {}
     path = file_for(e["url"])
     s = read(path)
@@ -676,32 +685,23 @@ def wrap_entry(e, older, newer, extra=None):
     body.append(f'<div class="entry-content">\n<!--content:start-->{content}<!--content:end-->\n</div>')
     if extra.get("series"):
         body.append(extra["series"])
-    if e["type"] == "post":
-        body.append(share_panel())
+    # After the story, in this order: where next (series, or related reading), subscribe, share, tags, comments
+    if e["type"] == "post" and extra.get("related") and not extra.get("series"):
+        body.append('<section class="related"><h2>Related reading</h2><ul class="posts">' + "".join(
+            f'<li><time datetime="{esc(r["date"])}">{esc(nice(r["date"]))}</time><a href="{esc(r["url"])}">'
+            f'{esc(r["title"])}</a>{" <span class=" + chr(34) + "via" + chr(34) + ">newsletter</span>" if r["source"] == "newsletter" else ""}</li>'
+            for r in extra["related"]) + "</ul></section>")
     if e["type"] == "post" or words > 300:
-        body.append(SUBSCRIBE_BOX)
+        body.append(POST_SUBSCRIBE_BOX)
     if e["type"] == "post":
+        body.append(share_panel(fold=True))
         if e.get("tags"):
             body.append('<p class="tags">Tagged: ' + ", ".join(
                 f'<a href="{esc(t["url"])}">{esc(t["name"])}</a>' for t in e["tags"]) + "</p>")
-        if extra.get("related"):
-            body.append('<section class="related"><h2>Related reading</h2><ul class="posts">' + "".join(
-                f'<li><time datetime="{esc(r["date"])}">{esc(nice(r["date"]))}</time><a href="{esc(r["url"])}">'
-                f'{esc(r["title"])}</a>{" <span class=" + chr(34) + "via" + chr(34) + ">newsletter</span>" if r["source"] == "newsletter" else ""}</li>'
-                for r in extra["related"]) + "</ul></section>")
     if comments.strip():
         n = len(re.findall(r'<li id="comment-', comments))
-        body.append(f'<section class="comments"><h2 class="section">{n} comment{"s" if n != 1 else ""}</h2>\n'
-                    f"<!--comments:start-->{comments}<!--comments:end-->\n</section>")
-    if e["type"] == "post" and (older or newer):
-        links = ""
-        if older:
-            links += f'<a class="prev" href="{esc(older["url"])}"><small>&larr; Older</small>{esc(older["title"])}</a>'
-        else:
-            links += "<span></span>"
-        if newer:
-            links += f'<a class="next" href="{esc(newer["url"])}"><small>Newer &rarr;</small>{esc(newer["title"])}</a>'
-        body.append(f'<nav class="post-nav">{links}</nav>')
+        body.append(f'<section class="comments"><details><summary>{n} comment{"s" if n != 1 else ""}</summary>\n'
+                    f"<!--comments:start-->{comments}<!--comments:end-->\n</details></section>")
     body.append("</article>")
     description = e.get("excerpt") or e["title"]
     write_if_changed(path, page(f'{e["title"]} | David Charles', description, e["url"], "\n".join(body),
@@ -719,12 +719,11 @@ except (OSError, ValueError, TypeError, KeyError):
 def build_blog(entries, ctx=None):
     per_post = (ctx or {}).get("per_post", {})
     posts = sorted([e for e in entries if e["type"] == "post"], key=lambda p: (p["date"], p["title"]))
-    for i, e in enumerate(posts):
-        wrap_entry(e, posts[i - 1] if i > 0 else None, posts[i + 1] if i + 1 < len(posts) else None,
-                   per_post.get(e["url"]))
+    for e in posts:
+        wrap_entry(e, per_post.get(e["url"]))
     for e in entries:
         if e["type"] == "page":
-            wrap_entry(e, None, None)
+            wrap_entry(e)
     posts.reverse()                                   # newest first from here on
     years = sorted({p["date"][:4] for p in posts if p["date"]}, reverse=True)
 
