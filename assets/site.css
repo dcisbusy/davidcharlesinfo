@@ -783,13 +783,15 @@ footer.site-foot a:hover { color: var(--accent); }
 /* Three feathers above the footer text (Dec 2026). Dark versions keep the white markings white.
    No visible names: each link has a title and a screen-reader label. */
 footer.site-foot .foot-birds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 12px;
-                               grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; }
+                               grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 626px; }
+footer.site-foot .foot-birds-heading { margin: 0 0 20px; padding: 0; border: 0; font: 600 26px/1.2 var(--display); letter-spacing: 0;
+                                       text-transform: none; text-wrap: balance; color: var(--ink); }
 footer.site-foot .foot-birds-line { margin: 0 0 24px; }
 footer.site-foot .foot-birds li { margin: 0; }
 footer.site-foot .foot-birds a { display: block; border-radius: 8px; transition: transform .2s; }
 footer.site-foot .foot-birds a:hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { footer.site-foot .foot-birds a { transition: none; } footer.site-foot .foot-birds a:hover { transform: none; } }
-.feather { display: block; width: 100%; aspect-ratio: 1; background: center / contain no-repeat; }
+.feather { display: block; width: 100%; max-width: 160px; margin: 0 auto; aspect-ratio: 1; background: center / contain no-repeat; }
 .feather.eagle { background-image: url("/assets/feathers/eagle-light.svg"); }
 .feather.nightjar { background-image: url("/assets/feathers/nightjar-light.svg"); }
 .feather.tawny-owl { background-image: url("/assets/feathers/tawny-owl-light.svg"); }

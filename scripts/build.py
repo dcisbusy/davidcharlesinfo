@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "47"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "48"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -219,8 +219,10 @@ def page(title, description, path, body, current=None, image=None, kind="website
             ("nightjar", "Nightjar", "unbelievably-lucky", "Unbelievably Lucky"),
             ("tawny-owl", "Tawny owl", "twit-twoo", "Twit-Twoo")))
     birds_line, birds_attrs = page_text(
-        "footer-feathers", "One named me, one watched me, one answered me. Tap a feather for the story.")
-    footer = (f'<footer class="site-foot"><ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
+        "footer-feathers", "Choose a feather for the story.")
+    birds_head, birds_head_attrs = page_text("footer-feathers-heading", "One named me, one watched me, one answered me", rich=False)
+    footer = (f'<footer class="site-foot"><h2 class="foot-birds-heading"{birds_head_attrs}>{birds_head}</h2>'
+              f'<ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
               f'<p{contact_attrs}>{contact}</p>'
               '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
               '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
