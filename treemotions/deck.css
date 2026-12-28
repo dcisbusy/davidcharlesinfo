@@ -133,3 +133,11 @@
   font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.01em; line-height: 1.15; }
 .dw-sp { color: #4f7f2e; } .dw-su { color: #c99212; } .dw-au { color: #b24a22; } .dw-wi { color: #2e4a68; }
 :root[data-theme="dark"] .dw-sp { color: #8fc068; } :root[data-theme="dark"] .dw-su { color: #e5b53a; } :root[data-theme="dark"] .dw-au { color: #e07a4c; } :root[data-theme="dark"] .dw-wi { color: #8fb3d9; }
+
+/* card type: emotion name and definition in Fraunces italic (as on the back), corner ranks in Fraunces upright */
+@font-face { font-family: "Fraunces Card"; src: url("/treemotions/fraunces-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Fraunces Card"; src: url("/treemotions/fraunces-upright.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+.tc-emo { font-family: "Fraunces Card", Georgia, serif; font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; letter-spacing: 0; font-size: 9.68cqw; }
+.tcard.long .tc-emo { font-size: 7.92cqw; }
+.tc-def { font-family: "Fraunces Card", Georgia, serif; font-style: italic; font-weight: 400; font-variation-settings: 'SOFT' 50, 'WONK' 0, 'opsz' 9; letter-spacing: .005em; font-size: 4cqw; }
+.tc-idx b { font-family: "Fraunces Card", Georgia, serif; font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; }

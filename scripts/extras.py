@@ -1921,7 +1921,7 @@ def build_tree_deck():
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
     js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=17">
+    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=18">
 <div class="deck-page">
 <h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotions/img/suit-spring.png" alt=""><img src="/treemotions/img/suit-summer.png" alt=""><img src="/treemotions/img/suit-autumn.png" alt=""><img src="/treemotions/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
