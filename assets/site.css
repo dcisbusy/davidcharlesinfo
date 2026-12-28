@@ -782,11 +782,14 @@ footer.site-foot a { color: var(--muted); }
 footer.site-foot a:hover { color: var(--accent); }
 /* Three feathers above the footer text (Dec 2026). Dark versions keep the white markings white.
    No visible names: each link has a title and a screen-reader label. */
-footer.site-foot .foot-birds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 12px;
+footer.site-foot .foot-birds { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px;
                                grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 626px; }
 footer.site-foot .foot-birds-heading { margin: 0 0 20px; padding: 0; border: 0; font: 600 26px/1.2 var(--display); letter-spacing: 0;
                                        text-transform: none; text-wrap: balance; color: var(--ink); }
-footer.site-foot .foot-birds-line { margin: 0 0 24px; }
+footer.site-foot .foot-birds-line { margin: 0; font: italic 19px/1.5 var(--serif); color: var(--ink); }
+/* A line with a tilde in it, between the feathers and the practical footer */
+footer.site-foot .foot-break { display: flex; align-items: center; gap: 16px; margin: 30px 0 24px; font: 600 26px/1 var(--display); color: var(--accent); }
+footer.site-foot .foot-break::before, footer.site-foot .foot-break::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 footer.site-foot .foot-birds li { margin: 0; }
 footer.site-foot .foot-birds a { display: block; border-radius: 8px; transition: transform .2s; }
 footer.site-foot .foot-birds a:hover { transform: translateY(-3px); }
