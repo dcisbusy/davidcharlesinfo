@@ -212,6 +212,7 @@ build runs by itself afterwards and the live site updates a couple of minutes la
 - **Change colours or fonts:** `assets/site.css`. The colours are CSS variables at the top,
   with a separate dark block. After changing `site.css` or `site.js`, bump `CSS_VERSION`
   in `scripts/build.py` so browsers fetch the new file.
+  Fonts (since 28 Dec 2026): body text is Georgia (`--serif`), small labels, menus and buttons the system sans-serif (`--ui`), and headings plus the site name in the top menu are Fraunces (`--display`, upright, not italic). The heading font is self-hosted in `assets/fonts/fraunces/fraunces-headings.woff2` (about 55 KB), cut down from the full OFL font to Latin characters, softness 50, not wonky and weights 600–700; licence in `assets/fonts/fraunces/OFL.txt`. Headings that set their own sans-serif font (book grids, keyword pages, series cards) are unchanged.
 - **Refresh the newsletter full text:** export from Substack (Settings → Exports), unzip,
   and add a folder named `substackpostsexport<date>` to the repository root. The newest
   folder wins. **Before committing, delete:**
@@ -247,7 +248,7 @@ build runs by itself afterwards and the live site updates a couple of minutes la
 - **No server, no database, no logins.** There is nothing to hack in the usual WordPress
   way: no admin page, no plugins, no PHP.
 - **No cookies, no Google.** Google Analytics was removed; GoatCounter counts visits
-  without cookies or personal data. Text uses the reader's own system fonts; the map library and search are hosted here.
+  without cookies or personal data. Text uses Georgia and the reader's system fonts, plus a self-hosted Fraunces for headings (no Google Fonts); the map library and search are hosted here.
   YouTube embeds use the privacy-enhanced `youtube-nocookie.com`. Map tiles come from
   OpenStreetMap.
 - **This repository is public.** Anyone can read every file and its history. Never commit:
