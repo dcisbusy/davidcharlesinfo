@@ -20,7 +20,7 @@ import sys
 from urllib.parse import quote
 
 import build  # noqa: E402
-from build import (sub_url, share_panel, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, TIP_LINE, chips, esc, file_for, nice, page, read, write_if_changed)
+from build import (sub_url, share_panel, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, chips, esc, file_for, nice, page, read, write_if_changed)
 
 STOP = set("""
 a about above after again against all am an and any are aren't as at be because been before being below between both
@@ -1098,7 +1098,7 @@ def build_books(series_list):
                 + (f'<a href="/series/{esc(b["series"])}/">Read it here as a series</a>.' if sr else "")
                 + '</p></div></div>'
                 f'<aside class="newsletter-box"><h2>Liked it?</h2><p{st_attrs}>{st_text}</p><p><a class="button primary" '
-                'href="' + sub_url("ebook-page") + '">Subscribe free</a></p>' + TIP_LINE + '</aside>'
+                'href="' + sub_url("ebook-page") + '">Subscribe free</a></p></aside>'
                 '<script src="/assets/lock.js?v=8" defer></script>')
         book_schema = {"@context": "https://schema.org", "@type": "Book", "name": b["title"],
                        "alternativeHeadline": b["subtitle"], "description": b["description"],
@@ -1138,7 +1138,7 @@ def build_books(series_list):
     write_if_changed("books/index.html", page("Books | David Charles",
                                               "Free ebooks by David Charles, made from his travel stories, "
                                               "plus his paperbacks and pay-what-you-like ebooks.",
-                                              "/books/", body + TIP_LINE.replace('class="tip"', 'class="tip page-tip"') + '<script src="/assets/lock.js?v=8" defer></script>'))
+                                              "/books/", body + '<script src="/assets/lock.js?v=8" defer></script>'))
     build_subscribers(books, load_paid_books())
 
 
@@ -1199,7 +1199,7 @@ def build_paid_books(st_text, st_attrs):
                 f'Kindle, send it to your Kindle with Amazon’s Send to Kindle.'
                 + (f' <a href="{esc(b["about"])}">More about the book</a>.' if b.get("about") else "") + '</p></div></div>'
                 f'<aside class="newsletter-box"><h2>Liked it?</h2><p{st_attrs}>{st_text}</p><p><a class="button primary" '
-                'href="' + sub_url("paid-ebook-page") + '">Subscribe</a></p>' + TIP_LINE + '</aside>'
+                'href="' + sub_url("paid-ebook-page") + '">Subscribe</a></p></aside>'
                 '<script src="/assets/lock.js?v=8" defer></script>')
         write_if_changed(f"{d}/index.html", page(f'{b["title"]}: ebook for paid subscribers | David Charles', b["description"],
                                                  f"/{d}/", body, image=f"/{d}/cover.jpg"))

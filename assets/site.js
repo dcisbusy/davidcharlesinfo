@@ -39,13 +39,6 @@
       a.style.display = "none";
     });
   });
-  var latestBox = document.querySelector(".subscribe-box .latest");
-  if (latestBox && window.fetch) {
-    fetch("/assets/latest.json").then(function (r) { return r.json(); }).then(function (d) {
-      var link = latestBox.querySelector("a");
-      link.href = d.url; link.textContent = d.title; latestBox.hidden = false;
-    }).catch(function () {});
-  }
 
   // ---------- Continue where you left off (series) ----------
   // Remembered in this browser only; nothing is sent anywhere.

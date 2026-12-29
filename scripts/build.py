@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "50"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "51"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -225,7 +225,7 @@ def page(title, description, path, body, current=None, image=None, kind="website
     feathers = (f'<h2 class="foot-birds-heading"{birds_head_attrs}>{birds_head}</h2>'
                 f'<ul class="foot-birds">{birds}</ul><p class="foot-birds-line"{birds_attrs}>{birds_line}</p>'
                 '<div class="foot-break" aria-hidden="true">~</div>') if path in FEATHER_PAGES else ""
-    footer = (f'<footer class="site-foot">{feathers}<p{contact_attrs}>{contact}</p>'
+    footer = (f'<footer class="site-foot">{feathers}<p{contact_attrs}>{contact}</p>{TIP_LINE}'
               '<p class="foot-links"><a href="/start-here/">Start here</a><a href="/newsletter-archive/">Archive</a>'
               '<a href="/books/">Books</a><a href="/meet-the-forest/">Walks</a><a href="/search/">Search</a>'
               f'<a href="{sub_url("footer")}">Subscribe</a><a href="/feed.xml">RSS feed</a></p>'
@@ -258,7 +258,7 @@ def sub_url(campaign):
 SUBSCRIBE = f'<a class="button primary" href="{sub_url("home-top")}">Subscribe on Substack</a>'
 SUBSCRIBE_ARCHIVE = f'<a class="button primary" href="{sub_url("archive-top")}">Subscribe on Substack</a>'
 # The sign-up box at the end of posts. "Subscribe free" opens Substack's own sign-up form in place (site.js);
-# nothing loads from Substack until someone taps it. The latest issue is filled in from /assets/latest.json.
+# nothing loads from Substack until someone taps it.
 class _Inline(__import__("html.parser").parser.HTMLParser):
     """Keeps <a href>, <strong>/<b> and <em>/<i> from a line of site text; everything else is escaped."""
     def __init__(self):
@@ -306,15 +306,11 @@ def page_text(key, default, rich=True):
 
 
 _SH, _SHA = page_text("subscribe-heading", "Enjoyed this? There are more stories in the newsletter.")
-_ST, _STA = page_text("subscribe-text", "I write a free newsletter about adventure, nature and how to be human. "
-                                        "Join the readers who get it in their inbox.")
-TIP_URL = "https://www.paypal.me/dcisbusy"    # PayPal tip link, shown at the end of posts, long pages and ebook pages
+TIP_URL = "https://www.paypal.me/dcisbusy"    # PayPal tip link, in the footer of every page
 _TT, _TTA = page_text("tip-text", "If a story really made your day, you can leave me a tip.")
 _TB, _TBA = page_text("tip-button", "Tip on PayPal", rich=False)
-TIP_LINE = (f'<p class="tip"><span{_TTA}>{_TT}</span> <a class="tip-link" href="{TIP_URL}" rel="noopener" '
+TIP_LINE = (f'<p class="foot-tip"><span{_TTA}>{_TT}</span> <a class="tip-link" href="{TIP_URL}" rel="noopener" '
             f'data-goatcounter-click="tip-paypal"><span{_TBA}>{_TB}</span> &rarr;</a></p>')
-_BP, _BPA = page_text("books-plug", "Or take a story with you: free ebooks and paperbacks.", rich=False)
-_SP, _SPA = page_text("subscribers-plug", "Already a subscriber? Unlock the ebooks and maps.", rich=False)
 def share_panel(fold=False):
     """'Share this with someone' (Dec 2026): a ready-made message the reader edits, a choice of where to meet that
     fills it in, then Send (the phone's own share menu), WhatsApp, Email or Copy, with a link to this page.
@@ -345,19 +341,8 @@ def share_panel(fold=False):
             '</div>' + ("</details>" if fold else "") + '</section>')
 
 
-SUBSCRIBE_BOX = (
-    f'<aside class="newsletter-box subscribe-box"><h2{_SHA}>{_SH}</h2>'
-    f'<p{_STA}>{_ST}</p>'
-    '<p class="latest" hidden>Latest issue: <a href="/newsletter-archive/"></a></p>'
-    f'<div class="buttons"><a class="button primary subscribe-open" href="{sub_url("post-end")}">Subscribe free</a>'
-    '<a class="button secondary" href="/newsletter-archive/">Read past issues</a></div>'
-    '<div class="subscribe-embed"></div>'
-    f'<p class="books-plug"><a href="/books/"><span{_BPA}>{_BP}</span> &rarr;</a></p>'
-    f'<p class="books-plug subscribers-plug"><a href="/subscribers/"><span{_SPA}>{_SP}</span> &rarr;</a></p>'
-    + TIP_LINE +
-    '</aside>')      # the homepage's box
 _PT, _PTA = page_text("subscribe-post-text", "I write a free newsletter about adventure, nature and how to be human.")
-POST_SUBSCRIBE_BOX = (      # the end of posts and long pages: one heading, one sentence, one button
+SUBSCRIBE_BOX = (      # the homepage, and the end of posts and long pages: one heading, one sentence, one button
     f'<aside class="newsletter-box subscribe-box post-subscribe"><h2{_SHA}>{_SH}</h2><p{_PTA}>{_PT}</p>'
     f'<div class="buttons"><a class="button primary subscribe-open" href="{sub_url("post-end")}">Subscribe free</a></div>'
     '<div class="subscribe-embed"></div></aside>')
@@ -692,7 +677,7 @@ def wrap_entry(e, extra=None):
             f'{esc(r["title"])}</a>{" <span class=" + chr(34) + "via" + chr(34) + ">newsletter</span>" if r["source"] == "newsletter" else ""}</li>'
             for r in extra["related"]) + "</ul></section>")
     if e["type"] == "post" or words > 300:
-        body.append(POST_SUBSCRIBE_BOX)
+        body.append(SUBSCRIBE_BOX)
     if e["type"] == "post":
         body.append(share_panel(fold=True))
         if e.get("tags"):
