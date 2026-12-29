@@ -1614,7 +1614,7 @@ def build_timeline(stories, series_list):
 
 
 def build_evidence():
-    """/evidence/: David's private Nature Evidence Library (noindex, unlinked). The library itself is made from the
+    """/evidence/: David's Nature Evidence Library (noindex; linked from the homepage since 29 Dec 2026). The library itself is made from the
     Claude Doc by scripts/make_evidence.py and locked with the paid key (evidence/library.locked); this is the page
     around it: the password card, search, strength filter, contents and copy buttons."""
     if not os.path.exists("evidence/library.locked"):
@@ -1622,8 +1622,7 @@ def build_evidence():
     body = """<header class="sh-hero ev-hero"><img src="/wp-content/uploads/2018/02/Me-in-Cairngorms.jpg" alt="" fetchpriority="high">
 <div><h1>The Nature Evidence Library</h1><p>What the research says about time in nature, from a 40-second glance to a week
 in the wild. Every study rated, with how to use it and the catch.</p></div></header>
-<div id="ev-gate" class="lock-gate" data-tier="paid" data-no-join data-title="This page is just for you (for now)"
- data-text="Type the paid subscribers&rsquo; password to open it. You only need to do it once on this device."></div>
+<div id="ev-gate" class="lock-gate" data-tier="paid"></div>
 <div id="ev" hidden>
 <div class="ev-tools" role="search">
 <input id="ev-q" type="search" placeholder="Search studies, e.g. cortisol, awe, forest school" aria-label="Search the library">

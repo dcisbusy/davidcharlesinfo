@@ -604,9 +604,9 @@ ul.sub-maps { grid-template-columns: repeat(3, 1fr); padding: 0; margin-top: 16p
 /* Subscriber perks (homepage tiles, book strip): a closed padlock, then an open one once this browser is unlocked */
 .perk-tag { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 8px; border-radius: 4px;
   font: 600 11px/1 var(--ui); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.6); }
-.perk-tag .when-locked::before { content: "\1F512\FE0E  "; }
-.perk-tag .when-unlocked::before { content: "\1F513\FE0E  "; }
-html.dc-unlocked .perk-tag { background: rgba(47,107,79,.92); }
+.perk-tag .when-locked::before, .perk-tag .when-not-paid::before { content: "\1F512\FE0E  "; }
+.perk-tag .when-unlocked::before, .perk-tag .when-paid::before { content: "\1F513\FE0E  "; }
+html.dc-unlocked .perk-tag:not(.paid), html.dc-paid .perk-tag.paid { background: rgba(47,107,79,.92); }
 .home-latest { margin-top: 0; }
 
 /* Homepage book strip */

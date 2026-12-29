@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "52"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "53"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -51,14 +51,17 @@ HOME_DOORS = [                                                         # homepag
     ("/map/", "Adventure map", "/wp-content/uploads/2013/12/Cycling-Around-Britain-122.jpg"),  # second row: perks
     ("/rides/", "Rides", "/wp-content/uploads/2013/08/Cycling-Around-Britain-118.jpg"),
     ("/trees/", "Tree map", "/assets/trees-tile.jpg"),
-    ("/on-this-day/", "On this day", "/wp-content/uploads/2008/05/Krakadorn-Day-1-034.jpg"),     # third row: looking back
-    ("/twenty-years/", "Twenty-year timeline", "/wp-content/uploads/2012/04/Avenue-Habib-Bourguiba.jpg"),
+    ("/on-this-day/", "Twenty years, day by day", "/wp-content/uploads/2008/05/Krakadorn-Day-1-034.jpg"),   # third row: tabs lead to the timeline
+    ("/evidence/", "Nature evidence", "/wp-content/uploads/2008/05/Krakadorn-Day-29-017.jpg"),
 ]
 HOME_ISSUES = 10                                                      # newsletter issues listed on the homepage
 PERKS = {"/map/", "/trees/", "/rides/"}                                # tiles behind the subscriber password
+PAID_PERKS = {"/evidence/"}                                           # tiles behind the paid subscribers' password
 # The tag on subscriber perks: a closed padlock until this browser has the password (assets/lock.js), then open
 PERK_TAG = ('<span class="perk-tag"><span class="when-locked">Subscriber perk</span>'
             '<span class="when-unlocked">Unlocked: you’re awesome</span></span>')
+PAID_PERK_TAG = ('<span class="perk-tag paid"><span class="when-not-paid">Paid perk</span>'
+                 '<span class="when-paid">Unlocked: you’re awesome</span></span>')
 QUICK_PICK = ('<p class="quick-pick">Got <a href="/random-story/?m=2">2 minutes</a>, <a href="/random-story/?m=5">5</a>, '
               '<a href="/random-story/?m=10">10</a> or <a href="/random-story/?m=20">20</a>? '
               '<a href="/random-story/">Pick me a story</a></p>\n')
@@ -833,7 +836,7 @@ def build_home(issues, posts, extra="", minutes=None):
                   f'<time datetime="{esc(p.get("date"))}">{esc(nice(p.get("date", "")))}{mins}</time></div></a>')
     doors = "".join(
         f'<li><a href="{u}"><img src="{img}" alt="" loading="lazy" decoding="async">'
-        + (PERK_TAG if u in PERKS else "")
+        + (PERK_TAG if u in PERKS else PAID_PERK_TAG if u in PAID_PERKS else "")
         + f'<span class="label">{esc(t)}</span></a></li>' for u, t, img in HOME_DOORS if os.path.exists(img.lstrip("/")))
     body = (hero + "\n" + latest + "\n"
             f'<div class="intro home-intro" data-edit-file="{INTRO}">\n{rest}\n</div>\n'
