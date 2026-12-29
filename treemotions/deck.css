@@ -251,3 +251,11 @@
 :root[data-theme="dark"] .play-sort-item[data-pile]:not([data-pile=""]) b, :root[data-theme="dark"] .play-sort-item[data-pile]:not([data-pile=""]) small { color: #1e2a22; }
 .play h2, .pick-head h2 { font: 600 1.45em/1.2 var(--display, Georgia, serif); text-transform: none; letter-spacing: 0; color: var(--ink, #1e2a22); border: 0; padding: 0; }
 .pick-head h2 { font-size: 1.25em; color: #1e2a22; }
+
+/* locked for paid subscribers (29 Dec 2026) */
+.deck-lock { max-width: 640px; margin: 10px auto 30px; text-align: center; }
+.deck-lock[hidden] { display: none; }
+.deck-peek { width: 100%; height: auto; border-radius: 16px; display: block; margin: 0 auto 14px; }
+.deck-lock-text { font-size: 1.05em; }
+.deck-lock .lock-gate { text-align: left; margin: 14px auto; max-width: 420px; }
+.deck-lock .buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }

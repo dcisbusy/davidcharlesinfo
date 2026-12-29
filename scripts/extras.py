@@ -20,7 +20,7 @@ import sys
 from urllib.parse import quote
 
 import build  # noqa: E402
-from build import (sub_url, share_panel, GOATCOUNTER, MONTHS, PERK_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, chips, esc, file_for, nice, page, read, write_if_changed)
+from build import (sub_url, share_panel, GOATCOUNTER, MONTHS, PERK_TAG, PAID_TAG, PERSON, QUICK_PICK, SITE, SUBSTACK, TILE_COLOURS, chips, esc, file_for, nice, page, read, write_if_changed)
 
 STOP = set("""
 a about above after again against all am an and any are aren't as at be because been before being below between both
@@ -1261,7 +1261,7 @@ SUB_MAPS = [   # address, name, photo, line
 def build_subscribers(books, paid_books=()):
     """/subscribers/: the password form, then everything it opens (ebooks, the maps).
     ?next=/somewhere/ sends the reader back there once they've unlocked; ?tier=paid asks for the paid password."""
-    intro, attrs = page_text("subscribers", "Ebooks and maps for newsletter subscribers.")
+    intro, attrs = page_text("subscribers", "Ebooks, maps and Treemotions for newsletter subscribers.")
     j_text, j_attrs = page_text("subscribers-join", "The newsletter is free. Sign up and you'll find the password in "
                                                     "every email, so you can open everything on this page.")
     st = perk_stats()
@@ -1303,6 +1303,7 @@ def build_subscribers(books, paid_books=()):
         f'<small>{esc(line)}</small></span></a></li>'
         for u, n, img, line in SUB_MAPS if u != "/rides/" or os.path.exists("rides/index.html"))
     sub_url_ = sub_url("subscribers-page")
+    tm_line, _ = page_text("subscribers-treemotions", "A deck of 52 Crystal Palace Park trees, each paired with a feeling, with ways to play and games to play online.")
     body = f"""<header class="sh-hero sub-hero"><img src="{SUB_HERO}" alt="" fetchpriority="high"><div>
 <h1>For subscribers</h1><p{attrs}>{intro}</p></div></header>
 <ul class="sub-facts">{facts_html}</ul>
@@ -1316,11 +1317,14 @@ def build_subscribers(books, paid_books=()):
 <p class="sub-next" hidden><a class="button primary" id="sub-back" href="/">Back to where you were</a></p></div>
 <h2 class="section">Ebooks</h2>
 <ul class="sub-shelf">{"".join(items)}</ul>
-""" + (f"""<h2 class="section" id="paid">Full books for paid subscribers</h2>
+""" + f"""<h2 class="section" id="paid">For paid subscribers</h2>
 <p class="muted small">{PAID_NOTE}</p>
 <div id="paid-gate" class="lock-gate" data-tier="paid" hidden></div>
+""" + (f"""<h3 class="sub-h">Full books</h3>
 <ul class="sub-shelf">{paid_items}</ul>
-""" if paid_items else "") + f"""<h2 class="section">Maps</h2>
+""" if paid_items else "") + f"""<h3 class="sub-h">Treemotions</h3>
+<ul class="sh-doors sub-maps sub-paid"><li><a href="/treemotions/"><img src="/assets/treemotions-tile.jpg" alt="" loading="lazy" decoding="async">{PAID_TAG}<span class="label">Treemotions<small>{esc(tm_line)}</small></span></a></li></ul>
+<h2 class="section">Maps</h2>
 <ul class="sh-doors sub-maps">{maps}</ul>
 <script src="/assets/lock.js?v=8"></script>
 <script>
@@ -1341,7 +1345,7 @@ def build_subscribers(books, paid_books=()):
 }})();
 </script>"""
     write_if_changed("subscribers/index.html", page("For subscribers | David Charles",
-                                                    "Ebooks and maps for David Charles's newsletter subscribers.",
+                                                    "Ebooks, maps and the Treemotions deck for David Charles's newsletter subscribers.",
                                                     "/subscribers/", body, "/subscribers/", image=SUB_HERO, noindex=True))
 
 
@@ -1463,7 +1467,7 @@ def build_series_pages(series_list):
             f'{sr["items"][0]["date"][:4]}</span></div></a></li>')
     intro, attrs = page_text("series", "Stories told in several parts, from bike rides to book clubs. Each one "
                                         "reads like a short book.")
-    body = (f'<h1>Series</h1>\n<p class="intro muted"{attrs}>{intro}</p>\n<ul class="series-covers">{"".join(cards)}</ul>')
+    body = (build.archive_tabs("/series/") + f'<h1>Series</h1>\n<p class="intro muted"{attrs}>{intro}</p>\n<ul class="series-covers">{"".join(cards)}</ul>')
     write_if_changed("series/index.html", page("Series | David Charles", "Stories by David Charles told in parts.",
                                                "/series/", body, "/series/"))
 
@@ -1926,13 +1930,31 @@ def build_tree_deck():
         return
     title, title_attrs = build.page_text("deck-title", "Tree feelings deck", rich=False)
     intro, intro_attrs = build.page_text("deck-intro", "[Your words: a line or two about the deck.]")
-    js = json.dumps(json.loads(data), ensure_ascii=False).replace("</", "<\\/")
     play = re.sub(r"<!--.*?-->\s*", "", read(PLAY) or "", flags=re.S).strip()
+    # Paid subscribers only (29 Dec 2026): the cards are locked with the paid key (scripts/lock.py) and opened in the browser
+    try:
+        import lock
+        out = lock.lock_bytes(json.dumps(json.loads(data), ensure_ascii=False).encode("utf-8"), tier="paid")
+        if not os.path.exists("treemotions/deck-data.locked") or open("treemotions/deck-data.locked", "rb").read() != out:
+            os.makedirs("treemotions", exist_ok=True)
+            open("treemotions/deck-data.locked", "wb").write(out)
+    except Exception as e:   # no paid password here: keep the locked copy that's there
+        print("  treemotions: not re-locked:", e)
+    lock_text, lock_attrs = build.page_text("deck-lock", "All 52 cards, the ways to play and the games to play online are a perk "
+                                            "for paid subscribers to the newsletter. Unlock them with the paid subscribers’ "
+                                            "password, which is in every paid issue.")
     chip = lambda s, on=False: f'<button type="button" class="deck-chip" data-season="{s}" aria-pressed="{"true" if on else "false"}">{s}</button>'
-    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=20">
+    body = f"""<link rel="stylesheet" href="/treemotions/deck.css?v=21">
 <div class="deck-page">
 <h1 class="deck-wordmark" aria-label="Treemotions"><span class="dw-leaves" aria-hidden="true"><img src="/treemotions/img/suit-spring.png" alt=""><img src="/treemotions/img/suit-summer.png" alt=""><img src="/treemotions/img/suit-autumn.png" alt=""><img src="/treemotions/img/suit-winter.png" alt=""></span><span class="dw-word" aria-hidden="true"><span class="dw-sp">tre</span><span class="dw-su">emo</span><span class="dw-au">ti</span><span class="dw-wi">ons</span></span></h1>
 <p class="deck-intro"{intro_attrs}>{intro}</p>
+<div class="deck-lock">
+<img class="deck-peek" src="/assets/treemotions-tile.jpg" alt="Three Treemotions cards: botanical pictures with a feeling and a tree on each" width="1200" height="900">
+<p class="deck-lock-text"{lock_attrs}>{lock_text}</p>
+<div id="deck-gate" class="lock-gate" data-tier="paid" data-no-join data-title="Paid subscriber?"></div>
+<p class="buttons"><a class="button primary" href="{sub_url("treemotions")}">Become a paid subscriber</a> <a class="button secondary" href="/subscribers/">Everything for subscribers</a></p>
+</div>
+<div class="deck-after" hidden>
 <div class="deck-tabs" role="tablist" aria-label="Ways into the deck">
 <button type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="true">How are you?</button>
 <button type="button" role="tab" id="tab-fam" aria-controls="panel-fam" aria-selected="false" tabindex="-1">Find the word</button>
@@ -1979,14 +2001,27 @@ def build_tree_deck():
 <section class="deck-panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
 <div class="play" data-edit-file="{PLAY}">{play}</div>
 </section>
+</div>
 <p class="deck-note">Prototype. Pictures, all public domain via the Internet Archive and the Biodiversity Heritage Library: Otto Wilhelm Thomé, <i>Flora von Deutschland</i> (1885); James Sowerby, <i>English Botany</i> (1790–1814); Pierre-Joseph Redouté and Pancrace Bessa, the hand-coloured <i>Nouveau Duhamel</i> (1800–1819); <i>Köhler's Medizinal-Pflanzen</i> (1887). Tap a card to see which picture is which. The line above each feeling gives the tree, how long it can live (Y = years) and how tall it can grow, mostly from the Woodland Trust, Forestry England and the RHS; tap a card for the details and caveats. Little icons on the band: a filled dot, native to Britain; a half dot, brought to Britain before 1500; a ring, brought after 1500 (the botanists' native, archaeophyte and neophyte, as used by the BSBI's Plant Atlas 2020); then cherries, people eat or drink part of it (some only cooked); bowl, used in medicine, past or present; skull, poisonous to people (some or all parts). Never eat anything from a tree unless you're sure what it is. Tree counts: trees recorded in Crystal Palace Park in the GLA London Public Realm Trees data (OGL v3); there may be more.</p>
 </div>
 <dialog class="deck-dialog" id="deck-dialog" aria-label="Card"><div class="deck-dbar"><button type="button" class="deck-btn deck-prev" aria-label="Previous card">‹</button><span class="deck-dpos" aria-live="polite"></span><button type="button" class="deck-btn deck-next" aria-label="Next card">›</button><button type="button" class="deck-btn deck-close">Close</button></div><div class="deck-detail"></div></dialog>
 <dialog class="deck-stage" id="deck-stage" aria-label="Card, shown large"></dialog>
 <dialog class="deck-picker" id="deck-picker" aria-label="Choose a card"></dialog>
-<script type="application/json" id="deck-data">{js}</script>
-<script src="/treemotions/deck.js?v=17" defer></script>
-<script src="/treemotions/play.js?v=1" defer></script>
+<script type="application/json" id="deck-data"></script>
+<script src="/assets/lock.js?v=8"></script>
+<script>
+(function(){{
+  function load(src, then){{ var s = document.createElement('script'); s.src = src; if (then) s.onload = then; document.body.appendChild(s); }}
+  DCLock.gate(document.getElementById('deck-gate'), function(){{
+    DCLock.open('/treemotions/deck-data.locked', 'paid').then(function(buf){{
+      document.getElementById('deck-data').textContent = new TextDecoder().decode(buf);
+      document.querySelector('.deck-lock').hidden = true;
+      document.querySelector('.deck-after').hidden = false;
+      load('/treemotions/deck.js?v=17', function(){{ load('/treemotions/play.js?v=1'); }});
+    }}).catch(function(){{ document.getElementById('deck-gate').textContent = 'Sorry, the deck wouldn\u2019t open. Try reloading the page.'; }});
+  }}, 'paid');
+}})();
+</script>
 """
     write_if_changed("treemotions/index.html", page(
         f"{html.unescape(title)} | David Charles", "A deck of Crystal Palace Park trees, each paired with a feeling.",

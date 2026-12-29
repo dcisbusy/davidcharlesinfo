@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "53"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "54"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -47,7 +47,7 @@ HOME_HERO = "/wp-content/uploads/2018/02/Lake-in-Cairngorms.jpg"     # the big p
 HOME_DOORS = [                                                         # homepage tiles: address, label, photo
     ("/start-here/", "Start here", "/wp-content/uploads/2018/02/Me-in-Cairngorms.jpg"),     # first row: reading
     ("/newsletter-archive/", "Archive", "/wp-content/uploads/2016/01/IMG_1379.jpg"),
-    ("/series/", "Series", "/wp-content/uploads/2012/03/Country-road-Tunisia-768x576.jpg"),
+    ("/treemotions/", "Treemotions", "/assets/treemotions-tile.jpg"),     # paid perk (Series moved to the Archive tabs, 29 Dec 2026)
     ("/map/", "Adventure map", "/wp-content/uploads/2013/12/Cycling-Around-Britain-122.jpg"),  # second row: perks
     ("/rides/", "Rides", "/wp-content/uploads/2013/08/Cycling-Around-Britain-118.jpg"),
     ("/trees/", "Tree map", "/assets/trees-tile.jpg"),
@@ -56,9 +56,12 @@ HOME_DOORS = [                                                         # homepag
 ]
 HOME_ISSUES = 10                                                      # newsletter issues listed on the homepage
 PERKS = {"/map/", "/trees/", "/rides/"}                                # tiles behind the subscriber password
+PAID_PERKS = {"/treemotions/"}                                         # tiles behind the paid subscribers’ password
 # The tag on subscriber perks: a closed padlock until this browser has the password (assets/lock.js), then open
 PERK_TAG = ('<span class="perk-tag"><span class="when-locked">Subscriber perk</span>'
             '<span class="when-unlocked">Unlocked: you’re awesome</span></span>')
+PAID_TAG = ('<span class="perk-tag paid"><span class="when-not-paid">Paid subscriber perk</span>'
+            '<span class="when-paid">Unlocked: thank you</span></span>')
 QUICK_PICK = ('<p class="quick-pick">Got <a href="/random-story/?m=2">2 minutes</a>, <a href="/random-story/?m=5">5</a>, '
               '<a href="/random-story/?m=10">10</a> or <a href="/random-story/?m=20">20</a>? '
               '<a href="/random-story/">Pick me a story</a></p>\n')
@@ -127,7 +130,7 @@ def archive_tabs(here):
     """The switch between the two archives (newsletter and old blog), at the top of each."""
     return ('<nav class="archive-tabs" aria-label="Archive">' + "".join(
         f'<a href="{u}"{" aria-current=" + chr(34) + "page" + chr(34) if u == here else ""}>{t}</a>'
-        for u, t in (("/newsletter-archive/", "Newsletter"), ("/blog-archive/", "Old blog"))) + '</nav>\n')
+        for u, t in (("/newsletter-archive/", "Newsletter"), ("/blog-archive/", "Old blog"), ("/series/", "Series"))) + '</nav>\n')
 
 
 # Search Console: paste the content="..." code Google gives for the HTML-tag method here.
@@ -833,7 +836,7 @@ def build_home(issues, posts, extra="", minutes=None):
                   f'<time datetime="{esc(p.get("date"))}">{esc(nice(p.get("date", "")))}{mins}</time></div></a>')
     doors = "".join(
         f'<li><a href="{u}"><img src="{img}" alt="" loading="lazy" decoding="async">'
-        + (PERK_TAG if u in PERKS else "")
+        + (PERK_TAG if u in PERKS else PAID_TAG if u in PAID_PERKS else "")
         + f'<span class="label">{esc(t)}</span></a></li>' for u, t, img in HOME_DOORS if os.path.exists(img.lstrip("/")))
     body = (hero + "\n" + latest + "\n"
             f'<div class="intro home-intro" data-edit-file="{INTRO}">\n{rest}\n</div>\n'
@@ -850,7 +853,7 @@ def build_home(issues, posts, extra="", minutes=None):
         "/", body, "/"))
     body = (archive_tabs("/newsletter-archive/") + "<h1>Newsletter archive</h1>\n"
             '<p class="intro muted">Every issue of my newsletter, newest first. Click any issue to read it on '
-            f'Substack.</p>\n<div class="buttons">{SUBSCRIBE_ARCHIVE}<a class="button secondary" href="/subscribers/">For subscribers</a></div>\n'
+            f'Substack. Or read a <a href="/series/">series</a>, start to finish.</p>\n<div class="buttons">{SUBSCRIBE_ARCHIVE}<a class="button secondary" href="/subscribers/">For subscribers</a></div>\n'
             + QUICK_PICK + issue_list(issues, minutes))
     write_if_changed("newsletter-archive/index.html", page(
         "Newsletter archive | David Charles",

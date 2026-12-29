@@ -876,3 +876,7 @@ main { padding-bottom: 40px; }
   .home-doors li { grid-column: span 2; }
   .home-doors li:nth-last-child(-n+2) { grid-column: span 3; }
 }
+
+/* For subscribers: section sub-headings, and the one-tile Treemotions row (29 Dec 2026) */
+.sub-h { margin: 22px 0 6px; font-size: 1.2em; }
+ul.sub-maps.sub-paid { grid-template-columns: minmax(0, 460px); }
