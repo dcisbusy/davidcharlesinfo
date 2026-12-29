@@ -35,7 +35,7 @@ os.chdir(ROOT)
 SITE = "https://davidcharles.info"
 SUBSTACK = "https://davidcharles.substack.com"
 GOATCOUNTER = "davidcharles"    # GoatCounter site code (davidcharles.goatcounter.com). Set to "" to switch stats off.
-CSS_VERSION = "51"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
+CSS_VERSION = "52"               # Bump when assets/site.css or site.js changes, so browsers fetch the new one.
 
 NEWSLETTER_DATA = "newsletter-archive/posts.json"
 BLOG_DATA = "blog-archive/index.json"
@@ -51,6 +51,8 @@ HOME_DOORS = [                                                         # homepag
     ("/map/", "Adventure map", "/wp-content/uploads/2013/12/Cycling-Around-Britain-122.jpg"),  # second row: perks
     ("/rides/", "Rides", "/wp-content/uploads/2013/08/Cycling-Around-Britain-118.jpg"),
     ("/trees/", "Tree map", "/assets/trees-tile.jpg"),
+    ("/on-this-day/", "On this day", "/wp-content/uploads/2008/05/Krakadorn-Day-1-034.jpg"),     # third row: looking back
+    ("/twenty-years/", "Twenty-year timeline", "/wp-content/uploads/2012/04/Avenue-Habib-Bourguiba.jpg"),
 ]
 HOME_ISSUES = 10                                                      # newsletter issues listed on the homepage
 PERKS = {"/map/", "/trees/", "/rides/"}                                # tiles behind the subscriber password
@@ -838,7 +840,7 @@ def build_home(issues, posts, extra="", minutes=None):
             + (extra or {}).get("forest", "") + (extra or {}).get("books", "") +
             f'<ul class="sh-doors home-doors">{doors}</ul>\n'
             '<aside class="continue-home" hidden><h2 class="section">Carry on reading</h2><ul></ul></aside>\n'
-            + (extra or {}).get("otd", "") + '<div id="newsletter"></div>\n' + issue_list(issues[:HOME_ISSUES], minutes)
+            + '<div id="newsletter"></div>\n' + issue_list(issues[:HOME_ISSUES], minutes)
             + (f'<p class="more-issues"><a class="button secondary" href="/newsletter-archive/">Every issue ({len(issues)}) &rarr;</a></p>\n'
                if len(issues) > HOME_ISSUES else "")
             + SUBSCRIBE_BOX.replace("utm_campaign=post-end", "utm_campaign=home-end")
@@ -877,7 +879,7 @@ def build_extras(posts, pages, cats, years):
     write_if_changed("404.html", page("Page not found | David Charles", "Page not found.", "/404.html", body,
                                       noindex=True))
     urls = [("/", ""), ("/start-here/", ""), ("/newsletter-archive/", ""), ("/blog-archive/", ""), ("/series/", ""),
-            ("/map/", ""), ("/trees/", ""), ("/photos/", ""), ("/twenty-years/", ""), ("/search/", ""),
+            ("/map/", ""), ("/trees/", ""), ("/photos/", ""), ("/twenty-years/", ""), ("/on-this-day/", ""), ("/search/", ""),
             ("/random-story/", ""), ("/books/", "")]
     urls += [(u, "") for u in sorted("/" + os.path.dirname(f).replace(os.sep, "/") + "/"
                                      for f in __import__("glob").glob("series/*/index.html")

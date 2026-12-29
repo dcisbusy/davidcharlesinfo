@@ -339,50 +339,60 @@ words, so the odd pin may be in the wrong place.</p>"""
 
 # ---------------------------------------------------------------- On this day
 
-def build_on_this_day(stories, n_stories=0):
+def twenty_tabs(here):
+    """The switch between the Twenty years page (timeline, numbers) and On this day, at the top of both."""
+    t = "" if here == "/twenty-years/" else "/twenty-years/"
+    cur = ' aria-current="page"' if here == "/on-this-day/" else ""
+    return ('<nav class="archive-tabs tw-tabs" aria-label="Twenty years">'
+            f'<a href="{t}#timeline">Timeline</a><a href="{t}#numbers">In numbers</a>'
+            f'<a href="/on-this-day/"{cur}>On this day</a></nav>')
+
+
+def build_on_this_day(stories):
+    """/on-this-day/: a calendar of the year; choose any day to see every story published on it. Opens on today.
+    The stories are in assets/on-this-day.json: {"MM-DD": [[year, title, address, photo, source, excerpt], ...]}."""
     days = collections.defaultdict(list)
     common = common_photos(stories)
     for s in stories:
         if len(s["date"]) >= 10:
-            photo = re.sub(r"w_\d+,h_\d+,c_fill", "w_160,h_160,c_fill", story_photo(s, common) or "")   # small thumbnails
-            days[s["date"][5:10]].append([int(s["date"][:4]), s["title"], s["url"], photo])
+            photo = re.sub(r"w_\d+,h_\d+,c_fill", "w_360,h_270,c_fill", story_photo(s, common) or "")
+            ex = " ".join(html.unescape(s.get("excerpt") or "").split())
+            if len(ex) > 130:
+                ex = ex[:130].rsplit(" ", 1)[0].rstrip(" ,.;:–-") + "…"
+            days[s["date"][5:10]].append([int(s["date"][:4]), s["title"], s["url"], photo,
+                                          "newsletter" if s["source"] == "newsletter" else "", ex])
     for k in days:
         days[k].sort()
     write_if_changed("assets/on-this-day.json", json.dumps(days, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
-    return """<section class="on-this-day" id="on-this-day" hidden>
-<h2 class="section" id="otd-title">On this day</h2>
-<ul class="otd" id="otd-list"></ul>
-<template id="otd-numbers"><li><a href="/twenty-years/" class="otd-numbers"><span class="ph">20</span><div><time>""" + (f"{n_stories:,} stories" if n_stories else "Counted") + """</time><span class="t">Twenty years: the timeline and the numbers &rarr;</span></div></a></li></template>
+    total, first = sum(len(v) for v in days.values()), min((s["date"][:4] for s in stories if s["date"]), default="")
+    intro, attrs = page_text("on-this-day", "Pick any day of the year and see what I was writing about, all the way back to 2005.")
+    letters = "".join(f'<button type="button" class="otd-m" data-m="{n}" aria-label="{m}">{m[0]}</button>'
+                      for n, m in enumerate(MONTHS))
+    body = f"""<h1>On this day</h1><p class="intro muted"{attrs}>{intro}</p>
+{twenty_tabs("/on-this-day/")}
+<div class="otd-page" id="otd">
+<section class="otd-cal" aria-label="Choose a day">
+<div class="otd-head"><button type="button" class="otd-arrow" id="otd-pm" aria-label="Previous month">&lsaquo;</button>
+<h2 id="otd-month" aria-live="polite">&nbsp;</h2>
+<button type="button" class="otd-arrow" id="otd-nm" aria-label="Next month">&rsaquo;</button></div>
+<div class="otd-months" role="group" aria-label="Month">{letters}</div>
+<div class="otd-grid" id="otd-grid" role="group" aria-label="Day"></div>
+<p class="otd-key"><span>{total:,} stories on {len(days)} of the year&rsquo;s 366 days</span></p>
+<div class="otd-jump"><button type="button" id="otd-today">Today</button><button type="button" id="otd-any">Surprise me</button></div>
 </section>
-<script>
-(function(){
-  fetch('/assets/on-this-day.json').then(function(r){return r.json();}).then(function(D){
-    var now=new Date(), year=now.getFullYear(), pad=function(n){return (n<10?'0':'')+n;};
-    function key(d){return pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-    var items=(D[key(now)]||[]).filter(function(x){return x[0]<year;}), title='On this day';
-    if(!items.length){
-      for(var i=1;i<=3;i++){[-i,i].forEach(function(o){var d=new Date(now);d.setDate(d.getDate()+o);
-        (D[key(d)]||[]).forEach(function(x){if(x[0]<year)items.push(x);});});}
-      title='This week in years gone by';
-    }
-    items.sort(function(a,b){return b[0]-a[0];});
-    var ul=document.getElementById('otd-list');
-    items.slice(0,5).forEach(function(x){
-      var li=document.createElement('li'), a=document.createElement('a'), pic, div=document.createElement('div'),
-          t=document.createElement('time'), b=document.createElement('span');
-      if(x[3]){pic=document.createElement('img');pic.src=x[3];pic.alt='';pic.loading='lazy';
-        pic.onerror=function(){this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:x[0]}));};}
-      else{pic=Object.assign(document.createElement('span'),{className:'ph',textContent:x[0]});}
-      t.textContent=(year-x[0])+(year-x[0]===1?' year ago':' years ago')+' \u00b7 '+x[0];
-      b.className='t'; b.textContent=x[1]; a.href=x[2];
-      div.appendChild(t); div.appendChild(b); a.appendChild(pic); a.appendChild(div); li.appendChild(a); ul.appendChild(li);
-    });
-    ul.appendChild(document.getElementById('otd-numbers').content.cloneNode(true));   // always: the numbers card
-    document.getElementById('otd-title').textContent=title;
-    document.getElementById('on-this-day').hidden=false;
-  }).catch(function(){});
-})();
-</script>"""
+<section class="otd-day" id="otd-day" aria-live="polite">
+<div class="otd-title"><button type="button" class="otd-arrow" id="otd-pd" aria-label="Previous day">&lsaquo;</button>
+<h2 id="otd-date">&nbsp;</h2>
+<button type="button" class="otd-arrow" id="otd-nd" aria-label="Next day">&rsaquo;</button></div>
+<p class="otd-sub" id="otd-sub"></p>
+<ol class="otd-list" id="otd-list"></ol>
+<noscript><p>The calendar needs JavaScript. You can also browse <a href="/twenty-years/">twenty years, a year at a time</a>.</p></noscript>
+</section>
+</div>
+<script src="/assets/on-this-day.js?v=1" defer></script>"""
+    write_if_changed("on-this-day/index.html", page("On this day | David Charles",
+                                                    "Pick any day of the year and read what David Charles was writing "
+                                                    f"about on it, back to {first}.", "/on-this-day/", body))
 
 
 # ---------------------------------------------------------------- 20 years in numbers
@@ -1592,8 +1602,7 @@ def build_timeline(stories, series_list):
     jump = " ".join(f'<a href="#y{y}">{y[2:] if i else y}</a>' for i, y in enumerate(sorted(years)))
     body = (f'<h1>Twenty years</h1><p class="intro muted">{first} to {last}: the journeys, the '
             f'projects, the turning points and the stories written along the way, a year at a time and counted.</p>'
-            '<nav class="archive-tabs tw-tabs" aria-label="Twenty years"><a href="#timeline">Timeline</a>'
-            '<a href="#numbers">In numbers</a></nav>'
+            + twenty_tabs("/twenty-years/") +
             f'<h2 class="tw-part" id="timeline">Timeline</h2>'
             f'<p class="tl-jump">{jump}</p><div class="timeline">{"".join(out)}</div>'
             + "".join(NUMBERS_BODY))
@@ -1792,7 +1801,7 @@ def build_start_here(stories, entries, series_list):
             f'{" &middot; " + c["meta"] if c["meta"] else ""}</span></div></a></li>' for c in cards)
         sections.append(f'<h2 class="section" id="{anchor(th["name"])}">{esc(th["name"])}</h2>\n'
                         f'<ul class="sh-picks">{lis}</ul>')
-    explore = [("/series/", "Series"), ("/map/", "Adventure map"), ("/trees/", "Tree map"), ("/twenty-years/", "Twenty years"),
+    explore = [("/series/", "Series"), ("/map/", "Adventure map"), ("/trees/", "Tree map"), ("/twenty-years/", "Twenty years"), ("/on-this-day/", "On this day"),
                ("/random-story/", "Pick me a story"), ("/books/", "Free ebooks"), ("/subscribers/", "For subscribers")]
     tiles = "".join(f'<li><a href="{u}"><img src="/cards/{u.strip("/")}.jpg" alt="{esc(t)}" loading="lazy" '
                     f'decoding="async" width="1200" height="630"></a></li>'
@@ -1886,7 +1895,7 @@ def build_pages(ctx, entries):
     stories = ctx["stories"]
     build_feed(stories)
     build_map(stories)
-    otd = build_on_this_day(stories, len(stories))
+    build_on_this_day(stories)
     build_rides()
     build_numbers(stories, ctx["mentions"])   # the page only: its tiles left the homepage (Nov 2026)
     n = build_photos(stories)
@@ -1903,7 +1912,7 @@ def build_pages(ctx, entries):
     search_records(stories, entries)
     print(f"Map: {sum(1 for s in stories if s.get('place'))} stories placed; photo wall: {n} photos; "
           f"{len(ctx['series'])} series")
-    return {"otd": otd, "books": home_books(), "forest": forest}
+    return {"books": home_books(), "forest": forest}
 
 
 # ---------------------------------------------------------------- Tree feelings deck: prototype

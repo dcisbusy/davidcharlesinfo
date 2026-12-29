@@ -498,17 +498,6 @@ ul.home-doors { grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; }
 @media (prefers-reduced-motion: reduce) { a.home-latest { transition: none; } }
 
 /* On this day */
-ul.otd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-ul.otd a { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; padding: 8px;
-           border: 1px solid var(--line); border-radius: 8px; height: 100%; box-sizing: border-box; }
-ul.otd a:hover { border-color: var(--accent); }
-ul.otd img, ul.otd .ph { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; border-radius: 5px; background: var(--soft); }
-ul.otd time { display: block; font: 13px/1.3 var(--ui); color: var(--muted); margin-bottom: 3px; }
-ul.otd .t { display: block; font-weight: 600; line-height: 1.3; }
-ul.otd a:hover .t { color: var(--accent); }
-@media (max-width: 560px) { ul.otd { grid-template-columns: 1fr; } }
-ul.otd .ph { display: flex; align-items: center; justify-content: center; font: 700 15px/1 var(--ui); color: var(--muted); }
-
 /* Books: a book card at the foot of a series, the plug under the newsletter box, timeline and numbers links */
 .series-book { margin: 32px 0 8px; }
 .series-book a { display: flex; gap: 18px; align-items: center; padding: 16px; border: 1px solid var(--line, #e6dccb);
@@ -618,7 +607,6 @@ ul.sub-maps { grid-template-columns: repeat(3, 1fr); padding: 0; margin-top: 16p
 .perk-tag .when-locked::before { content: "\1F512\FE0E  "; }
 .perk-tag .when-unlocked::before { content: "\1F513\FE0E  "; }
 html.dc-unlocked .perk-tag { background: rgba(47,107,79,.92); }
-ul.otd .otd-numbers .ph { background: var(--accent); color: #fff; font: 700 26px/1 var(--serif); }
 .home-latest { margin-top: 0; }
 
 /* Homepage book strip */
@@ -827,3 +815,64 @@ main { padding-bottom: 40px; }
 .comments summary::before { content: "+"; display: inline-block; width: 1em; }
 .comments details[open] summary::before { content: "\2212"; }
 .comments summary::-webkit-details-marker { display: none; }
+
+/* ---------- On this day (29 Dec 2026): a calendar of the year beside the stories from the chosen day ---------- */
+.otd-page { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 18px; }
+.otd-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.otd-page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.otd-cal { position: sticky; top: 24px; padding: 18px 16px 16px; background: var(--soft); border-radius: 14px; }
+.otd-head, .otd-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.otd-page h2 { margin: 0; padding: 0; border: 0; font: 600 22px/1.2 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.otd-page .otd-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; font: 400 32px/1 var(--display); padding-bottom: 7px; color: var(--accent); }
+.otd-page .otd-arrow:hover { background: var(--soft-hover); }
+.otd-months { display: grid; grid-template-columns: repeat(12, 1fr); margin: 6px 0 12px; border-bottom: 1px solid var(--line); }
+.otd-page .otd-m { height: 34px; font: 600 12px/1 var(--ui); color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.otd-page .otd-m:hover { color: var(--accent); }
+.otd-page .otd-m[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.otd-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px 0; min-height: 198px; align-content: start; }
+.otd-page .otd-d { position: relative; height: 38px; border-radius: 50%; width: 100%; max-width: 38px; justify-self: center; font: 500 15px/1 var(--ui); padding-bottom: 6px; }
+.otd-page .otd-d:hover { background: var(--soft-hover); }
+.otd-d i { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 2px; }
+.otd-d i b { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.otd-page .otd-d.none { color: var(--muted); }
+.otd-page .otd-d.now { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.otd-page .otd-d[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.otd-d[aria-pressed="true"] i b { background: var(--on-accent); }
+.otd-key { margin: 10px 0 12px; font: 13px/1.4 var(--ui); color: var(--muted); text-align: center; }
+.otd-jump { display: flex; gap: 8px; }
+.otd-page .otd-jump button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 600 14px/1 var(--ui); color: var(--accent); }
+.otd-page .otd-jump button:hover { border-color: var(--accent); }
+.otd-day { min-height: 420px; scroll-margin-top: 12px; }
+.otd-title { justify-content: flex-start; margin-left: -10px; }
+.otd-title h2 { font-size: 36px; line-height: 1.1; }
+.otd-sub { margin: 4px 0 22px; font: 15px/1.5 var(--ui); color: var(--muted); }
+.otd-list { list-style: none; margin: 0; padding: 0; }
+.otd-list li { position: relative; padding: 0 0 28px 22px; border-left: 2px solid var(--line); }
+.otd-list li:last-child { padding-bottom: 4px; }
+.otd-list li::before { content: ""; position: absolute; left: -6px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.otd-year { font: 14px/1.4 var(--ui); color: var(--muted); }
+.otd-year a { margin-right: 8px; font: 600 20px/1.4 var(--display); color: var(--accent); text-decoration: none; }
+.otd-year a:hover { text-decoration: underline; }
+.otd-story { display: block; margin-top: 6px; color: var(--ink); text-decoration: none; }
+.otd-story img { display: block; width: 100%; height: 190px; object-fit: cover; margin: 0 0 10px; border-radius: 8px; background: var(--placeholder); }
+.otd-story strong { display: block; font: 600 20px/1.3 var(--display); }
+.otd-story:hover strong { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.otd-story span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.otd-near { display: flex; flex-wrap: wrap; gap: 8px; }
+.otd-page .otd-near button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; font: 600 15px/1 var(--ui); color: var(--accent); }
+.otd-page .otd-near button:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .otd-list.in li { animation: otd-in .35s ease-out both; animation-delay: calc(var(--i) * 50ms); } }
+@keyframes otd-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 700px) {
+  .otd-page { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .otd-cal { position: static; }
+  .otd-title h2 { font-size: 32px; }
+  .otd-day { min-height: 0; }
+}
+/* Homepage boxes: two wide ones finish the grid */
+.home-doors .label small { margin-top: 6px; }
+@media (min-width: 641px) {
+  ul.home-doors { grid-template-columns: repeat(6, 1fr); }
+  .home-doors li { grid-column: span 2; }
+  .home-doors li:nth-last-child(-n+2) { grid-column: span 3; }
+}

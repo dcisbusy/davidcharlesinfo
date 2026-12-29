@@ -191,6 +191,7 @@ def targets():
     for url, title, kicker in (("/", "Twenty years of stories about adventure, nature and being human",
                                 "David Charles"),
                                ("/twenty-years/", "Twenty years: the timeline and the numbers", "David Charles"),
+                               ("/on-this-day/", "On this day: twenty years of stories, day by day", "David Charles"),
                                ("/series/", "Stories told in parts, from bike rides to book clubs", "David Charles"),
                                ("/map/", "Adventure map: where the stories happened", "David Charles"),
                                ("/random-story/", "Pick me a story", "David Charles"),
