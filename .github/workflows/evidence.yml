@@ -1,15 +1,14 @@
 name: Evidence library
 
-# Rebuilds David's private Nature Evidence Library (/evidence/) whenever he saves it from /evidence/edit/.
-# The editor saves the Markdown locked (evidence/library.md.locked); this turns it into the page's locked HTML
-# (evidence/library.locked) with scripts/make_evidence.py. Needs the PAID_SUBSCRIBER_PASSWORD secret.
+# Rebuilds the public Nature Evidence Library (/evidence/) whenever David saves it from /evidence/edit/: turns
+# evidence/library.md into evidence/library.html with scripts/make_evidence.py.
 # To run it by hand: Actions tab -> "Evidence library" -> "Run workflow".
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'evidence/library.md.locked'
+      - 'evidence/library.md'
       - 'scripts/make_evidence.py'
 
 permissions:
@@ -28,16 +27,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build the library
-        env:
-          PAID_SUBSCRIBER_PASSWORD: ${{ secrets.PAID_SUBSCRIBER_PASSWORD }}
         run: |
-          pip install --quiet cryptography==44.0.0 markdown==3.11
+          pip install --quiet markdown==3.11
           python scripts/make_evidence.py
       - name: Save it
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add evidence/library.locked
+          git add evidence/library.html
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Rebuild the evidence library"
           git pull --rebase -X theirs origin main && git push

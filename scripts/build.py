@@ -56,12 +56,9 @@ HOME_DOORS = [                                                         # homepag
 ]
 HOME_ISSUES = 10                                                      # newsletter issues listed on the homepage
 PERKS = {"/map/", "/trees/", "/rides/"}                                # tiles behind the subscriber password
-PAID_PERKS = {"/evidence/"}                                           # tiles behind the paid subscribers' password
 # The tag on subscriber perks: a closed padlock until this browser has the password (assets/lock.js), then open
 PERK_TAG = ('<span class="perk-tag"><span class="when-locked">Subscriber perk</span>'
             '<span class="when-unlocked">Unlocked: you’re awesome</span></span>')
-PAID_PERK_TAG = ('<span class="perk-tag paid"><span class="when-not-paid">Paid perk</span>'
-                 '<span class="when-paid">Unlocked: you’re awesome</span></span>')
 QUICK_PICK = ('<p class="quick-pick">Got <a href="/random-story/?m=2">2 minutes</a>, <a href="/random-story/?m=5">5</a>, '
               '<a href="/random-story/?m=10">10</a> or <a href="/random-story/?m=20">20</a>? '
               '<a href="/random-story/">Pick me a story</a></p>\n')
@@ -836,7 +833,7 @@ def build_home(issues, posts, extra="", minutes=None):
                   f'<time datetime="{esc(p.get("date"))}">{esc(nice(p.get("date", "")))}{mins}</time></div></a>')
     doors = "".join(
         f'<li><a href="{u}"><img src="{img}" alt="" loading="lazy" decoding="async">'
-        + (PERK_TAG if u in PERKS else PAID_PERK_TAG if u in PAID_PERKS else "")
+        + (PERK_TAG if u in PERKS else "")
         + f'<span class="label">{esc(t)}</span></a></li>' for u, t, img in HOME_DOORS if os.path.exists(img.lstrip("/")))
     body = (hero + "\n" + latest + "\n"
             f'<div class="intro home-intro" data-edit-file="{INTRO}">\n{rest}\n</div>\n'
@@ -882,7 +879,7 @@ def build_extras(posts, pages, cats, years):
     write_if_changed("404.html", page("Page not found | David Charles", "Page not found.", "/404.html", body,
                                       noindex=True))
     urls = [("/", ""), ("/start-here/", ""), ("/newsletter-archive/", ""), ("/blog-archive/", ""), ("/series/", ""),
-            ("/map/", ""), ("/trees/", ""), ("/photos/", ""), ("/twenty-years/", ""), ("/on-this-day/", ""), ("/search/", ""),
+            ("/map/", ""), ("/trees/", ""), ("/photos/", ""), ("/twenty-years/", ""), ("/on-this-day/", ""), ("/evidence/", ""), ("/search/", ""),
             ("/random-story/", ""), ("/books/", "")]
     urls += [(u, "") for u in sorted("/" + os.path.dirname(f).replace(os.sep, "/") + "/"
                                      for f in __import__("glob").glob("series/*/index.html")

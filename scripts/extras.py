@@ -1614,15 +1614,14 @@ def build_timeline(stories, series_list):
 
 
 def build_evidence():
-    """/evidence/: David's Nature Evidence Library (noindex; linked from the homepage since 29 Dec 2026). The library itself is made from the
-    Claude Doc by scripts/make_evidence.py and locked with the paid key (evidence/library.locked); this is the page
-    around it: the password card, search, strength filter, contents and copy buttons."""
-    if not os.path.exists("evidence/library.locked"):
+    """/evidence/: the Nature Evidence Library, open to everyone. The library itself is evidence/library.html, made by
+    scripts/make_evidence.py; this is the page around it: search, strength filter, contents and copy buttons."""
+    if not os.path.exists("evidence/library.md"):
         return
     body = """<header class="sh-hero ev-hero"><img src="/wp-content/uploads/2018/02/Me-in-Cairngorms.jpg" alt="" fetchpriority="high">
 <div><h1>The Nature Evidence Library</h1><p>What the research says about time in nature, from a 40-second glance to a week
 in the wild. Every study rated, with how to use it and the catch.</p></div></header>
-<div id="ev-gate" class="lock-gate" data-tier="paid"></div>
+<p id="ev-gate" role="status">Loading the library&hellip;</p>
 <div id="ev" hidden>
 <div class="ev-tools" role="search">
 <input id="ev-q" type="search" placeholder="Search studies, e.g. cortisol, awe, forest school" aria-label="Search the library">
@@ -1633,19 +1632,17 @@ in the wild. Every study rated, with how to use it and the catch.</p></div></hea
 <a class="ev-edit" id="ev-edit" href="/evidence/edit/" hidden>Edit</a></div>
 <div id="ev-body"></div>
 </div>
-<script src="/assets/lock.js?v=8"></script>
 <script>
 (function(){
   var gate = document.getElementById('ev-gate');
   try { if (localStorage.getItem('dc-edit-token')) document.getElementById('ev-edit').hidden = false; } catch (e) {}
-  DCLock.gate(gate, function(){
-    DCLock.open('/evidence/library.locked', 'paid').then(function(buf){
-      document.getElementById('ev-body').innerHTML = new TextDecoder().decode(buf);
-      document.getElementById('ev').hidden = false;
-      setup();
-      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-    }).catch(function(){ gate.textContent = 'Sorry, the library wouldn\u2019t open. Try reloading the page.'; });
-  }, 'paid');
+  fetch('/evidence/library.html').then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); }).then(function(t){
+    document.getElementById('ev-body').innerHTML = t;
+    gate.hidden = true;
+    document.getElementById('ev').hidden = false;
+    setup();
+    if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+  }).catch(function(){ gate.textContent = 'Sorry, the library wouldn\u2019t open. Try reloading the page.'; });
   function setup(){
     var q = document.getElementById('ev-q'), min = 0, cards = [].slice.call(document.querySelectorAll('.ev-card'));
     var secs = [].slice.call(document.querySelectorAll('.ev-sec'));
@@ -1696,18 +1693,18 @@ in the wild. Every study rated, with how to use it and the catch.</p></div></hea
 </script>"""
     write_if_changed("evidence/index.html", page("The Nature Evidence Library | David Charles",
                                                  "What the research says about time in nature.", "/evidence/",
-                                                 body, noindex=True))
+                                                 body))
 
 
 def build_evidence_edit():
-    """/evidence/edit/: David's editor for the evidence library (noindex, unlinked). Needs the paid password and his
-    site-editor GitHub token; assets/evidence-edit.js does the work. Saving starts the "Evidence library" workflow."""
-    if not os.path.exists("evidence/library.md.locked"):
+    """/evidence/edit/: David's editor for the evidence library (noindex, unlinked). Needs his site-editor
+    GitHub token; assets/evidence-edit.js does the work. Saving starts the "Evidence library" workflow."""
+    if not os.path.exists("evidence/library.md"):
         return
     body = """<header class="eve-head"><h1>Edit the Nature Evidence Library</h1>
 <p><a href="/evidence/">&larr; Back to the library</a></p></header>
-<div id="eve-gate" class="lock-gate" data-tier="paid" data-no-join data-title="Just for you"
- data-text="Type the paid subscribers&rsquo; password to edit the library."></div>
+<div id="eve-gate" class="lock-gate"></div>
+<p class="eve-note">The library is public: anything you save here is published.</p>
 <div id="eve" hidden>
 <div class="eve-bar">
 <button type="button" class="button primary" id="eve-save" title="Save (Ctrl+S or &#8984;S)">Save</button>
@@ -1730,8 +1727,7 @@ def build_evidence_edit():
 <li>A source cited some other way (a report, a project) needs a link added by hand in <code>scripts/make_evidence.py</code> (<code>PHRASE_LINKS</code>), or just write the link in: <code>[Leeds research](https://&hellip;)</code>.</li>
 </ul></details>
 </div>
-<script src="/assets/lock.js?v=8"></script>
-<script src="/assets/evidence-edit.js?v=1"></script>"""
+<script src="/assets/evidence-edit.js?v=2"></script>"""
     write_if_changed("evidence/edit/index.html", page("Edit the evidence library | David Charles",
                                                       "Editor for the Nature Evidence Library.", "/evidence/edit/",
                                                       body, noindex=True))

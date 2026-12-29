@@ -1,11 +1,11 @@
 /* davidcharles.info: David's editor for the Nature Evidence Library (/evidence/edit/).
-   Opens the library's Markdown (evidence/library.md.locked, locked with the paid key) straight from GitHub, lets him
-   edit it, then locks it again in this browser and saves it to GitHub with his site-editor token. The "Evidence
-   library" workflow then rebuilds /evidence/ from it (scripts/make_evidence.py). Nothing is sent anywhere unlocked. */
+   Opens the library's Markdown (evidence/library.md) from GitHub, lets him edit it and saves it with his site-editor
+   token. The "Evidence library" workflow then rebuilds /evidence/ (scripts/make_evidence.py). Both the page and the
+   Markdown are open to everyone, so whatever is saved here is published. */
 (function () {
   "use strict";
   var REPO = "dcisbusy/davidcharlesinfo", API = "https://api.github.com/repos/" + REPO;
-  var FILE = "evidence/library.md.locked", PAGE = "evidence/library.locked", DRAFT = "dc-evidence-draft";
+  var FILE = "evidence/library.md", PAGE = "evidence/library.html", DRAFT = "dc-evidence-draft";
   var $ = function (id) { return document.getElementById(id); };
   var token = null, sha = null, saved = "", busy = false;
   try { token = localStorage.getItem("dc-edit-token"); } catch (e) {}
@@ -26,10 +26,6 @@
   }
   function bytesOf(b64) { var s = atob(b64.replace(/\s/g, "")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function b64Of(u) { var s = "", c = 0x8000; for (var i = 0; i < u.length; i += c) s += String.fromCharCode.apply(null, u.subarray(i, i + c)); return btoa(s); }
-  function unlockBytes(u) {   // DCLock.open() takes a URL, so hand it the bytes as one
-    var url = URL.createObjectURL(new Blob([u]));
-    return DCLock.open(url, "paid").then(function (buf) { URL.revokeObjectURL(url); return new TextDecoder().decode(buf); });
-  }
   function getDraft() { try { return JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) { return null; } }
   function putDraft(v) { try { if (v) localStorage.setItem(DRAFT, JSON.stringify(v)); else localStorage.removeItem(DRAFT); } catch (e) {} }
 
@@ -38,7 +34,7 @@
     return gh("/contents/" + FILE + "?ref=main").then(function (f) {
       if (f._status !== 200) throw new Error("Couldn’t find the library on GitHub (" + f._status + ").");
       sha = f.sha;
-      return unlockBytes(bytesOf(f.content));
+      return new TextDecoder().decode(bytesOf(f.content));
     }).then(function (text) {
       saved = text; ta.value = text; box.hidden = false;
       var d = getDraft();
@@ -111,17 +107,15 @@
     var started = new Date();
     gh("/contents/" + FILE + "?ref=main").then(function (f) {
       if (f.sha !== sha && !confirm("The library was changed somewhere else since you opened it. Save yours over it?")) throw new Error("Not saved.");
-      return DCLock.seal(new TextEncoder().encode(text), "paid").then(function (locked) {
-        return gh("/contents/" + FILE, { method: "PUT", body: {
-          message: "Edit the evidence library", content: b64Of(locked), sha: f.sha, branch: "main" } });
-      });
+      return gh("/contents/" + FILE, { method: "PUT", body: {
+        message: "Edit the evidence library", content: b64Of(new TextEncoder().encode(text)), sha: f.sha, branch: "main" } });
     }).then(function (r) {
       if (r._status !== 200 && r._status !== 201) throw new Error("GitHub said no (" + r._status + "): " + (r.message || ""));
       sha = r.content.sha; saved = text; putDraft(null);
       say("Saved. Rebuilding the page (about a minute)…", "ok");
       watch(started, 0);
     }).catch(function (err) {
-      say(err.message === "locked" ? "This browser needs the paid password again. Reload the page." : err.message, "bad");
+      say(err.message, "bad");
     }).then(function () { busy = false; $("eve-save").disabled = false; });
   }
   $("eve-save").addEventListener("click", save);
@@ -160,7 +154,6 @@
       'Add it at <a href="/edit/">davidcharles.info/edit/</a> (the same one the site editor uses), then come back here.</p>';
     return;
   }
-  DCLock.gate(gate, function () {
-    load().catch(function (err) { say(err.message, "bad"); box.hidden = false; });
-  }, "paid");
+  gate.hidden = true;
+  load().catch(function (err) { say(err.message, "bad"); box.hidden = false; });
 })();
