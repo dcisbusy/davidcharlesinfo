@@ -2,7 +2,7 @@
 
 What the research says about time in nature, organised by how long you're out, from a 40-second glance to a week in the wild. Entries have been checked against the source or its abstract.
 
-On 28 November the library was deepened with a close reading of two books: Miles Richardson's *Reconnection* (2023) and Florence Williams's *The Nature Fix* (2017). Every study taken from them was traced back to its original paper, and the paper's own figures are used where they differ from the book's. Where only the book could be found, the entry says "reported in" and is rated ★.
+On 28 November the library was deepened with a close reading of two books: Miles Richardson's [*Reconnection*](https://pelagicpublishing.com/products/reconnection-relationship-nature-miles-richardson) (Pelagic Publishing, 2023) and Florence Williams's [*The Nature Fix*](https://wellcomecollection.org/works/ubd94uqa) (W.W. Norton, 2017). Every study taken from them was traced back to its original paper, and the paper's own figures are used where they differ from the book's. Where only the book could be found, the entry says "reported in" and is rated ★.
 
 ## How to use this library
 
@@ -194,7 +194,7 @@ The best-evidenced format overall is a structured programme over 8 to 12 weeks. 
 - **The original trial, Richardson & Sheffield (2017):** 50 people noted three good things in nature each day for five days; 42 noted three factual things. Connection rose in the nature group and was still raised two months later, and that rise went with better psychological health.
 - **The app, McEwan et al. (2019):** 582 adults, 148 of them with a common mental health problem, were prompted to notice good things when their phone sensed they had entered a green space. Connection rose by roughly a quarter. People with mental health difficulties improved by a clinically meaningful amount. Those who usually spent little time outdoors gained most. The emotion that rose was calm, quiet contentment rather than excitement.
 - **What people write about (reported in *Reconnection*):** most of the first thousand good things fell into five themes: the senses, seasonal change, wildlife doing something, weather, and beauty or wonder. Pets and buildings hardly featured.
-- **Keep the "in nature":** Richardson reports that a plain "three good things" exercise, without the nature focus, led some people to write about work, and their stress went up. That finding is a preprint, so hold it lightly, but it's a reason to keep the prompt specific.
+- **Keep the "in nature":** Richardson reports in *Reconnection* that a plain "three good things" exercise, without the nature focus, led some people to write about work, and their stress went up. That finding is a preprint, so hold it lightly, but it's a reason to keep the prompt specific.
 
 **Use:** homework between programme sessions. It keeps the effect going between meetings.
 
@@ -327,7 +327,7 @@ This is the central argument of *Reconnection*, and the newest strand of evidenc
 
 - **Richardson & McEwan (2018):** in 30 Days Wild participants, the link between connection and wellbeing ran partly through engaging with nature's beauty.
 - **McEwan et al. (2019):** in the noticing app trial, the emotion that rose and explained the gains was calm, low-energy contentment.
-- **Richardson's explanation:** he borrows psychologist Paul Gilbert's model of three emotional systems (threat, drive and soothing). Modern life over-works the first two; noticing nature seems to strengthen the soothing one.
+- **Richardson's explanation, in *Reconnection*:** he borrows psychologist Paul Gilbert's model of three emotional systems (threat, drive and soothing). Modern life over-works the first two; noticing nature seems to strengthen the soothing one.
 
 **Use:** "slow, calm and beautiful" is the target feeling for a session, more than excitement or achievement. **Caveat:** the three-systems link is a theory; the studies come from one group.
 
@@ -345,7 +345,7 @@ This is the central argument of *Reconnection*, and the newest strand of evidenc
 
 ### Measuring connection on your own programmes — ★★
 
-- **The circles question:** the Inclusion of Nature in Self scale shows seven pairs of circles, from separate to almost fully overlapping, labelled "self" and "nature". People pick the pair that fits. Richardson calls it the simplest way to spot change. It takes ten seconds before and after a session.
+- **The circles question:** the Inclusion of Nature in Self scale shows seven pairs of circles, from separate to almost fully overlapping, labelled "self" and "nature". People pick the pair that fits. In *Reconnection*, Richardson calls it the simplest way to spot change. It takes ten seconds before and after a session.
 - **The Nature Connection Index (Richardson et al., 2019):** a six-item questionnaire tested with 3,568 adults and 351 children, usable from age 7 upwards. It gives a 0–100 score, so you can compare with national figures.
 
 **Use:** if you want your own evidence, use one of these before and after a course, and again a month later. **Caveat:** small groups and self-selection will limit what you can claim from your own data.
@@ -703,7 +703,7 @@ The overall direction is solid: umbrella reviews broadly confirm that green spac
 The US "troubled teen" industry, which includes wilderness programmes, is a different world from UK outdoor education. Know the background before you use the word "wilderness therapy" publicly.
 
 - In June 2024 a two-year US Senate Finance Committee investigation of four large residential treatment companies concluded that harm and abuse were "routine" in that sector. That report was about residential facilities, not wilderness programmes specifically.
-- In February 2024 a 12-year-old boy died within 24 hours of arriving at Trails Carolina, a North Carolina wilderness therapy programme. State inspectors found staff hadn't checked he was breathing on his first night. The state revoked the programme's licence, and the autopsy ruled the death a homicide. It was the programme's second death since 2008.
+- In February 2024 a 12-year-old boy died within 24 hours of arriving at a wilderness therapy programme in North Carolina. State inspectors found staff hadn't checked he was breathing on his first night. The state revoked the programme's licence, and the autopsy ruled the death a homicide. It was the programme's second death since 2008.
 - USA Today's 2022 investigation lists earlier deaths in US wilderness programmes going back to 1990.
 
 **Practice:** "wilderness therapeutic approaches" or "nature-based wellbeing" are clearer terms for UK work. Be explicit that it's voluntary, adult or parent-led, and not a treatment programme.
@@ -882,7 +882,7 @@ All checked against the source or its abstract on 27 Nov 2026. Entries added fro
 
 **The two books**
 
-- Richardson, M. (2023). Reconnection: fixing our broken relationship with nature. Pelagic Publishing. [publisher](https://pelagicpublishing.com/products/reconnection-relationship-nature-miles-richardson)
-- Williams, F. (2017). The Nature Fix: why nature makes us happier, healthier, and more creative. W.W. Norton. [library record](https://wellcomecollection.org/works/ubd94uqa)
+- Richardson, M. (2023). *Reconnection: fixing our broken relationship with nature*. Pelagic Publishing. [publisher](https://pelagicpublishing.com/products/reconnection-relationship-nature-miles-richardson)
+- Williams, F. (2017). *The Nature Fix: why nature makes us happier, healthier, and more creative*. W.W. Norton. [library record](https://wellcomecollection.org/works/ubd94uqa)
 
-*Library last expanded 28 November 2026, from a close reading of Reconnection and The Nature Fix. Suggested review: every six months, and before quoting anything marked ★ or "open".*
+*Library last expanded 28 November 2026, from a close reading of Reconnection by Miles Richardson and The Nature Fix by Florence Williams. Suggested review: every six months, and before quoting anything marked ★ or "open".*
