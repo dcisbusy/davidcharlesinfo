@@ -11,6 +11,27 @@ ROUTER = "https://routing.openstreetmap.de/routed-bike/route/v1/driving/"
 HEADERS = {"User-Agent": "davidcharles.info ride map (https://davidcharles.info/rides/)"}
 
 
+CAR = "https://routing.openstreetmap.de/routed-car/route/v1/driving/"
+
+
+def by_road(a, b, name):
+    """For places the bike router can't join up (some Scottish A-roads): the same service's road router."""
+    url = f"{CAR}{a[1]},{a[0]};{b[1]},{b[0]}?overview=full&geometries=geojson"
+    try:
+        time.sleep(1)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as r:
+            j = json.load(r)
+        rt = j["routes"][0]
+        miles = rt["distance"] / 1609.344
+        if miles <= max(8, 2.5 * crow(a, b)):
+            print("  by road instead:", name, round(miles, 1), "miles", file=sys.stderr)
+            return [[round(y, 5), round(x, 5)] for x, y in rt["geometry"]["coordinates"]], miles
+        print("  road router detours too:", name, round(miles), "miles", file=sys.stderr)
+    except Exception as e:
+        print("  road router failed:", name, e, file=sys.stderr)
+    return [a, b], crow(a, b)
+
+
 def route(a, b, name=""):
     """Road geometry from a to b ([lat, lon] each) and its length in miles; a straight line if the router fails.
     Ferries are left out where the router allows it (exclude=ferry): the ride data says which crossings David took."""
@@ -24,8 +45,8 @@ def route(a, b, name=""):
                 rt = j["routes"][0]
                 miles = rt["distance"] / 1609.344
                 if miles > max(20, 3 * crow(a, b)):   # a wild detour (a ferry, or a road missing from the map)
-                    print("  DETOUR, straight line instead:", name, round(miles), "miles routed", file=sys.stderr)
-                    return [a, b], crow(a, b)
+                    print("  DETOUR:", name, round(miles), "miles routed", file=sys.stderr)
+                    return by_road(a, b, name)
                 return [[round(y, 5), round(x, 5)] for x, y in rt["geometry"]["coordinates"]], miles
         except urllib.error.HTTPError as e:
             if "exclude" in url and e.code == 400:
@@ -37,8 +58,8 @@ def route(a, b, name=""):
         except Exception as e:   # network hiccup or router busy: wait and try again
             print("  retry", attempt + 1, name, e, file=sys.stderr)
             time.sleep(5)
-    print("  STRAIGHT LINE (router failed):", name, a, b, file=sys.stderr)
-    return [a, b], crow(a, b)
+    print("  bike router failed:", name, a, b, file=sys.stderr)
+    return by_road(a, b, name)
 
 
 EXCLUDE = [True]
