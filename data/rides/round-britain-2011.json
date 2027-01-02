@@ -22,6 +22,12 @@
    "rest": false,
    "legs": [
     [
+     51.703,
+     0.244,
+     "bike",
+     "Ongar"
+    ],
+    [
      51.576,
      0.488,
      "bike",
@@ -73,16 +79,16 @@
      "Harwich"
     ],
     [
-     51.955,
-     1.275,
+     51.9395,
+     1.3235,
      "ferry",
-     "Shotley Gate"
+     "Felixstowe"
     ],
     [
-     52.056,
-     1.148,
+     51.9805,
+     1.301,
      "bike",
-     "Ipswich"
+     "Trimley"
     ]
    ],
    "last": "bike",
@@ -109,6 +115,12 @@
      1.318,
      "bike",
      "Woodbridge"
+    ],
+    [
+     52.455,
+     1.575,
+     "bike",
+     "Beccles"
     ],
     [
      52.475,
@@ -342,6 +354,12 @@
      -0.615,
      "bike",
      "Whitby"
+    ],
+    [
+     54.6135,
+     -1.068,
+     "bike",
+     "Redcar"
     ]
    ],
    "last": "bike",
@@ -414,6 +432,18 @@
      -1.509,
      "bike",
      "Blyth"
+    ],
+    [
+     55.345,
+     -1.61,
+     "bike",
+     "Warkworth"
+    ],
+    [
+     55.4965,
+     -1.632,
+     "bike",
+     "Embleton, for Dunstanburgh Castle"
     ]
    ],
    "last": "bike",
@@ -427,10 +457,10 @@
    "date": "2011-07-29",
    "miles": 104.25,
    "total": 912,
-   "stop": "Edinburgh",
+   "stop": "Salisbury Crags, Edinburgh",
    "night": "Bivvy",
-   "lat": 55.953,
-   "lon": -3.189,
+   "lat": 55.947,
+   "lon": -3.169,
    "check": false,
    "rest": false,
    "legs": [
@@ -584,6 +614,12 @@
      -2.97,
      "bike",
      "Dundee"
+    ],
+    [
+     56.501,
+     -2.705,
+     "bike",
+     "Carnoustie"
     ],
     [
      56.559,
@@ -1044,6 +1080,18 @@
      "Portree"
     ],
     [
+     57.2905,
+     -6.172,
+     "bike",
+     "Sligachan"
+    ],
+    [
+     57.3165,
+     -6.056,
+     "bike",
+     "Sconser"
+    ],
+    [
      57.27,
      -6.03,
      "bike",
@@ -1054,6 +1102,12 @@
      -5.9168,
      "bike",
      "Broadford"
+    ],
+    [
+     57.147,
+     -5.818,
+     "bike",
+     "Isleornsay"
     ],
     [
      57.0663,
@@ -1144,6 +1198,12 @@
      "Ardrishaig"
     ],
     [
+     55.969,
+     -5.462,
+     "bike",
+     "Inverneill"
+    ],
+    [
      55.8646,
      -5.417,
      "bike",
@@ -1206,10 +1266,16 @@
      "Ayr"
     ],
     [
-     55.243,
-     -4.856,
+     55.319,
+     -4.638,
      "bike",
-     "Girvan"
+     "Crosshill"
+    ],
+    [
+     55.07,
+     -4.558,
+     "bike",
+     "Glentrool"
     ],
     [
      54.957,
@@ -1347,6 +1413,12 @@
      -2.801,
      "bike",
      "Lancaster"
+    ],
+    [
+     53.962,
+     -2.765,
+     "bike",
+     "Lancaster Services"
     ]
    ],
    "last": "bike",
@@ -1506,6 +1578,12 @@
      "Barmouth"
     ],
     [
+     52.707,
+     -4.042,
+     "bike",
+     "Barmouth Bridge"
+    ],
+    [
      52.743,
      -3.885,
      "bike",
@@ -1536,6 +1614,12 @@
    "check": false,
    "rest": false,
    "legs": [
+    [
+     52.083,
+     -4.66,
+     "bike",
+     "Cardigan"
+    ],
     [
      51.994,
      -4.976,
@@ -1710,8 +1794,8 @@
    "total": 3165,
    "stop": "5m from Taunton",
    "night": "Bivvy",
-   "lat": 51.07,
-   "lon": -3.04,
+   "lat": 51.0365,
+   "lon": -3.006,
    "check": true,
    "rest": false,
    "legs": [
@@ -1724,7 +1808,7 @@
    ],
    "last": "bike",
    "offroute": false,
-   "checknote": "Placed north-east of Taunton, coming from Glastonbury",
+   "checknote": "On the canal towpath, about five miles from Taunton: exact bench to check",
    "quotes": [
     "What is perhaps more surprising is that (aside from the exploding tyre incident) this is my first puncture, after more than three thousand miles.",
     "Leaving the bike behind, I wind myself around and around the terraces of the Tor, like the winding of a spinning top filling with kinetic energy, as I rise to the summit."
@@ -2107,6 +2191,30 @@
      -1.5,
      "ferry",
      "Yarmouth, Isle of Wight"
+    ],
+    [
+     50.691,
+     -1.5065,
+     "bike",
+     "Western Yar"
+    ],
+    [
+     50.671,
+     -1.511,
+     "bike",
+     "Freshwater Bay"
+    ],
+    [
+     50.589,
+     -1.313,
+     "bike",
+     "Blackgang"
+    ],
+    [
+     50.585,
+     -1.286,
+     "bike",
+     "Niton, the southern tip"
     ],
     [
      50.701,
