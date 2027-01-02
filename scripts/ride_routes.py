@@ -104,8 +104,8 @@ for f in sorted(glob.glob("data/rides/*.json")):
     for d in ride["days"]:
         if d.get("offroute"):
             continue
-        pts = [[l[0], l[1], l[2], l[3] if len(l) > 3 else ""] for l in d.get("legs", [])] + \
-              [[d["lat"], d["lon"], d.get("last", "bike"), d["stop"]]]
+        pts = [[l[0], l[1], l[2], l[3] if len(l) > 3 else "", len(l) > 4] for l in d.get("legs", [])] + \
+              [[d["lat"], d["lon"], d.get("last", "bike"), d["stop"], False]]
         parts, miles = [], 0.0
         for p in pts:
             nxt = [p[0], p[1]]
@@ -114,7 +114,8 @@ for f in sorted(glob.glob("data/rides/*.json")):
             if p[2] != "bike":   # ferries, trains, louages and taxis: a straight line, drawn in its own style
                 parts.append([p[2], [here, nxt]])
             else:
-                geo, m = route(here, nxt, f"day {d['day']} to {p[3]}")
+                # a fifth item in a leg ("road") means David kept to the main road: use the road router
+                geo, m = (by_road if p[4] else route)(here, nxt, f"day {d['day']} to {p[3]}")
                 miles += m
                 time.sleep(1)    # be gentle with a free service
                 if parts and parts[-1][0] == "bike":
